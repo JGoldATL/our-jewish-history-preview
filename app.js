@@ -278,8 +278,8 @@ function followCamera(y){if(FLAT){flatCamera(y);return;}if(COVER){globeCamera(y)
 /* ---------- symbols ---------- */
 // Community symbols (locked 2 Oct 2026, Map-Icon-Decisions): shape + color carry the meaning, never color alone.
 // Murdered community = red octagon; forced conversion = purple diamond; forced conversion to Christianity = split diamond (half star, half cross).
-function drawSymbol(inner,kind,record){   /* the art lives in symbols.js (Creative Design's final six-symbol set, cream halo on all six). The record-to-symbol mapping is unchanged: noLonger = black square, destroyed = red octagon, conversion to Christianity = split diamond with a cross, every other conversion = split diamond with a crescent (Jeffrey and Dataset have not yet said which records are Islam and which unknown; HOLD, Design instructions B6). */
-  const type=kind==='noLonger'?'sq':kind==='destroyed'?'oct':(record?.conversionReligion==='Christianity'?'split':'splitI');inner.innerHTML=SYM_ART.box(type);}
+function drawSymbol(inner,kind,record){   /* the art lives in symbols.js (Creative Design's final six-symbol set, cream halo on all six). Mapping: noLonger = black square, destroyed = red octagon, forced conversion by religion as below. 3.8.0 (Jeffrey, 25 Nov, B1 "1a 2a 3a"): the religion converted to is the conquering people's religion, and Dataset writes it on each record (conversionReligion). Christianity = split diamond with a cross, Islam = split diamond with a crescent, any other religion or an unknown conqueror = purple diamond. */
+  const type=kind==='noLonger'?'sq':kind==='destroyed'?'oct':(record?.conversionReligion==='Christianity'?'split':record?.conversionReligion==='Islam'?'splitI':'dia');inner.innerHTML=SYM_ART.box(type);}
 function communitySymbol(parent,kind,size,record){const g=el('g',{class:'sym'},parent);const inner=el('g',{transform:`scale(${size/36})`},g);drawSymbol(inner,kind,record);return g;}
 
 /* ---------- render ---------- */

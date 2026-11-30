@@ -34,15 +34,15 @@
   'html.sub-glass .tl{height:34px}'+
   'html.gp-moving .rail{opacity:var(--gp-fade)}';
   if(MAPOPTS){
-    var S='html.sub-glass.mapopts ',F='system-ui,-apple-system,"Segoe UI",sans-serif',INK='#1b222c';
+    var S='html.sub-glass.mapopts ',F='system-ui,-apple-system,"Segoe UI",sans-serif',INK='#EEF2F8';
     css+=
-    S+'.rail{position:relative;left:auto;top:auto;z-index:20;display:flex!important;flex-direction:row;align-items:center;gap:2px;width:fit-content;max-width:calc(100% - 24px);margin:2px auto 4px;padding:3px;border-radius:999px;background:linear-gradient(180deg,#f3f5f8,#b5bbc6);border:1px solid #fbfcfd;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px rgba(0,0,0,.3)}'+
+    S+'.rail{position:relative;left:auto;top:auto;z-index:20;display:flex!important;flex-direction:row;align-items:center;gap:2px;width:fit-content;max-width:calc(100% - 24px);margin:2px auto 4px;padding:3px;border-radius:999px;background:'+G+',rgba(18,27,46,.55);border:1px solid rgba(255,255,255,.22);box-shadow:'+SH+'}'+
     S+'.rail .rb,'+S+'.rail #keyBtn{width:auto;height:24px;min-height:24px;padding:0 13px;border-radius:999px;border:0;background:transparent;box-shadow:none;color:'+INK+';font-size:0;line-height:0;text-shadow:none;display:block;white-space:nowrap;-webkit-backdrop-filter:none;backdrop-filter:none}'+
     S+'.rail #keyBtn::before,'+S+'.rail .mo-rt::before,'+S+'.rail .mo-rs::before{font:600 12px/24px '+F+'}'+
     S+'.rail #keyBtn::before{content:"Map key"}'+S+'.rail .mo-rt::before{content:"Routes"}'+S+'.rail .mo-rs::before{content:"Reset"}'+
-    S+'.rail .rb:hover,'+S+'.rail #keyBtn:hover{background:rgba(27,34,44,.1)}'+
-    S+'.rail .rb.on,'+S+'.rail #keyBtn[aria-expanded=true]{background:rgba(27,34,44,.14);box-shadow:inset 0 0 0 1px rgba(27,34,44,.35);color:'+INK+'}'+
-    S+'.rail .rb:focus-visible,'+S+'.rail #keyBtn:focus-visible{outline:2px solid '+INK+';outline-offset:1px}'+
+    S+'.rail .rb:hover,'+S+'.rail #keyBtn:hover{background:rgba(255,255,255,.12)}'+
+    S+'.rail .rb.on,'+S+'.rail #keyBtn[aria-expanded=true]{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(240,186,98,.9);color:#F0BA62}'+
+    S+'.rail .rb:focus-visible,'+S+'.rail #keyBtn:focus-visible{outline:2px solid #F0BA62;outline-offset:1px}'+
     S+'.rail .rb.dim{opacity:.45}'+
     S+'.rail .key{position:absolute;left:50%;right:auto;top:calc(100% + 8px);bottom:auto;transform:translateX(-50%);width:min(300px,calc(100vw - 24px));max-height:60vh;overflow:auto;z-index:30}'+
     S+'.rail .rpop{left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:30}'+
@@ -53,6 +53,7 @@
     // wide screens (CEO 10/20): the main nav moves right and the title rises into the nav's row, top left; the silver bar stays under the sentence.
     /* wide-screen nav position and title size now live in header.js (one shared header) */
     '@media (min-width:901px){html.sub-glass.mapopts.nav-glass #stage{height:calc(100svh - 207px);min-height:480px}}   /* two-column layouts only: below 901 px the card sits under the map, and this height pushed it off an upright iPad */'+
+    S+'.rail{pointer-events:auto}'+   // 3.7.2 fix: on wide screens header.js turns clicks off on the header (it overlaps the map) and only re-enables the title, so the Map key and Reset bar inside it took no clicks since 8f6c92a
     '@media (prefers-reduced-motion:reduce){'+S+'.rail{transition:none!important}}';
   }
   var st=document.createElement('style');st.id='sd-css';st.textContent=css;document.head.appendChild(st);

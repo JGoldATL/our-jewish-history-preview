@@ -206,7 +206,7 @@ function paint(){
     let pos=null;
     for(const dy of [-26,8]){const bx={x:p[0]-w/2,y:p[1]+dy,w,h:fs+3};if(!hit(bx)){pos={bx,ty:dy<0?p[1]-11:p[1]+8+fs};break;}}
     if(!pos)continue;placed.push(pos.bx);
-    const t=el('text',{x:p[0],y:pos.ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#2A2016','font-family':"Georgia,'Times New Roman',serif",'letter-spacing':'.2px','paint-order':'stroke',stroke:'#FBF3E4','stroke-opacity':.92,'stroke-width':3.2,'stroke-linejoin':'round'},gL);t.textContent=name;t.setAttribute('class','plname');
+    const t=el('text',{x:p[0],y:pos.ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#2A2016','font-family':"'Cormorant Garamond',Georgia,'Times New Roman',serif",'letter-spacing':'.2px','paint-order':'stroke',stroke:'#FBF3E4','stroke-opacity':.92,'stroke-width':3.2,'stroke-linejoin':'round'},gL);t.textContent=name;t.setAttribute('class','plname');
   }
   /* the globe's sea and region names, only when zoomed in and only where they do not touch a city name */
   if(GEO&&V.degW<=(phone()?50:80)){const gs=phone()?12:13,boxes=[...placed];

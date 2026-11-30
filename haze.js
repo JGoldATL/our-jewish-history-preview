@@ -125,7 +125,7 @@ function drawOverlay(fin){
   x.save();x.globalAlpha=Math.min(1,fin);x.setLineDash([4,3]);x.lineWidth=1.2;x.strokeStyle='#183B4B';   // West Bank and Gaza, Western Sahara: thin dashed outline, no fill, no label, no wording
   for(const k in FIN.outlines)for(const ring of FIN.outlines[k]){x.beginPath();let pen=false;for(const [lo,la] of ring){const q=project(lo,la);if(q.vis){if(!pen){x.moveTo(q.x,q.y);pen=true;}else x.lineTo(q.x,q.y);}else pen=false;}x.stroke();}
   x.restore();
-  if(fin>0.6){x.save();x.globalAlpha=Math.min(1,(fin-0.6)/0.4);x.font='italic 12px Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';const boxes=[];
+  if(fin>0.6){x.save();x.globalAlpha=Math.min(1,(fin-0.6)/0.4);x.font='italic 500 14px "Cormorant Garamond", Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';const boxes=[];
     for(const s of FIN.states){if(view.deg>60&&s.area<20&&!s.star)continue;   // wide view: small states are unlabelled, but Kosovo always is (it carries the footnote asterisk)
      const q=project(s.lon,s.lat);if(!q.vis||q.x<10||q.x>w-10||q.y<10||q.y>h-10)continue;
       const t=s.name+(s.star?'*':''),tw=x.measureText(t).width,b={l:q.x-tw/2-3,r:q.x+tw/2+3,t:q.y-8,bt:q.y+8};if(boxes.some(o=>b.l<o.r&&b.r>o.l&&b.t<o.bt&&b.bt>o.t))continue;boxes.push(b);
@@ -239,5 +239,6 @@ function check(d){   // reports problems, never fixes them (same stance as the l
     if(DATA.mock||DATA.draft){$('mock').hidden=false;$('mock').textContent=DATA.mock?'MOCKUP: invented data':(CFG.draftLabel||'DRAFT: Dataset\u2019s placements, not signed off');}
     $('version').textContent=window.SITE_FOOTER;   // the one data version, from version.js
     setKey('haze');wire();initGL();const g=camTarget(0);if(g){view.lon=g.lon;view.lat=g.lat;if(FLAT)view.sc=g.sc;else{view.deg=g.deg;view.zoom=g.zoom;}}setPos(0);requestAnimationFrame(frame);
+    try{document.fonts.load('italic 500 14px "Cormorant Garamond"').then(()=>document.fonts.ready).then(()=>draw());}catch(x){}   // 3.7.2: the country names on the canvas are Cormorant; draw again once the font is ready so the first paint is never in the fallback face
   }catch(e){fail('This page could not load: '+e.message);}
 })();
