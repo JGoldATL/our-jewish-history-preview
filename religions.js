@@ -16,7 +16,11 @@ const LAYERS=[   // channel in the wash texture: r = Judaism, g = Christianity, 
   {id:'islam',name:'Islam',hex:'#4E7048',ch:2},
 ];
 const WASH_OP=.5;           // wash strength (Build's starting value, to tune with Jeffrey)
-const JEW_SIZE=.5;          // Jeffrey 1 Dec (1a): Jewish coverage at half the size of a Christian or Muslim place at the same level, so it reads as communities inside larger lands
+/* Jeffrey 1 Dec (1a, second ruling): Jewish coverage is community-sized, not the data's region-sized Radius km (600 / 300 / 150, Design's level scale):
+   level 5 = 150 km, 3 = 100 km, 1 = 60 km, with the soft edge kept close to the city. A Jewish level 0 is a true zero: the place shrinks away. */
+const JEW_KM=lv=>lv>=3?100+(150-100)*(lv-3)/2:60+(100-60)*(lv-1)/2;
+function jewKm(a,s){if(!a._mk)a._mk=Math.max(...Object.values(a.e).filter(Array.isArray).map(v=>v[0]),1);return JEW_KM(s.d*5)*Math.min(1,s.km/a._mk);}   // keeps the grow-in and shrink-away motion
+const kmOf=(ch,a,s)=>ch===0?jewKm(a,s):s.km;
 const JEW_OP=.72;           // Judaism is drawn on top, a little lighter, so the Christian or Muslim land under a Jewish community still shows
 const TRAVEL_MS=40000;       // Play: one continuous run, about 40 s end to end, no pauses at the stops (Jeffrey 1 Dec: "don't make pauses")
 const T0=-2000,T1=1932;      // timeline ends at 1932 (standing rule); arc labels 2000 BCE, 200, 1898
@@ -131,9 +135,9 @@ function drawWash(){
   wx.globalCompositeOperation='source-over';wx.clearRect(0,0,w,h);wx.globalCompositeOperation='lighter';
   for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;   // all three are organic coverage (Jeffrey 1 Dec)
     for(const a of L.anchors){const s=stateAt(a,L,year);if(!s)continue;const q=project(a.lon,a.lat);if(!q.vis)continue;
-      const km=s.km*(ly.ch===0?JEW_SIZE:1),rad=Math.max(ly.ch===0?6:10,view.R*Math.sin(Math.min(Math.PI/2,km/6371*90/view.deg)))/2;   // km to half-size canvas px
+      const km=kmOf(ly.ch,a,s),rad=Math.max(ly.ch===0?6:10,view.R*Math.sin(Math.min(Math.PI/2,km/6371*90/view.deg)))/2;   // km to half-size canvas px
       const m=WASH_OP*(.45+.55*s.d)*s.al*(ly.ch===0?JEW_OP:1);
-      for(const l of lobesFor(a))lobe(q.x/2+l.dx*rad,q.y/2+l.dy*rad,l.r*rad*1.3,l.sx,l.rot,m,ly.ch);}}
+      const sp=ly.ch===0?.55:1;for(const l of lobesFor(a))lobe(q.x/2+l.dx*rad*sp,q.y/2+l.dy*rad*sp,l.r*rad*(ly.ch===0?1.1:1.3),l.sx,l.rot,m,ly.ch);   /* Jewish lobes stay close to the city */}}
 }
 function size(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight,kh=($('keys')?.offsetHeight||0)+10;
   view.R=Math.max(80,Math.min(w*.42,(h-kh)*.40));view.cx=w/2;view.cy=Math.max(view.R+12,(h-kh)*.45);}
@@ -197,7 +201,7 @@ function play(){if(timer){pause();return;}if(glide){cancelAnimationFrame(glide);
    Dragging or zooming by hand hands the camera to the visitor until Play, Back, Next or the timeline is used. */
 let auto=true;const MIN_DEG=16,MAX_DEG=88,camCache=new Map();
 function ptsAt(y){const pts=[];for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;
-  for(const a of L.anchors){const st=stateAt(a,L,y);if(st&&st.al>.3)pts.push({lon:a.lon,lat:a.lat,km:st.km*(ly.ch===0?JEW_SIZE:1)});}}return pts;}
+  for(const a of L.anchors){const st=stateAt(a,L,y);if(st&&st.al>.3)pts.push({lon:a.lon,lat:a.lat,km:kmOf(ly.ch,a,st)});}}return pts;}
 function fitPts(pts,minDeg){
   if(!pts.length)return null;
   const lons=pts.map(p=>p.lon).sort((a,b)=>a-b);let gap=0,gi=0;for(let i=0;i<lons.length;i++){const g=(i?lons[i]-lons[i-1]:lons[0]+360-lons[lons.length-1]);if(g>gap){gap=g;gi=i;}}
@@ -213,7 +217,7 @@ function cached(k,f){const key=k+'|'+on.join()+'|'+Math.round(view.R);if(!camCac
 const overviewAt=y=>cached('o'+Math.round(y/5)*5,()=>fitPts(ptsAt(Math.round(y/5)*5),24));
 function focusFor(i){return cached('f'+i,()=>{const y0=STOPS[i],y1=STOPS[i+1],pts=[];
   for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;
-    for(const a of L.anchors){const A=a.e[y0],B=a.e[y1];if(!Array.isArray(B))continue;if(!Array.isArray(A)||B[0]>A[0]||B[1]>A[1])pts.push({lon:a.lon,lat:a.lat,km:B[0]*(ly.ch===0?JEW_SIZE:1)});}}
+    for(const a of L.anchors){const A=a.e[y0],B=a.e[y1];if(!Array.isArray(B))continue;if(!Array.isArray(A)||B[0]>A[0]||B[1]>A[1])pts.push({lon:a.lon,lat:a.lat,km:ly.ch===0?JEW_KM(B[1]):B[0]});}}
   return fitPts(pts,MIN_DEG);});}
 function camTarget(){
   const o=overviewAt(year);if(!o||!timer)return o;
