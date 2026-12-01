@@ -45,7 +45,10 @@ function prepare(L){for(const a of L.anchors){let prev=null;a.e={};for(const y o
   if(r){prev=prev?[Math.max(prev[0],r[0]),Math.max(prev[1],r[1])]:[r[0],r[1]];}
   a.e[y]=prev?prev.slice():null;}}}
 function stateAt(a,L,y){
-  const Y=L.years;if(!Y.length||y<Y[0])return null;
+  const Y=L.years;if(!Y.length)return null;
+  if(y<Y[0]){   /* before a religion's first data year it grows in from the previous stop (Christianity from 70 to 400, Islam from 400 to 700), never popping in full (Jeffrey 1 Dec) */
+    const B=a.e[Y[0]];let p=null;for(const s of STOPS)if(s<Y[0])p=s;if(!Array.isArray(B)||p===null||y<=p)return null;
+    const t=ease((y-p)/(Y[0]-p));return{km:B[0]*(.25+.75*t),d:B[1]/5,al:t};}
   if(y>=Y[Y.length-1]){const s=a.e[Y[Y.length-1]];return Array.isArray(s)?{km:s[0],d:s[1]/5,al:1}:null;}   // hold the last data year to 1932
   let i=0;while(i<Y.length-2&&y>=Y[i+1])i++;
   const A=a.e[Y[i]],B=a.e[Y[i+1]],t=ease((y-Y[i])/(Y[i+1]-Y[i]));
