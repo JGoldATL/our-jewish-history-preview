@@ -15,7 +15,7 @@ const LAYERS=[   // channel in the wash texture: r = Judaism, g = Christianity, 
   {id:'christianity',name:'Christianity',hex:'#E8B923',ch:1},
   {id:'islam',name:'Islam',hex:'#4E7048',ch:2},
 ];
-const LAYER_OP=.36;          // layer opacity (Design's comp value is a stand-in; Build's starting value, to be tuned with Jeffrey)
+const WASH_OP=.42;           // wash strength for Christianity and Islam (Build's starting value, to tune with Jeffrey)
 const HOLD_MS=3000,TRAVEL_MS=26000;   // PROPOSED pace: 3 s on each stop, 26 s of travel end to end (Design proposed 5 s and 40 s for fewer stops; Jeffrey and Build set the real timing)
 const T0=-2000,T1=1932;      // timeline ends at 1932 (standing rule); arc labels 2000 BCE, 200, 1898
 let DATA=null,STOPS=[],year=0,timer=null,last=0,holdUntil=0,dragging=false;
@@ -68,7 +68,7 @@ void main(){
  col=mix(clamp(sea,0.,1.),col,land);
  vec3 w=texture2D(uWash,vec2(gl_FragCoord.x/uSize.x,1.-gl_FragCoord.y/uSize.y)).rgb;
  w=.86*(1.-exp(-2.2*w))*land*uOn;                                                          // soft response, clipped to land: water stays clear
- col=mix(col,uI,w.b);col=mix(col,uX,w.g);col=mix(col,uJ,w.r);       // bottom to top: Islam, Christianity, Judaism
+ col=mix(col,uI,w.b);col=mix(col,uX,w.g);                                                 // Islam, then Christianity; Judaism is drawn as points on top       // bottom to top: Islam, Christianity, Judaism
  vec3 n=vec3(d.x,-d.y,sqrt(max(0.,1.-r*r)));vec3 L=normalize(vec3(-.45,.55,.75));
  col*=(.62+.48*max(dot(n,L),0.))*(1.-.55*pow(r,3.2));
  col+=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),24.)*.10;
@@ -102,18 +102,39 @@ function project(lon,lat){
   const dp=d*90/view.deg,r=Math.sin(Math.min(dp,Math.PI/2));
   return {x:view.cx+view.R*r*Math.sin(th),y:view.cy-view.R*r*Math.cos(th),vis:dp<Math.PI/2};
 }
-/* three soft rings per piece (Design 3b): outer about .95 x L at 1.35 x radius; middle 1.2 x L x depth at .85 x radius; core 1.6 x L x depth at .42 x radius; each capped at 1 */
-function ring(x,y,rad,a,ch){if(a<=.003||rad<1)return;const c=['255,0,0','0,255,0','0,0,255'][ch],g=wx.createRadialGradient(x,y,0,x,y,rad);
-  for(const [o,f] of [[0,1],[.3,.85],[.55,.55],[.75,.28],[.9,.09],[1,0]])g.addColorStop(o,`rgba(${c},${a*f})`);   /* a soft, blurred edge (no hard rim) */wx.fillStyle=g;wx.fillRect(x-rad,y-rad,rad*2,rad*2);}
+/* Jeffrey 1 Dec (1a, 2a), replacing Design's three rings: Christianity and Islam are broad, organic washes, each place a cluster of soft
+   overlapping lobes (the Islamic Rule page's shapes) that melt into one another; depth (level) sets how strong. Judaism is drawn as small
+   blue points on top (drawPoints), so Jewish communities read as minorities living inside Christian and Muslim lands, not as equal areas. */
+function rng(n){return()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function lobesFor(a){if(a._lobes)return a._lobes;const r=rng(hash(a.id)),L=[],tilt=r()*Math.PI,wide=.85+r()*.5;
+  L.push({dx:0,dy:0,r:.62+r()*.12,sx:1.1+r()*.4,rot:tilt});
+  for(let k=0;k<5;k++){const ang=r()*Math.PI*2,d=.28+r()*.4;L.push({dx:Math.cos(ang)*d*wide,dy:Math.sin(ang)*d/wide,r:.38+r()*.34,sx:.7+r()*.8,rot:r()*Math.PI});}
+  a._lobes=L;return L;}
+function lobe(x,y,rad,sx,rot,m,ch){const r=Math.max(2,rad),c=['255,0,0','0,255,0','0,0,255'][ch];wx.save();wx.translate(x,y);wx.rotate(rot);wx.scale(sx,1);
+  const g=wx.createRadialGradient(0,0,0,0,0,r);for(const [o,f] of [[0,1],[.45,.85],[.75,.4],[1,0]])g.addColorStop(o,`rgba(${c},${m*f})`);
+  wx.fillStyle=g;wx.fillRect(-r,-r,r*2,r*2);wx.restore();}
 function drawWash(){
   const c=$('gl'),w=Math.round(c.clientWidth/2),h=Math.round(c.clientHeight/2);if(wc.width!==w||wc.height!==h){wc.width=w;wc.height=h;}
   wx.globalCompositeOperation='source-over';wx.clearRect(0,0,w,h);wx.globalCompositeOperation='lighter';
-  for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;
+  for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||ly.ch===0||!on[ly.ch])continue;   // Judaism is drawn as points, not a wash
     for(const a of L.anchors){const s=stateAt(a,L,year);if(!s)continue;const q=project(a.lon,a.lat);if(!q.vis)continue;
-      const rad=view.R*Math.sin(Math.min(Math.PI/2,s.km/6371*90/view.deg))/2;   // km to half-size canvas px
-      const x=q.x/2,y=q.y/2,al=s.al;
-      ring(x,y,rad*1.35,Math.min(1,.95*LAYER_OP)*al,ly.ch);ring(x,y,rad*.85,Math.min(1,1.2*LAYER_OP*s.d)*al,ly.ch);ring(x,y,rad*.42,Math.min(1,1.6*LAYER_OP*s.d)*al,ly.ch);}}
+      const rad=Math.max(10,view.R*Math.sin(Math.min(Math.PI/2,s.km/6371*90/view.deg)))/2;   // km to half-size canvas px
+      const m=WASH_OP*(.45+.55*s.d)*s.al;
+      for(const l of lobesFor(a))lobe(q.x/2+l.dx*rad,q.y/2+l.dy*rad,l.r*rad*1.3,l.sx,l.rot,m,ly.ch);}}
 }
+/* Jewish communities: small points, sized by level (5, 3, 1) and always far smaller than the washes; they grow in and fade out with the data */
+const PT={5:7,3:5,1:3.4};
+function drawPoints(){
+  const c=$('ov'),dpr=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);if(!on[0])return;
+  const L=DATA.layers.find(l=>l.id==='judaism');if(!L)return;const k=Math.max(.8,Math.min(1.5,view.R/320));
+  for(const a of L.anchors){const s=stateAt(a,L,year);if(!s)continue;const q=project(a.lon,a.lat);if(!q.vis)continue;
+    const lv=s.d*5,base=lv>=3?PT[3]+(PT[5]-PT[3])*(lv-3)/2:PT[1]+(PT[3]-PT[1])*(lv-1)/2;a._mk=a._mk||Math.max(...Object.values(a.s).map(v=>v[0]));const r=base*k*Math.max(.25,Math.min(1,s.km/a._mk*1.4));   // size by level; shrinks with the piece when it ends
+    x.globalAlpha=Math.max(0,Math.min(1,s.al));
+    x.beginPath();x.arc(q.x,q.y,Math.max(1.5,r)+1.6,0,Math.PI*2);x.fillStyle='rgba(246,235,214,.85)';x.fill();   // thin cream halo so the blue reads on any colour
+    x.beginPath();x.arc(q.x,q.y,Math.max(1.5,r),0,Math.PI*2);x.fillStyle='#0038B8';x.fill();}
+  x.globalAlpha=1;}
 function size(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight,kh=($('keys')?.offsetHeight||0)+10;
   view.R=Math.max(80,Math.min(w*.42,(h-kh)*.40));view.cx=w/2;view.cy=Math.max(view.R+12,(h-kh)*.45);}
 function draw(){
@@ -125,7 +146,7 @@ function draw(){
   gl.uniform3f(uni.uOn,on[0]?1:0,on[1]?1:0,on[2]?1:0);
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,washTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,wc);
   gl.drawArrays(gl.TRIANGLES,0,6);
-  drawArc();
+  drawPoints();drawArc();
 }
 
 /* ---------- the arc under the globe: no tick marks, no new marks; labels 2000 BCE, 200, 1898 ---------- */
