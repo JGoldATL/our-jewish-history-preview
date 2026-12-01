@@ -165,6 +165,15 @@ function sheetCardMilestones(){const sc=DATA.sheet?.cards;if(!sc?.length||/[?&]e
   // 3.8.0: a page may limit the walk to a set of record IDs (the Expulsions page sets window.OJJ_ONLY)
   const only=Array.isArray(window.OJJ_ONLY)?new Set(window.OJJ_ONLY):null;
   return sc.filter(c=>!only||only.has(c.id)).map(c=>({record:c,type:'sheet',date:Math.max(DATA.timeline.start,Math.round(c.startYear))})).filter(m=>Number.isFinite(m.date)&&m.date<=DATA.timeline.end).sort((a,b)=>a.date-b.date);}
+/* 3.8.0: a page may add its own cards (window.OJJ_EXTRA, a JSON file of card records) and, with window.OJJ_FIT, start its timeline and open at its earliest card.
+   The Expulsions page uses it for the Records v1 rows with Page = Expulsions. A card with no place yet still shows; the globe just does not move for it. */
+async function addPageCards(){
+  if(window.OJJ_EXTRA){try{const x=await (await fetch(window.OJJ_EXTRA)).json(),have=new Set(DATA.sheet.cards.map(c=>c.id));
+    const cs=(x.cards||[]).filter(c=>c&&c.id&&!have.has(c.id)&&Number.isFinite(c.startYear)&&c.startYear<=DATA.timeline.end);
+    DATA.sheet.cards.push(...cs);if(Array.isArray(window.OJJ_ONLY))window.OJJ_ONLY.push(...cs.map(c=>c.id));}catch(e){console.warn('extra cards not loaded',e);}}
+  if(window.OJJ_FIT&&Array.isArray(window.OJJ_ONLY)){const only=new Set(window.OJJ_ONLY),inc=DATA.sheet.cards.filter(c=>only.has(c.id)&&Number.isFinite(c.startYear)).sort((a,b)=>a.startYear-b.startYear);
+    if(inc.length){const y0=Math.max(-2000,Math.round(inc[0].startYear));DATA.timeline.start=y0;DATA.timeline.earlyUntil=Math.max(y0,DATA.timeline.earlyUntil??y0);DATA.presentation=Object.assign({},DATA.presentation,{openingYear:y0,openingCard:inc[0].id});}}
+}
 function buildMilestones(){milestones=[];GROUPS=new Map();const fromSheet=sheetCardMilestones();if(fromSheet){milestones=fromSheet;return;}const add=(col,type)=>{for(const r of col){const date=type==='movement'?(r.dateRange?.start??r.rendering?.window?.[1]):type==='event'?r.dateRange?.start:r.startDate;if(Number.isFinite(date)&&date>=DATA.timeline.start&&date<=DATA.timeline.end)milestones.push({record:r,type,date});}};
   add(DATA.populations,'population');add(DATA.movements,'movement');add(DATA.historicalEvents,'event');add(DATA.communityDestructions,'destruction');add(DATA.populationChanges,'change');milestones.sort((a,b)=>a.date-b.date);
   // One card per event. (1) Branches of one event (same title and date, e.g. the three Assyrian routes) share a single card; the card shows all branches.
@@ -557,7 +566,7 @@ function addSheetEras(){
 function eraLabel(y,frame){const r=selected?.record;if(r&&ERA_OF.size){const m=milestones.find(k=>k.record===r),e=m&&Math.round(y)===m.date&&m.date>=200?ERA_OF.get(r.id):null;if(e>=3&&ERA_NAME.has(e))return ERA_NAME.get(e);}return frame.era?.title||'';}
 async function boot(){
   try{
-    const res=await fetch('data/history.json');DATA=plainCEDeep(await res.json());if(window.OJJ_TL){Object.assign(DATA.timeline,window.OJJ_TL.timeline||{});DATA.presentation=Object.assign({},DATA.presentation,window.OJJ_TL.presentation||{});}   /* 3.8.0: a page may narrow the timeline (Expulsions starts at its first card) */try{GEO=await (await fetch('data/geo.json')).json();}catch(_){GEO=null;}assertHistory(DATA);addSheetMovements();addSheetEras();$('arcSlider').setAttribute('aria-valuemin',DATA.timeline.start);$('arcSlider').setAttribute('aria-valuemax',DATA.timeline.end);INDEX=indexData(DATA);
+    const res=await fetch('data/history.json');DATA=plainCEDeep(await res.json());if(window.OJJ_TL){Object.assign(DATA.timeline,window.OJJ_TL.timeline||{});DATA.presentation=Object.assign({},DATA.presentation,window.OJJ_TL.presentation||{});}   /* 3.8.0: a page may narrow the timeline (Expulsions starts at its first card) */try{GEO=await (await fetch('data/geo.json')).json();}catch(_){GEO=null;}assertHistory(DATA);addSheetMovements();addSheetEras();await addPageCards();$('arcSlider').setAttribute('aria-valuemin',DATA.timeline.start);$('arcSlider').setAttribute('aria-valuemax',DATA.timeline.end);INDEX=indexData(DATA);
     buildTimeline();buildMilestones();initGL();initInteraction();
     position=posForYear(DATA.presentation?.openingYear??-1208);$('version').textContent=window.SITE_FOOTER;   // v0.7.7 (CEO): site version; data version
     layout();

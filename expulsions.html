@@ -53,7 +53,7 @@ if(/^(www\.)?ourjewishhistory\.com$|^jgoldatl\.github\.io$/.test(location.hostna
 <div class="rule"></div>
 <div class="prompt" id="prompt">
 <div class="eyebrow">Expulsions</div>
-<p>See where Jews were driven out, from Alexandria in 415 to the Russian front in 1915.</p>
+<p>See where and when Jews were driven out.</p>
 <div class="row"><button type="button" class="pill primary" id="introPlay"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5,1.5 L13.5,8 L3.5,14.5 Z"/></svg><span>Play the expulsions</span></button><button type="button" class="pill" id="introExplore">Explore on my own ↓</button></div>
 </div>
 <article id="story">
@@ -74,8 +74,9 @@ if(/^(www\.)?ourjewishhistory\.com$|^jgoldatl\.github\.io$/.test(location.hostna
 /* 3.8.0 Expulsions (Jeffrey 30 Nov, 2b and 2a): the Our History card walk limited to the records whose "Legacy event type" (Records v1, column AH) is Expulsion.
    23 records, all LOCKED with approved cards; checked against the Master Sheet export of 1 Dec 2026. Update this list when Dataset changes that column. */
 window.OJJ_ONLY=["EVT-0108","EVT-0109","EVT-0048","EVT-0124","EVT-0125","EVT-0053","EVT-0055","EVT-0056","EVT-0126","EVT-0057","EVT-0101","EVT-0059","EVT-0060","EVT-0128","EVT-0129","EVT-0131","EVT-0132","EVT-0068","EVT-0073","EVT-0134","EVT-0075","EVT-0135","EVT-0143"];
-/* the timeline starts at the first expulsion card (415), so Play does not cross 2,400 empty years */
-window.OJJ_TL={timeline:{start:415,earlyUntil:415},presentation:{openingYear:415,openingCard:'EVT-0108'}};</script>
+/* Jeffrey 1 Dec: add the Expulsions-page records Dataset has (Page = Expulsions, LOCKED, up to 1932); places and card text follow from Dataset.
+   The timeline starts at the earliest card and the page opens on it. */
+window.OJJ_EXTRA='data/expulsions.json';window.OJJ_FIT=true;</script>
 <script src="engine.js"></script>
 <script src="version.js"></script>
 <script src="share.js"></script>
