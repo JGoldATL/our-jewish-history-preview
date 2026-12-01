@@ -342,6 +342,7 @@ header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-featu
  html.nav-glass body>main.layout{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
  html body main.layout #stage{height:auto!important;min-height:0!important;max-height:none!important}
  html body main.layout>#panel{height:auto!important;min-height:0!important;max-height:none!important}
+ html body main.layout>#panel:has(>.prompt:not([hidden])){overflow-y:auto;scrollbar-width:thin}   /* a short window: the opening prompt scrolls inside the column rather than being cut off */
  @media (max-height:760px){html body #panel .year{font-size:58px;letter-spacing:-1.5px}html body #panel .year span{font-size:24px}html body main.layout>#panel{gap:8px}}
 }
 </style>

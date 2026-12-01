@@ -1,0 +1,108 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<!-- Google Analytics 4: production only (counts visits on ourjewishhistory.com and jgoldatl.github.io, not previews or local files) -->
+<script>
+if(/^(www\.)?ourjewishhistory\.com$|^jgoldatl\.github\.io$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-W0VSWJ8FCS';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-W0VSWJ8FCS');}
+</script>
+<title>Our Jewish Journey: Expulsions</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="maps.css">
+
+<header class="top">
+<div class="brand"><h1>Expulsions</h1><p>Where and when Jews were driven out</p></div>
+<div class="tools">
+<a class="pill quiz" id="quizLink" href="quiz.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/><path d="M1.5 8h13" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="10.3" cy="5.6" r="2" fill="#f2a65a"/></svg>Take a Quiz</a>
+<a class="pill" id="moveLink" href="movements.html">Movements</a>
+<button type="button" class="pill" id="keyBtn" aria-expanded="false" aria-controls="key">Map key</button>
+<div class="seg" id="options" role="group" aria-label="Map options" hidden><button type="button" data-trails="off" aria-pressed="true">This moment</button><button type="button" data-trails="on" aria-pressed="false">With past routes</button></div>
+<button type="button" class="pill" id="reset">Reset</button>
+<div class="key" id="key" hidden>
+<h2>Map key</h2>
+<div><svg width="44" height="18" aria-hidden="true"><ellipse cx="22" cy="9" rx="20" ry="8" fill="#2E5AA8" opacity=".75"/></svg>Jewish presence. Darker means larger, not a census.</div>
+<div><svg width="44" height="18" aria-hidden="true"><path d="M2,13 Q22,2 34,8 L33,3 L43,10 L31,15 L32,11 Q22,7 4,16 Z" fill="#B8352B" stroke="#FFF2DE"/></svg>Forced or persecution-driven movement</div>
+<div><svg width="44" height="18" aria-hidden="true"><path d="M2,13 Q22,2 34,8 L33,3 L43,10 L31,15 L32,11 Q22,7 4,16 Z" fill="#2D6CB8" stroke="#FFF2DE"/></svg>Movement toward the Land of Israel</div>
+<div><svg width="44" height="18" aria-hidden="true"><path d="M2,13 Q22,2 34,8 L33,3 L43,10 L31,15 L32,11 Q22,7 4,16 Z" fill="#41464A" stroke="#FFF2DE"/></svg>Other documented movement</div>
+<div><svg width="44" height="18" aria-hidden="true"><path d="M2,13 Q22,2 34,8 L33,3 L43,10 L31,15 L32,11 Q22,7 4,16 Z" fill="rgba(255,242,222,.5)" stroke="#3F463F" stroke-dasharray="3 2"/></svg>Biblical or traditional account</div>
+<div><svg width="44" height="18" aria-hidden="true"><path d="M2,13 Q22,2 34,8 L33,3 L43,10 L31,15 L32,11 Q22,7 4,16 Z" fill="#41464A" stroke="#2A2F33" stroke-dasharray="3 2"/></svg>Contested route</div>
+<div><svg width="30" height="30" viewBox="-18 -18 36 36" aria-hidden="true" data-sym="oct"></svg>Murdered community</div>
+<div><svg width="30" height="30" viewBox="-18 -18 36 36" aria-hidden="true" data-sym="sq"></svg>Community no longer exists</div>
+<div><svg width="30" height="30" viewBox="-18 -18 36 36" aria-hidden="true" data-sym="splitI"></svg>Forced conversion to Islam</div>
+<div><svg width="30" height="30" viewBox="-18 -18 36 36" aria-hidden="true" data-sym="split"></svg>Forced conversion to Christianity</div>
+</div>
+</div>
+</header>
+
+<main class="layout">
+<section id="stage" class="cover-on" aria-label="Expulsions">
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="ov" role="group" aria-label="Interactive globe. Drag to turn it; pinch or scroll to zoom.">
+<defs id="ovDefs"><filter id="routeShadow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+<g id="lGeo"></g><g id="lRoute"></g><g id="lMark"></g><g id="lLabel"></g>
+</svg>
+<div id="cover"><h2>Expulsions</h2><div class="csub">Driven out, again and again</div><p>Press Play to step through them, card by card.</p><button type="button" id="coverPlay">Play</button></div>
+<svg id="arc" aria-hidden="true"><g id="arcWrap"><g id="arcStatic"></g><g id="arcLive"></g></g></svg>
+<div class="arcSlider" id="arcSlider" role="slider" tabindex="0" aria-label="Timeline: use arrow keys to move by a year, Page Up and Page Down to jump between events" aria-valuemin="-2000" aria-valuemax="200">Timeline</div>
+</section>
+
+<aside id="panel" class="inviting" aria-live="polite">
+<div><div class="year" id="year">1208<span>BCE</span></div><div class="era" id="era"></div><div class="shareSlot" id="shareSlot" hidden></div></div>
+<div class="rule"></div>
+<div class="prompt" id="prompt">
+<div class="eyebrow">Expulsions</div>
+<p>See where Jews were driven out, from Alexandria in 415 to the Russian front in 1915.</p>
+<div class="row"><button type="button" class="pill primary" id="introPlay"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5,1.5 L13.5,8 L3.5,14.5 Z"/></svg><span>Play the expulsions</span></button><button type="button" class="pill" id="introExplore">Explore on my own ↓</button></div>
+</div>
+<article id="story">
+<div class="kicker" id="storyKicker"></div>
+<div class="sdate" id="storyDate"></div>
+<h2 id="storyTitle"></h2>
+<p id="storyText"></p>
+<p id="storyMeanwhile" hidden><em>Meanwhile…</em><span id="storyMeanwhileText"></span></p>
+</article>
+<div class="mnav"><div class="pgHost" id="pgHost"></div><button type="button" class="pill primary" id="play" aria-pressed="false" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path id="playIco" d="M3.5,1.5 L13.5,8 L3.5,14.5 Z"/></svg><span id="playLbl">Play</span></button></div>
+<button type="button" class="sheetHandle" id="sheetHandle" aria-expanded="false" aria-controls="story" aria-label="Show the full card"></button>
+</aside>
+</main>
+<footer class="foot"><span>Drag the globe to turn it · pinch or scroll to zoom</span><span class="footR"><button type="button" class="linkBtn" id="sourcesLink">Sources</button><span id="version"></span></span></footer>
+<div class="dlgWrap" id="sourcesDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle"><div class="dlgHead"><h2 id="sourcesTitle">Sources</h2><button type="button" id="sourcesClose" class="round" aria-label="Close sources">×</button></div><p class="dlgNote">Every reference used on this map, in one place.</p><ul id="allSources"></ul></div></div>
+<div class="error" id="error" hidden></div>
+<script>window.OJJ_EVENTS=true;
+/* 3.8.0 Expulsions (Jeffrey 30 Nov, 2b and 2a): the Our History card walk limited to the records whose "Legacy event type" (Records v1, column AH) is Expulsion.
+   23 records, all LOCKED with approved cards; checked against the Master Sheet export of 1 Dec 2026. Update this list when Dataset changes that column. */
+window.OJJ_ONLY=["EVT-0108","EVT-0109","EVT-0048","EVT-0124","EVT-0125","EVT-0053","EVT-0055","EVT-0056","EVT-0126","EVT-0057","EVT-0101","EVT-0059","EVT-0060","EVT-0128","EVT-0129","EVT-0131","EVT-0132","EVT-0068","EVT-0073","EVT-0134","EVT-0075","EVT-0135","EVT-0143"];
+/* the timeline starts at the first expulsion card (415), so Play does not cross 2,400 empty years */
+window.OJJ_TL={timeline:{start:415,earlyUntil:415},presentation:{openingYear:415,openingCard:'EVT-0108'}};</script>
+<script src="engine.js"></script>
+<script src="version.js"></script>
+<script src="share.js"></script>
+<script src="quizcore.js"></script>
+<script src="quizprompt.js"></script>
+<script src="pager.js"></script>
+<script src="symbols.js"></script>
+<script>window.OJJ_COVER=true;</script>
+<script src="app.js"></script>
+<script>
+/* Phone bottom sheet (portrait, up to 620 px wide): tap the handle, or swipe up on the card, to open it fully; swipe down to see the globe again. */
+(function(){
+  var mq=window.matchMedia('(max-width:620px) and (orientation:portrait)'),panel=document.getElementById('panel'),story=document.getElementById('story'),handle=document.getElementById('sheetHandle');
+  if(!panel||!story||!handle)return;
+  function set(full){full=!!full&&mq.matches;document.body.classList.toggle('sheet-full',full);panel.classList.toggle('full',full);handle.setAttribute('aria-expanded',full?'true':'false');handle.setAttribute('aria-label',full?'Show the globe':'Show the full card');story.scrollTop=0;window.dispatchEvent(new Event('resize'));}
+  handle.addEventListener('click',function(){set(!panel.classList.contains('full'));});
+  var y0=null,x0=0;
+  panel.addEventListener('touchstart',function(e){y0=e.touches.length===1?e.touches[0].clientY:null;x0=e.touches.length===1?e.touches[0].clientX:0;},{passive:true});
+  panel.addEventListener('touchend',function(e){if(y0===null||!mq.matches)return;var dy=y0-e.changedTouches[0].clientY,dx=Math.abs(e.changedTouches[0].clientX-x0);y0=null;
+    if(!panel.classList.contains('full')&&dy>28&&!panel.classList.contains('inviting'))set(true);
+    else if(panel.classList.contains('full')&&dy<-40&&story.scrollTop<=2)set(false);
+    else if(!panel.classList.contains('full')&&dy<-40&&dx<Math.abs(dy)*.5&&story.classList.contains('pinned')&&window.OJJCloseCard)window.OJJCloseCard();}   /* 3.7.1: with the X gone, a swipe down on the half-open sheet closes a pinned card */,{passive:true});
+  panel.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#prev,#next,#play'))story.scrollTop=0;});
+  var onMq=function(){if(!mq.matches)set(false);};if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+})();
+</script>
+<script src="nav.js"></script>
+<script src="pill.js"></script>
+<script src="header.js"></script>
+<script src="subnav.js"></script>

@@ -73,12 +73,27 @@
   function glassMount(){
     var P=window.OJJPill;if(!P)return;var root=document.documentElement;root.classList.add('nav-glass');
     var s=document.createElement('style');s.textContent=CSS_G;document.head.appendChild(s);
-    var cur=({'events.html':'events','index.html':null,'':null,'movements.html':'movements','jewhate.html':'jewhate','jewhate-entry.html':'jewhate','archaeology.html':'archaeology','thankjews.html':'thankjews','thankjews-entry.html':'thankjews','haze.html':'haze','quiz.html':'quiz','roadmap.html':'roadmap','strategy.html':'strategy','feedback.html':'feedback'})[here];
+    var cur=({'events.html':'events','index.html':null,'':null,'movements.html':'movements','expulsions.html':'movements','jewhate.html':'jewhate','jewhate-entry.html':'jewhate','archaeology.html':'archaeology','thankjews.html':'thankjews','thankjews-entry.html':'thankjews','haze.html':'haze','quiz.html':'quiz','roadmap.html':'roadmap','strategy.html':'strategy','feedback.html':'feedback'})[here];
     function go(it){if(it.value===cur){if(cur==='quiz')location.reload();return;}location.href=it.href;}
     var main=[{label:'Our History',value:'events',href:'events.html'},{label:'Our Journeys',value:'movements',href:'movements.html'},{label:'JewHate',value:'jewhate',href:'jewhate.html'},{label:'Archaeology',value:'archaeology',href:'archaeology.html'},{label:'Islamic Rule',value:'haze',href:'haze.html'},{label:'Thank Jews',value:'thankjews',href:'thankjews.html'},{label:'Quiz',value:'quiz',href:'quiz.html'}];
     var bar=document.createElement('div');bar.className='gn';bar.id='gnBar';
     var pMain=P.create({label:'Pages',items:main,value:main.some(function(m){return m.value===cur;})?cur:null,always:true,scroll:true,cue:true,cls:'gp-nav',onSelect:go});
     bar.appendChild(pMain.el);document.body.insertBefore(bar,document.body.firstChild);pMain.refresh();
+    /* 3.8.0 (Jeffrey 30 Nov, 2b): the Our Journeys section has a sub-nav, Our Journeys and Expulsions, that slides down from the pill. Wide screens: it hangs under the pill and takes no layout height. Narrower: it sits under the pill in the nav row. */
+    if(cur==='movements'){
+      var subItems=[{label:'Our Journeys',value:'movements.html',href:'movements.html'},{label:'Expulsions',value:'expulsions.html',href:'expulsions.html'}];
+      var pSub=P.create({label:'Our Journeys pages',items:subItems,value:here,always:true,cls:'gp-sub',onSelect:function(it){if(it.value!==here)location.href=it.href;}});
+      var sw=document.createElement('div');sw.className='gn-sub';sw.id='gnSub';sw.appendChild(pSub.el);bar.appendChild(sw);bar.classList.add('has-sub');pSub.refresh();
+      var ss=document.createElement('style');ss.textContent=
+        '.gn.has-sub{flex-wrap:wrap}'+
+        '.gn-sub{flex:0 0 100%;display:flex;justify-content:center;margin-top:6px;pointer-events:none}.gn-sub>*{pointer-events:auto}'+
+        '.gp-sub .gp-btn{font-size:13px;min-height:30px;padding:0 12px;display:flex;align-items:center}'+
+        '.gn-sub .gp{transform-origin:top center;animation:gnSubIn .45s cubic-bezier(.3,.7,.2,1) .15s both}'+
+        '@keyframes gnSubIn{from{opacity:0;transform:translateY(-22px) scaleY(.6)}to{opacity:1;transform:none}}'+
+        '@media (min-width:950px){.gn-sub{position:absolute;right:24px;top:calc(100% + 2px);margin:0;flex:none;width:var(--nav-w,auto);justify-content:center}}'+
+        '@media (prefers-reduced-motion:reduce){.gn-sub .gp{animation:none}}';
+      document.head.appendChild(ss);
+    }
     // More (hamburger, bottom left) is the original control; the Sources entry opens the Sources dialog on the globe
     menu.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-sources]');if(a){var sl=document.getElementById('sourcesLink');if(sl){e.preventDefault();set(false);sl.click();}}});
     var foot=document.querySelector('footer.foot');
