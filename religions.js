@@ -237,11 +237,23 @@ function wire(){
   window.addEventListener('resize',()=>{arcKey='';draw();});
   if(window.OJJShare)OJJShare.attach($('shareSlot'),{kind:'religions',label:false,getTitle:()=>'The Growth of Religion | Our Jewish Journey',getUrl:()=>location.origin+location.pathname});
 }
+/* INTERIM (Jeffrey 1 Dec, "a"): until Dataset fills the gaps in Islam Presence (North Africa first), the Islam layer is drawn from the
+   Islamic Rule page's data (data/haze.json, the LOCKED Islam Haze Anchors: 77 regional places, waves 600 to 2020). In that file a 0 before a
+   place's first wave means "not yet" (no row); a 0 after it means the place ended (level 0, it shrinks away). Remove this when Islam Presence is filled. */
+async function useRuleIslam(){
+  try{const r=await fetch('data/haze.json');if(!r.ok)return;const h=await r.json();const years=h.snapshots.map(x=>x.year);
+    const anchors=h.anchors.map(a=>{const s={};let on=false;let last=0;a.s.forEach((v,i)=>{if(v[1]>0){s[years[i]]=[v[0],v[1]];on=true;last=v[0];}else if(on){s[years[i]]=[last,0];on=false;}});   // each end is a level 0; a place that comes back starts again
+      return{id:'HZ-'+a.id,name:a.name,lat:a.lat,lon:a.lon,s};}).filter(a=>Object.keys(a.s).length);
+    const i=DATA.layers.findIndex(L=>L.id==='islam');if(i>=0)DATA.layers[i]={id:'islam',name:'Islam',years,anchors,source:'data/haze.json (interim)'};
+  }catch(e){console.warn('Islamic Rule data not loaded; Islam Presence kept',e);}
+}
 (async()=>{
   try{
     const r=await fetch('data/religions.json');if(!r.ok)throw new Error('Could not load data/religions.json');DATA=await r.json();
     if(!Array.isArray(DATA.layers)||DATA.layers.length!==3)throw new Error('data/religions.json needs three layers');
-    DATA.layers.forEach(prepare);STOPS=[...new Set(DATA.layers.flatMap(L=>L.years))].filter(y=>y<=T1).sort((a,b)=>a-b);buildKnots();
+    STOPS=[...new Set(DATA.layers.flatMap(L=>L.years))];   // Back / Next stops come from religions.json (Jewish, Christian and Islam Presence years)
+    await useRuleIslam();
+    DATA.layers.forEach(prepare);STOPS=STOPS.filter(y=>y<=T1).sort((a,b)=>a-b);buildKnots();
     if($('version'))$('version').textContent=window.SITE_FOOTER||'';
     initGL();wire();setYear(STOPS[0]);size();{const g=camTarget();if(g){view.lon=g.lon;view.lat=g.lat;view.sc=g.sc;}}requestAnimationFrame(frame);   // the page opens at the first stop, framed
   }catch(e){const m=$('error');if(m){m.hidden=false;m.textContent='This page could not load: '+e.message;}}
