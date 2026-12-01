@@ -15,7 +15,7 @@ const LAYERS=[   // channel in the wash texture: r = Judaism, g = Christianity, 
   {id:'christianity',name:'Christianity',hex:'#E8B923',ch:1},
   {id:'islam',name:'Islam',hex:'#4E7048',ch:2},
 ];
-const WASH_OP=.42;           // wash strength for Christianity and Islam (Build's starting value, to tune with Jeffrey)
+const WASH_OP=.5;           // wash strength for Christianity and Islam (Build's starting value, to tune with Jeffrey)
 const HOLD_MS=3000,TRAVEL_MS=26000;   // PROPOSED pace: 3 s on each stop, 26 s of travel end to end (Design proposed 5 s and 40 s for fewer stops; Jeffrey and Build set the real timing)
 const T0=-2000,T1=1932;      // timeline ends at 1932 (standing rule); arc labels 2000 BCE, 200, 1898
 let DATA=null,STOPS=[],year=0,timer=null,last=0,holdUntil=0,dragging=false;
@@ -49,6 +49,9 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;
 uniform vec2 uC;uniform float uR;uniform vec2 uCen;uniform float uK;uniform sampler2D uW;uniform sampler2D uG;uniform vec4 uGB;uniform float uDpr;uniform vec2 uSize;uniform sampler2D uWash;
 uniform vec3 uJ;uniform vec3 uX;uniform vec3 uI;uniform vec3 uOn;
+float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1.,0.)),f.x),mix(hh(i+vec2(0.,1.)),hh(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){return .5*vn(p)+.27*vn(p*2.03+7.1)+.15*vn(p*4.1+3.7)+.08*vn(p*8.3+1.3);}
 void main(){
  vec2 px=vec2(gl_FragCoord.x,uSize.y-gl_FragCoord.y)/uDpr;
  vec2 d=(px-uC)/uR;float r=length(d);
@@ -67,8 +70,10 @@ void main(){
  col=mix(col,vec3(lum),land*.32);col*=mix(vec3(1.),vec3(.96,.99,1.02),land);             // cool land: 32 percent toward grey, then x0.96, x0.99, x1.02
  col=mix(clamp(sea,0.,1.),col,land);
  vec3 w=texture2D(uWash,vec2(gl_FragCoord.x/uSize.x,1.-gl_FragCoord.y/uSize.y)).rgb;
- w=.86*(1.-exp(-2.2*w))*land*uOn;                                                          // soft response, clipped to land: water stays clear
- col=mix(col,uI,w.b);col=mix(col,uX,w.g);                                                 // Islam, then Christianity; Judaism is drawn as points on top       // bottom to top: Islam, Christianity, Judaism
+ float nz=.6*fbm(vec2(LON,LAT)*.22)+.4*fbm(vec2(LON,LAT)*.9+11.);                                                             // noise fixed to the ground, so edges do not swim as the globe turns
+ vec3 e=clamp((w-.14+(nz-.5)*.9)/.38,0.,1.);e=e*e*(3.-2.*e);                                   // ragged, organic edges where the wash thins out
+ w=.84*e*(.55+.45*min(vec3(1.),w*1.5))*land*uOn;                                               // stronger where the presence is deeper; clipped to land: water stays clear
+ col=mix(col,col*.62,w.b*.55);col=mix(col,uI,w.b);   /* Islam: the land is darkened under the green first, so the green reads on pale green-grey land */col=mix(col,uX,w.g);                                                 // Islam, then Christianity; Judaism is drawn as points on top       // bottom to top: Islam, Christianity, Judaism
  vec3 n=vec3(d.x,-d.y,sqrt(max(0.,1.-r*r)));vec3 L=normalize(vec3(-.45,.55,.75));
  col*=(.62+.48*max(dot(n,L),0.))*(1.-.55*pow(r,3.2));
  col+=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),24.)*.10;
@@ -108,8 +113,8 @@ function project(lon,lat){
 function rng(n){return()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function lobesFor(a){if(a._lobes)return a._lobes;const r=rng(hash(a.id)),L=[],tilt=r()*Math.PI,wide=.85+r()*.5;
-  L.push({dx:0,dy:0,r:.62+r()*.12,sx:1.1+r()*.4,rot:tilt});
-  for(let k=0;k<5;k++){const ang=r()*Math.PI*2,d=.28+r()*.4;L.push({dx:Math.cos(ang)*d*wide,dy:Math.sin(ang)*d/wide,r:.38+r()*.34,sx:.7+r()*.8,rot:r()*Math.PI});}
+  L.push({dx:0,dy:0,r:.5+r()*.12,sx:1.2+r()*.5,rot:tilt});
+  for(let k=0;k<8;k++){const ang=tilt+(k/8)*Math.PI*2+(r()-.5)*.9,d=.35+r()*.6;L.push({dx:Math.cos(ang)*d*wide,dy:Math.sin(ang)*d/wide,r:.26+r()*.36,sx:.6+r()*1.1,rot:r()*Math.PI});}   // eight lobes spread unevenly: no place reads as a circle
   a._lobes=L;return L;}
 function lobe(x,y,rad,sx,rot,m,ch){const r=Math.max(2,rad),c=['255,0,0','0,255,0','0,0,255'][ch];wx.save();wx.translate(x,y);wx.rotate(rot);wx.scale(sx,1);
   const g=wx.createRadialGradient(0,0,0,0,0,r);for(const [o,f] of [[0,1],[.45,.85],[.75,.4],[1,0]])g.addColorStop(o,`rgba(${c},${m*f})`);
@@ -124,7 +129,7 @@ function drawWash(){
       for(const l of lobesFor(a))lobe(q.x/2+l.dx*rad,q.y/2+l.dy*rad,l.r*rad*1.3,l.sx,l.rot,m,ly.ch);}}
 }
 /* Jewish communities: small points, sized by level (5, 3, 1) and always far smaller than the washes; they grow in and fade out with the data */
-const PT={5:7,3:5,1:3.4};
+const PT={5:4.6,3:3.4,1:2.4};   // small: a community, not an area
 function drawPoints(){
   const c=$('ov'),dpr=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
   const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);if(!on[0])return;
@@ -132,7 +137,7 @@ function drawPoints(){
   for(const a of L.anchors){const s=stateAt(a,L,year);if(!s)continue;const q=project(a.lon,a.lat);if(!q.vis)continue;
     const lv=s.d*5,base=lv>=3?PT[3]+(PT[5]-PT[3])*(lv-3)/2:PT[1]+(PT[3]-PT[1])*(lv-1)/2;a._mk=a._mk||Math.max(...Object.values(a.s).map(v=>v[0]));const r=base*k*Math.max(.25,Math.min(1,s.km/a._mk*1.4));   // size by level; shrinks with the piece when it ends
     x.globalAlpha=Math.max(0,Math.min(1,s.al));
-    x.beginPath();x.arc(q.x,q.y,Math.max(1.5,r)+1.6,0,Math.PI*2);x.fillStyle='rgba(246,235,214,.85)';x.fill();   // thin cream halo so the blue reads on any colour
+    x.beginPath();x.arc(q.x,q.y,Math.max(1.5,r)+1.1,0,Math.PI*2);x.fillStyle='rgba(246,235,214,.7)';x.fill();   // thin cream halo so the blue reads on any colour
     x.beginPath();x.arc(q.x,q.y,Math.max(1.5,r),0,Math.PI*2);x.fillStyle='#0038B8';x.fill();}
   x.globalAlpha=1;}
 function size(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight,kh=($('keys')?.offsetHeight||0)+10;
