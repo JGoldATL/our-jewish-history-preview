@@ -329,10 +329,10 @@ header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-featu
 #story:has(#shareSlot.inCard)>.back+.kicker{padding-right:0}
 #story:has(#shareSlot.inCard)>.back{padding-right:46px}
 @media (max-width:620px) and (orientation:portrait){#shareSlot.inCard{top:2px;right:0}}
-/* 3.8.0 (Jeffrey 30 Nov, item 5): on wide screens the year and card column starts beside the page title, just under the nav pill, not below the Map key row */
-@media (min-width:950px) and (orientation:landscape){
- #panel{z-index:47;margin-top:calc(-1 * (var(--hdr-h,150px) - var(--gn-h,58px) - 2px));padding-top:0}
- @media (max-height:1100px){#panel{height:max(480px,calc(100svh - var(--gn-h,58px) - 63px))}}
+/* 3.8.0 (Jeffrey 30 Nov, item 5, revised after seeing preview): on wide screens the top of the big year is flush with the top of the map */
+@media (min-width:901px) and (orientation:landscape){
+ #panel{padding-top:0}
+ #panel>div:first-child .year{margin-top:-4px}
 }
 /* ===== 3.8.0 (Jeffrey 30 Nov, item 1): computers and tablets held sideways see the whole page, footer included, with no scroll. The map and the card take whatever height is left after the nav, title and footer. Phones keep scrolling. ===== */
 @media (min-width:901px) and (orientation:landscape){
