@@ -1,5 +1,5 @@
 'use strict';
-/* 3.8.0 Religions page ("The Growth of Religion"): Judaism, Christianity and Islam as soft layers on the globe, one shared timeline.
+/* 3.8.0 Religions page ("The Growth of Religion"): Judaism, Christianity and Islam as soft layers on a FLAT world map (Jeffrey 1 Dec: back to the flat map), one shared timeline.
    Spec: Design's section 3 (19 Nov) with Design to Build, 30 Nov, on top:
    * Data: data/religions.json (tools/sheet-to-religions.py): LOCKED anchors only, snapshot years up to 1932.
    * Levels 5 / 3 / 1 come with their own radius (600 / 300 / 150 km); depth = level / 5. Level 0 = ended: keeps its size and shrinks away.
@@ -26,7 +26,7 @@ const TRAVEL_MS=40000;       // Play: one continuous run, about 40 s end to end,
 const T0=-2000,T1=1932;      // timeline ends at 1932 (standing rule); arc labels 2000 BCE, 200, 1898
 let DATA=null,STOPS=[],year=0,timer=null,dragging=false;
 const on=[true,true,true];
-const view={lon:28,lat:33,deg:82,R:0,cx:0,cy:0};
+const view={lon:28,lat:33,sc:4,cx:0,cy:0,x0:0,y0:0,x1:0,y1:0};   // flat map: sc is pixels per degree; x0..y1 is the map's box in the stage
 
 /* ---------- year <-> arc position: every gap between stops gets the same room; the long run-in before the first stop and the run-out after the last get less ---------- */
 let KN=[],KW=[];
@@ -63,36 +63,28 @@ function stateAt(a,L,y){
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;
 uniform vec2 uC;uniform float uR;uniform vec2 uCen;uniform float uK;uniform sampler2D uW;uniform sampler2D uG;uniform vec4 uGB;uniform float uDpr;uniform vec2 uSize;uniform sampler2D uWash;
-uniform vec3 uJ;uniform vec3 uX;uniform vec3 uI;uniform vec3 uOn;
+uniform vec3 uJ;uniform vec3 uX;uniform vec3 uI;uniform vec3 uOn;uniform vec4 uBox;
 float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1.,0.)),f.x),mix(hh(i+vec2(0.,1.)),hh(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){return .5*vn(p)+.27*vn(p*2.03+7.1)+.15*vn(p*4.1+3.7)+.08*vn(p*8.3+1.3);}
 void main(){
  vec2 px=vec2(gl_FragCoord.x,uSize.y-gl_FragCoord.y)/uDpr;
- vec2 d=(px-uC)/uR;float r=length(d);
- if(r>1.0){gl_FragColor=vec4(0.);return;}
- float dp=asin(min(r,1.0));float del=dp/uK;float th=atan(d.x,-d.y);
- float p0=uCen.y,l0=uCen.x;
- float lat=asin(sin(p0)*cos(del)+cos(p0)*sin(del)*cos(th));
- float lon=l0+atan(sin(th)*sin(del)*cos(p0),cos(del)-sin(p0)*sin(lat));
- float LON=mod(degrees(lon)+180.,360.)-180.,LAT=degrees(lat);
+ vec2 q=abs(px-(uBox.xy+uBox.zw)*.5)-(uBox.zw-uBox.xy)*.5+14.;float bd=length(max(q,0.))+min(max(q.x,q.y),0.)-14.;   // the map's box, corners rounded 14 px
+ if(bd>0.){gl_FragColor=vec4(0.);return;}
+ vec2 d=(px-uC)/uR;float LON=mod(degrees(uCen.x)+d.x+180.,360.)-180.,LAT=degrees(uCen.y)-d.y;
+ if(abs(LAT)>84.){gl_FragColor=vec4(.055,.094,.133,1.);return;}
  vec3 col;
- if(LON>=uGB.x&&LON<=uGB.y&&LAT>=uGB.z&&LAT<=uGB.w){col=texture2D(uG,vec2((LON-uGB.x)/(uGB.y-uGB.x),(uGB.w-LAT)/(uGB.w-uGB.z))).rgb;}
- else{col=texture2D(uW,vec2((LON+180.)/360.,(90.-LAT)/180.)).rgb;}
+ col=texture2D(uW,vec2((LON+180.)/360.,(90.-LAT)/180.)).rgb;
+ float gw=clamp(min(min(LON-uGB.x,uGB.y-LON),min(LAT-uGB.z,uGB.w-LAT))/5.,0.,1.);                  // the detailed region picture fades into the world picture over 5 degrees: no seam on the flat map
+ if(gw>0.)col=mix(col,texture2D(uG,vec2((LON-uGB.x)/(uGB.y-uGB.x),(uGB.w-LAT)/(uGB.w-uGB.z))).rgb,gw);
  float land=smoothstep(0.07,0.0,col.b-col.r);
- float lum=dot(col,vec3(.3,.59,.11));
- vec3 sea=vec3(.169,.322,.424)*(lum/.2866);                                              // water recolour: #2B526C at the pixel's own brightness (Design 3a)
- col=mix(col,vec3(lum),land*.32);col*=mix(vec3(1.),vec3(.96,.99,1.02),land);             // cool land: 32 percent toward grey, then x0.96, x0.99, x1.02
- col=mix(clamp(sea,0.,1.),col,land);
+ /* Jeffrey 1 Dec: the same colours as Our Journeys and the Our History globe: their sand-and-teal pictures as they are (no cool land, no water recolour). */                                              // water recolour: #2B526C at the pixel's own brightness (Design 3a)
  vec3 w=texture2D(uWash,vec2(gl_FragCoord.x/uSize.x,1.-gl_FragCoord.y/uSize.y)).rgb;
  float nz=.6*fbm(vec2(LON,LAT)*.22)+.4*fbm(vec2(LON,LAT)*.9+11.);                                                             // noise fixed to the ground, so edges do not swim as the globe turns
  vec3 e=clamp((w-.14+(nz-.5)*.9)/.38,0.,1.);e=e*e*(3.-2.*e);                                   // ragged, organic edges where the wash thins out
  w=.84*e*(.55+.45*min(vec3(1.),w*1.5))*land*uOn;                                               // stronger where the presence is deeper; clipped to land: water stays clear
- col=mix(col,col*.62,w.b*.55);col=mix(col,uI,w.b);   /* Islam: the land is darkened under the green first, so the green reads on pale green-grey land */col=mix(col,uX,w.g);col=mix(col,uJ,w.r*.8);                         // Islam, Christianity, then Judaism on top, a little see-through       // bottom to top: Islam, Christianity, Judaism
- vec3 n=vec3(d.x,-d.y,sqrt(max(0.,1.-r*r)));vec3 L=normalize(vec3(-.45,.55,.75));
- col*=(.62+.48*max(dot(n,L),0.))*(1.-.55*pow(r,3.2));
- col+=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),24.)*.10;
- float a=clamp((1.-r)*uR*uDpr,0.,1.);
+ col=mix(col,col*.7,w.b*.4);col=mix(col,uI,w.b);   /* Islam: the land is darkened a little under the green first, so the green reads on the sand */col=mix(col,uX,w.g);col=mix(col,uJ,w.r*.8);                         // Islam, Christianity, then Judaism on top, a little see-through       // bottom to top: Islam, Christianity, Judaism
+ float a=clamp(-bd*uDpr,0.,1.);
  gl_FragColor=vec4(col*a,a);
 }`;
 let gl,uni={},texReady=0,washTex;const wc=document.createElement('canvas'),wx=wc.getContext('2d');
@@ -103,25 +95,19 @@ function initGL(){
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
   const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-  for(const n of ['uC','uR','uCen','uK','uW','uG','uGB','uDpr','uSize','uWash','uJ','uX','uI','uOn'])uni[n]=gl.getUniformLocation(p,n);
+  for(const n of ['uC','uR','uCen','uW','uG','uGB','uDpr','uSize','uWash','uJ','uX','uI','uOn','uBox'])uni[n]=gl.getUniformLocation(p,n);
   gl.uniform1i(uni.uW,0);gl.uniform1i(uni.uG,1);gl.uniform1i(uni.uWash,2);gl.uniform4f(uni.uGB,-20,80,0,60);
   gl.uniform3fv(uni.uJ,rgb(LAYERS[0].hex));gl.uniform3fv(uni.uX,rgb(LAYERS[1].hex));gl.uniform3fv(uni.uI,rgb(LAYERS[2].hex));
   washTex=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,washTex);
   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
-  loadTex('images/m1/tex-world.jpg',0,true);loadTex('images/m1/tex-region.jpg',1,false);
+  loadTex('images/tex-world.jpg',0,true);loadTex('images/tex-region.jpg',1,false);   // the Our History globe's sand-and-teal pictures, as Our Journeys uses
 }
 function loadTex(src,unit,wrap,tries){tries=tries||0;const img=new Image();img.onerror=()=>{if(tries<3)setTimeout(()=>loadTex(src,unit,wrap,tries+1),1500*(tries+1));};
   img.onload=()=>{gl.activeTexture(gl.TEXTURE0+unit);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);texReady++;draw();};img.src=src;}
-function project(lon,lat){
-  const l0=view.lon*D2R,p0=view.lat*D2R,l=lon*D2R,p=lat*D2R;
-  const cosd=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l-l0);
-  const d=Math.acos(Math.max(-1,Math.min(1,cosd)));
-  const th=Math.atan2(Math.sin(l-l0)*Math.cos(p),Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l-l0));
-  const dp=d*90/view.deg,r=Math.sin(Math.min(dp,Math.PI/2));
-  return {x:view.cx+view.R*r*Math.sin(th),y:view.cy-view.R*r*Math.cos(th),vis:dp<Math.PI/2};
-}
+function project(lon,lat){const dx=((lon-view.lon+540)%360+360)%360-180;return{x:view.cx+dx*view.sc,y:view.cy-(lat-view.lat)*view.sc,vis:true};}
+const kmPx=km=>view.sc*km/111.32;   // km to screen pixels on the flat map
 /* Jeffrey 1 Dec, replacing Design's three rings: all three religions are organic coverage, each place a cluster of soft overlapping
    lobes (the Islamic Rule page's shapes) that melt into one another; depth (level) sets how strong. Judaism sits on top, slightly see-through. */
 function rng(n){return()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -138,41 +124,44 @@ function drawWash(){
   wx.globalCompositeOperation='source-over';wx.clearRect(0,0,w,h);wx.globalCompositeOperation='lighter';
   for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;   // all three are organic coverage (Jeffrey 1 Dec)
     for(const a of L.anchors){const s=stateAt(a,L,year);if(!s)continue;const q=project(a.lon,a.lat);if(!q.vis)continue;
-      const km=kmOf(ly.ch,a,s),rad=Math.max(ly.ch===0?6:10,view.R*Math.sin(Math.min(Math.PI/2,km/6371*90/view.deg)))/2;   // km to half-size canvas px
+      const km=kmOf(ly.ch,a,s),rad=Math.max(ly.ch===0?3:5,kmPx(km))/2;   // km to half-size canvas px
+      if(q.x+rad*4<view.x0||q.x-rad*4>view.x1||q.y+rad*4<view.y0||q.y-rad*4>view.y1)continue;
       const m=WASH_OP*(.45+.55*s.d)*s.al*(ly.ch===0?JEW_OP:1);
       const sp=ly.ch===0?.55:1;for(const l of lobesFor(a))lobe(q.x/2+l.dx*rad*sp,q.y/2+l.dy*rad*sp,l.r*rad*(ly.ch===0?1.1:1.3),l.sx,l.rot,m,ly.ch);   /* Jewish lobes stay close to the city */}}
 }
-function size(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight,kh=($('keys')?.offsetHeight||0)+10;
-  view.R=Math.max(80,Math.min(w*.42,(h-kh)*.40));view.cx=w/2;view.cy=Math.max(view.R+12,(h-kh)*.45);}
+const ARC_H=64;   // room under the map for the timeline
+function size(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight,kh=($('keys')?.offsetHeight||0)+8;
+  view.x0=0;view.y0=0;view.x1=w;view.y1=Math.max(120,h-kh-ARC_H);view.cx=w/2;view.cy=view.y1/2;}
+function minSc(){return Math.max((view.x1-view.x0)/360,(view.y1-view.y0)/168);}   // never smaller than the whole world
+function clampView(){view.sc=Math.max(minSc(),Math.min(40,view.sc));const hh=(view.y1-view.y0)/2/view.sc;view.lat=Math.max(-84+hh,Math.min(84-hh,view.lat));view.lon=((view.lon+540)%360)-180;}
 function draw(){
   if(!gl||texReady<2||!DATA)return;const c=$('gl'),dpr=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
-  size();drawWash();
+  size();clampView();drawWash();
   gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform2f(uni.uC,view.cx,view.cy);gl.uniform1f(uni.uR,view.R);gl.uniform2f(uni.uCen,view.lon*D2R,view.lat*D2R);gl.uniform1f(uni.uK,90/view.deg);gl.uniform1f(uni.uDpr,dpr);gl.uniform2f(uni.uSize,c.width,c.height);
+  gl.uniform2f(uni.uC,view.cx,view.cy);gl.uniform1f(uni.uR,view.sc);gl.uniform2f(uni.uCen,view.lon*D2R,view.lat*D2R);gl.uniform4f(uni.uBox,view.x0,view.y0,view.x1,view.y1);gl.uniform1f(uni.uDpr,dpr);gl.uniform2f(uni.uSize,c.width,c.height);
   gl.uniform3f(uni.uOn,on[0]?1:0,on[1]?1:0,on[2]?1:0);
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,washTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,wc);
   gl.drawArrays(gl.TRIANGLES,0,6);
   drawArc();
 }
 
-/* ---------- the arc under the globe: no tick marks, no new marks; labels 2000 BCE, 200, 1898 ---------- */
+/* ---------- the timeline under the flat map: a gentle curve, no tick marks, no new marks; labels 2000 BCE, 200, 1898 ---------- */
 const NS='http://www.w3.org/2000/svg';
-const ARC={a0:156*D2R,a1:24*D2R};   // from lower left, round the bottom, to lower right
-function arcR(){return view.R*1.1;}
-function arcPt(u,off){const a=ARC.a0+(ARC.a1-ARC.a0)*u,r=arcR()+(off||0);return [view.cx+r*Math.cos(a),view.cy+r*Math.sin(a)];}
+function arcGeo(){const xL=view.x0+28,xR=view.x1-28,yb=view.y1+18;return{xL,xR,yb,sag:16};}
+function arcPt(u,off){const g=arcGeo(),x=g.xL+(g.xR-g.xL)*u,y=g.yb+g.sag*(1-(2*u-1)*(2*u-1))+(off||0);return[x,y];}   // dips gently in the middle
 function el(n,at,p){const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);if(p)p.appendChild(e);return e;}
-function arcPath(u0,u1){const [x0,y0]=arcPt(u0),[x1,y1]=arcPt(u1),r=arcR(),large=Math.abs(ARC.a1-ARC.a0)*(u1-u0)>Math.PI?1:0;return `M${x0},${y0}A${r},${r} 0 ${large} 0 ${x1},${y1}`;}
+function arcPath(u0,u1){let d='';const n=Math.max(2,Math.round(64*(u1-u0)));for(let k=0;k<=n;k++){const [x,y]=arcPt(u0+(u1-u0)*k/n);d+=(k?'L':'M')+x.toFixed(1)+','+y.toFixed(1);}return d;}
 let arcKey='';
 function drawArc(){
-  const s=$('arc'),k=[view.cx,view.cy,view.R].map(Math.round).join(',');
+  const s=$('arc'),k=[view.x0,view.x1,view.y1].map(Math.round).join(',');
   if(k!==arcKey){arcKey=k;s.innerHTML='';
     el('path',{d:arcPath(0,1),class:'arcHalo'},s);el('path',{d:arcPath(0,1),class:'arcTrack'},s);el('path',{d:arcPath(0,1e-6),class:'arcFill',id:'arcFill'},s);
-    for(const y of [T0,200,1898]){const u=y2u(y),[x,yy]=arcPt(u,-22),a=ARC.a0+(ARC.a1-ARC.a0)*u;const t=el('text',{x,y:yy,class:'tick','text-anchor':Math.cos(a)<-.3?'start':Math.cos(a)>.3?'end':'middle','dominant-baseline':'middle'},s);t.textContent=yLabel(y);}   // labels sit inside the arc
+    for(const y of [T0,200,1898]){const u=y2u(y),[x,yy]=arcPt(u,20);const t=el('text',{x,y:yy,class:'tick','text-anchor':u<.05?'start':u>.95?'end':'middle','dominant-baseline':'middle'},s);t.textContent=yLabel(y);}
     el('path',{d:arcPath(0,1),class:'arcHit',id:'arcHit'},s);el('circle',{r:9,class:'bead',id:'bead'},s);}
   const u=y2u(year),[bx,by]=arcPt(u);$('bead').setAttribute('cx',bx);$('bead').setAttribute('cy',by);$('arcFill').setAttribute('d',arcPath(0,Math.max(1e-6,u)));
 }
-function uFromPointer(e){const r=$('arc').getBoundingClientRect(),x=e.clientX-r.left-view.cx,y=e.clientY-r.top-view.cy;let a=Math.atan2(y,x);if(a<-Math.PI/2)a+=2*Math.PI;return Math.max(0,Math.min(1,(a-ARC.a0)/(ARC.a1-ARC.a0)));}
+function uFromPointer(e){const r=$('arc').getBoundingClientRect(),g=arcGeo();return Math.max(0,Math.min(1,(e.clientX-r.left-g.xL)/(g.xR-g.xL)));}
 
 /* ---------- stops, controls ---------- */
 function setYear(y){year=Math.max(T0,Math.min(T1,y));
@@ -202,37 +191,33 @@ function play(){if(timer){pause();return;}if(glide){cancelAnimationFrame(glide);
    During Play the camera swings in toward the focus in the middle of each stretch and back out to the overview at each stop,
    turning the globe as it goes. Not playing: it rests on the overview. It eases toward its target every frame.
    Dragging or zooming by hand hands the camera to the visitor until Play, Back, Next or the timeline is used. */
-let auto=true;const MIN_DEG=16,MAX_DEG=88,camCache=new Map();
+let auto=true;const camCache=new Map(),OVER_MAX=16,FOCUS_MAX=22;   // pixels per degree: how far the overview and the focus may zoom in
 function ptsAt(y){const pts=[];for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;
   for(const a of L.anchors){const st=stateAt(a,L,y);if(st&&st.al>.3)pts.push({lon:a.lon,lat:a.lat,km:kmOf(ly.ch,a,st)});}}return pts;}
-function fitPts(pts,minDeg){
+function fitPts(pts,maxSc){
   if(!pts.length)return null;
   const lons=pts.map(p=>p.lon).sort((a,b)=>a-b);let gap=0,gi=0;for(let i=0;i<lons.length;i++){const g=(i?lons[i]-lons[i-1]:lons[0]+360-lons[lons.length-1]);if(g>gap){gap=g;gi=i;}}
-  const lon=((lons[gi]+(360-gap)/2+540)%360)-180;   // the narrowest stretch of longitude that holds every place
-  const la=pts.map(p=>p.lat),lat=Math.max(-50,Math.min(62,(Math.min(...la)+Math.max(...la))/2));
-  const sv={lon:view.lon,lat:view.lat,deg:view.deg};let deg=MAX_DEG;view.lon=lon;view.lat=lat;
-  for(let d=minDeg;d<=MAX_DEG;d+=2){view.deg=d;let ok=true;
-    for(const p of pts){const q=project(p.lon,p.lat);const rpx=view.R*Math.sin(Math.min(Math.PI/2,p.km/6371*90/d))*.6;
-      if(!q.vis||q.x-rpx<view.cx-view.R*.9||q.x+rpx>view.cx+view.R*.9||q.y-rpx<view.cy-view.R*.9||q.y+rpx>view.cy+view.R*.9){ok=false;break;}}
-    if(ok){deg=d;break;}}
-  view.lon=sv.lon;view.lat=sv.lat;view.deg=sv.deg;return{lon,lat,deg};}
-function cached(k,f){const key=k+'|'+on.join()+'|'+Math.round(view.R);if(!camCache.has(key)){if(camCache.size>400)camCache.clear();camCache.set(key,f());}return camCache.get(key);}
-const overviewAt=y=>cached('o'+Math.round(y/5)*5,()=>fitPts(ptsAt(Math.round(y/5)*5),24));
+  const spanX=360-gap,lon=((lons[gi]+spanX/2+540)%360)-180;   // the narrowest stretch of longitude that holds every place
+  const la=pts.map(p=>p.lat),lat0=Math.min(...la),lat1=Math.max(...la),pad=Math.max(...pts.map(p=>p.km))/111.32*.8+3;
+  const w=view.x1-view.x0,h=view.y1-view.y0,sc=Math.max(minSc(),Math.min(maxSc,w/(spanX+2*pad),h/(lat1-lat0+2*pad)));
+  return{lon,lat:(lat0+lat1)/2,sc};}
+function cached(k,f){const key=k+'|'+on.join()+'|'+Math.round(view.x1)+'x'+Math.round(view.y1);if(!camCache.has(key)){if(camCache.size>400)camCache.clear();camCache.set(key,f());}return camCache.get(key);}
+const overviewAt=y=>cached('o'+Math.round(y/5)*5,()=>fitPts(ptsAt(Math.round(y/5)*5),OVER_MAX));
 function focusFor(i){return cached('f'+i,()=>{const y0=STOPS[i],y1=STOPS[i+1],pts=[];
   for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;
     for(const a of L.anchors){const A=a.e[y0],B=a.e[y1];if(!Array.isArray(B))continue;if(!Array.isArray(A)||B[0]>A[0]||B[1]>A[1])pts.push({lon:a.lon,lat:a.lat,km:ly.ch===0?JEW_KM(B[1]):B[0]});}}
-  return fitPts(pts,MIN_DEG);});}
+  return fitPts(pts,FOCUS_MAX);});}
 function camTarget(){
   const o=overviewAt(year);if(!o||!timer)return o;
   let i=-1;for(let k=0;k<STOPS.length-1;k++)if(year>=STOPS[k]&&year<STOPS[k+1])i=k;if(i<0)return o;
-  const f=focusFor(i);if(!f||f.deg>=o.deg-4)return o;
+  const f=focusFor(i);if(!f||f.sc<=o.sc*1.15)return o;
   const k=(y2u(year)-y2u(STOPS[i]))/(y2u(STOPS[i+1])-y2u(STOPS[i])),b=Math.pow(Math.sin(Math.PI*Math.max(0,Math.min(1,k))),1.2)*.85;   // in toward the change mid-stretch, back out at each stop
-  const dl=((f.lon-o.lon+540)%360)-180;return{lon:((o.lon+dl*b+540)%360)-180,lat:o.lat+(f.lat-o.lat)*b,deg:o.deg+(f.deg-o.deg)*b};}
+  const dl=((f.lon-o.lon+540)%360)-180;return{lon:((o.lon+dl*b+540)%360)-180,lat:o.lat+(f.lat-o.lat)*b,sc:o.sc*Math.pow(f.sc/o.sc,b)};}
 let lastF=0;
 function frame(t){const dt=Math.min(.1,(t-(lastF||t))/1000);lastF=t;
-  if(auto&&DATA&&view.R){const g=camTarget();if(g){const k=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-dt*1.4);
-    const dl=((g.lon-view.lon+540)%360)-180,nl=view.lon+dl*k,nla=view.lat+(g.lat-view.lat)*k,nd=view.deg+(g.deg-view.deg)*k;
-    if(Math.abs(dl)*k+Math.abs(nla-view.lat)+Math.abs(nd-view.deg)>.002){view.lon=((nl+540)%360)-180;view.lat=nla;view.deg=nd;draw();}}}
+  if(auto&&DATA&&view.x1){const g=camTarget();if(g){const k=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-dt*1.4);
+    const dl=((g.lon-view.lon+540)%360)-180,nl=view.lon+dl*k,nla=view.lat+(g.lat-view.lat)*k,ns=view.sc*Math.pow(g.sc/view.sc,k);
+    if(Math.abs(dl)*k+Math.abs(nla-view.lat)+Math.abs(Math.log(ns/view.sc))*40>.002){view.lon=((nl+540)%360)-180;view.lat=nla;view.sc=ns;draw();}}}
   requestAnimationFrame(frame);}
 function wire(){
   $('back').addEventListener('click',()=>{auto=true;step(-1);});$('next').addEventListener('click',()=>{auto=true;step(1);});$('play').addEventListener('click',play);
@@ -244,11 +229,11 @@ function wire(){
   const cv=$('gl'),ptrs=new Map();let pinch=0;
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=0;pause();});
   cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;auto=false;
-    if(ptrs.size===1){const dpp=1/(view.R*90/view.deg)/D2R;view.lon-=(e.clientX-p.x)*dpp/Math.max(.2,Math.cos(view.lat*D2R));view.lat=Math.max(-70,Math.min(80,view.lat+(e.clientY-p.y)*dpp));p.x=e.clientX;p.y=e.clientY;}
-    else{p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)view.deg=Math.max(14,Math.min(88,view.deg*pinch/d));pinch=d;}
+    if(ptrs.size===1){view.lon-=(e.clientX-p.x)/view.sc;view.lat+=(e.clientY-p.y)/view.sc;p.x=e.clientX;p.y=e.clientY;}
+    else{p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)view.sc*=d/pinch;pinch=d;}
     draw();});
   const up2=e=>{ptrs.delete(e.pointerId);pinch=0;};cv.addEventListener('pointerup',up2);cv.addEventListener('pointercancel',up2);
-  cv.addEventListener('wheel',e=>{e.preventDefault();auto=false;view.deg=Math.max(14,Math.min(88,view.deg*(e.deltaY<0?1/1.1:1.1)));draw();},{passive:false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();auto=false;view.sc*=e.deltaY<0?1.1:1/1.1;draw();},{passive:false});
   window.addEventListener('resize',()=>{arcKey='';draw();});
   if(window.OJJShare)OJJShare.attach($('shareSlot'),{kind:'religions',label:false,getTitle:()=>'The Growth of Religion | Our Jewish Journey',getUrl:()=>location.origin+location.pathname});
 }
@@ -258,6 +243,6 @@ function wire(){
     if(!Array.isArray(DATA.layers)||DATA.layers.length!==3)throw new Error('data/religions.json needs three layers');
     DATA.layers.forEach(prepare);STOPS=[...new Set(DATA.layers.flatMap(L=>L.years))].filter(y=>y<=T1).sort((a,b)=>a-b);buildKnots();
     if($('version'))$('version').textContent=window.SITE_FOOTER||'';
-    initGL();wire();setYear(STOPS[0]);size();{const g=camTarget();if(g){view.lon=g.lon;view.lat=g.lat;view.deg=g.deg;}}requestAnimationFrame(frame);   // the page opens at the first stop, framed
+    initGL();wire();setYear(STOPS[0]);size();{const g=camTarget();if(g){view.lon=g.lon;view.lat=g.lat;view.sc=g.sc;}}requestAnimationFrame(frame);   // the page opens at the first stop, framed
   }catch(e){const m=$('error');if(m){m.hidden=false;m.textContent='This page could not load: '+e.message;}}
 })();
