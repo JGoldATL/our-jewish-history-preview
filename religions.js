@@ -184,28 +184,64 @@ function glideTo(y){pause();if(glide)cancelAnimationFrame(glide);const y0=year,u
   const f=t=>{const k=ms?Math.min(1,(t-t0)/ms):1;setYear(u2y(u0+(u1-u0)*ease(k)));if(k<1)glide=requestAnimationFrame(f);else{glide=null;setYear(y);}};glide=requestAnimationFrame(f);}
 let target=null;
 function step(d){const from=glide&&target!==null?target:year;let j;if(d>0)j=STOPS.findIndex(s=>s>from+.5);else{j=-1;for(let k=0;k<STOPS.length;k++)if(STOPS[k]<from-.5)j=k;}if(j>=0&&j<STOPS.length){target=STOPS[j];glideTo(STOPS[j]);}}   // quick presses keep stepping from where the handle is going
-function tick(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(t<holdUntil){timer=requestAnimationFrame(tick);return;}
-  const u=y2u(year),u2=u+dt*1000/TRAVEL_MS;let y=u2y(Math.min(1,u2));const nx=STOPS.find(s=>s>year+.01);
-  if(nx!==undefined&&y>=nx){y=nx;holdUntil=t+HOLD_MS;}
-  setYear(y);if(y>=T1-.01){pause();return;}timer=requestAnimationFrame(tick);}
+/* Play (Jeffrey 1 Dec: smooth transitions): the handle eases out of each stop and eases into the next, holds there to read, then moves on.
+   A gap gets travel time in proportion to its room on the arc (never under 1.6 s). */
+let seg=null;
+function nextStop(){const n=STOPS.find(s=>s>year+.5);return n===undefined?T1:n;}
+function startSeg(t){const to=nextStop();seg={u0:y2u(year),u1:y2u(to),to,t0:t,dur:Math.max(1600,(y2u(to)-y2u(year))*TRAVEL_MS)};}
+function tick(t){
+  if(t<holdUntil){timer=requestAnimationFrame(tick);return;}
+  if(!seg)startSeg(t);
+  const k=Math.min(1,(t-seg.t0)/seg.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;   // ease in and out
+  setYear(u2y(seg.u0+(seg.u1-seg.u0)*e));
+  if(k>=1){setYear(seg.to);const done=seg.to>=T1-.5;seg=null;if(done){pause();return;}holdUntil=t+HOLD_MS;}
+  timer=requestAnimationFrame(tick);}
 function play(){if(timer){pause();return;}if(glide){cancelAnimationFrame(glide);glide=null;}if(year>=T1-.5)setYear(STOPS[0]);
-  $('play').setAttribute('aria-pressed','true');$('playLbl').textContent='Pause';$('playIco').setAttribute('d','M3.5,2 H6.5 V14 H3.5 Z M9.5,2 H12.5 V14 H9.5 Z');
-  last=performance.now();holdUntil=STOPS.includes(Math.round(year))?last+HOLD_MS:0;timer=requestAnimationFrame(tick);}
+  auto=true;seg=null;$('play').setAttribute('aria-pressed','true');$('playLbl').textContent='Pause';$('playIco').setAttribute('d','M3.5,2 H6.5 V14 H3.5 Z M9.5,2 H12.5 V14 H9.5 Z');
+  const t=performance.now();holdUntil=STOPS.some(s=>Math.abs(s-year)<.5)?t+1200:0;timer=requestAnimationFrame(tick);}
+
+/* Follow camera (Jeffrey 1 Dec: zoom when appropriate and able): the globe turns and zooms to frame what is on the map at this year,
+   tight when the spread is small (the early Jewish years round the Land of Israel), wide when it covers several continents.
+   It eases toward its target every frame. Dragging or zooming by hand hands the camera to the visitor until Play, Back, Next or the timeline is used. */
+let auto=true,camKey='',camG=null;
+const MIN_DEG=24,MAX_DEG=88;
+function camTarget(){
+  const key=Math.round(year)+'|'+on.join()+'|'+Math.round(view.R);if(key===camKey)return camG;camKey=key;
+  const pts=[];for(const L of DATA.layers){const ly=LAYERS.find(x=>x.id===L.id);if(!ly||!on[ly.ch])continue;
+    for(const a of L.anchors){const st=stateAt(a,L,year);if(st&&st.al>.3)pts.push({lon:a.lon,lat:a.lat,km:ly.ch===0?0:st.km});}}
+  if(!pts.length){camG=null;return null;}
+  const lons=pts.map(p=>p.lon).sort((a,b)=>a-b);let gap=0,gi=0;for(let i=0;i<lons.length;i++){const g=(i?lons[i]-lons[i-1]:lons[0]+360-lons[lons.length-1]);if(g>gap){gap=g;gi=i;}}
+  const w0=lons[gi],span=(360-gap),lon=((w0+span/2+540)%360)-180;   // the narrowest stretch of longitude that holds every place
+  const la=pts.map(p=>p.lat),lat=Math.max(-50,Math.min(62,(Math.min(...la)+Math.max(...la))/2));
+  const sv={lon:view.lon,lat:view.lat,deg:view.deg},st=$('stage'),w=st.clientWidth,h=st.clientHeight,kh=($('keys')?.offsetHeight||0)+10;let deg=MAX_DEG;
+  view.lon=lon;view.lat=lat;
+  for(let d=MIN_DEG;d<=MAX_DEG;d+=2){view.deg=d;let ok=true;
+    for(const p of pts){const q=project(p.lon,p.lat);const rpx=p.km?view.R*Math.sin(Math.min(Math.PI/2,p.km/6371*90/d))*.6:8;
+      if(!q.vis||q.x-rpx<view.cx-view.R*.92||q.x+rpx>view.cx+view.R*.92||q.y-rpx<view.cy-view.R*.92||q.y+rpx>view.cy+view.R*.92){ok=false;break;}}
+    if(ok){deg=d;break;}}
+  view.lon=sv.lon;view.lat=sv.lat;view.deg=sv.deg;
+  camG={lon,lat,deg};return camG;}
+let lastF=0;
+function frame(t){const dt=Math.min(.1,(t-(lastF||t))/1000);lastF=t;
+  if(auto&&DATA&&view.R){const g=camTarget();if(g){const k=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-dt*1.6);
+    const dl=((g.lon-view.lon+540)%360)-180,nl=view.lon+dl*k,nla=view.lat+(g.lat-view.lat)*k,nd=view.deg+(g.deg-view.deg)*k;
+    if(Math.abs(dl)*k+Math.abs(nla-view.lat)+Math.abs(nd-view.deg)>.002){view.lon=((nl+540)%360)-180;view.lat=nla;view.deg=nd;draw();}}}
+  requestAnimationFrame(frame);}
 function wire(){
-  $('back').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));$('play').addEventListener('click',play);
-  const s=$('arc');s.addEventListener('pointerdown',e=>{if(!e.target.closest('#arcHit,#bead'))return;e.preventDefault();pause();dragging=true;s.setPointerCapture(e.pointerId);setYear(u2y(uFromPointer(e)));});
+  $('back').addEventListener('click',()=>{auto=true;step(-1);});$('next').addEventListener('click',()=>{auto=true;step(1);});$('play').addEventListener('click',play);
+  const s=$('arc');s.addEventListener('pointerdown',e=>{if(!e.target.closest('#arcHit,#bead'))return;e.preventDefault();pause();auto=true;dragging=true;s.setPointerCapture(e.pointerId);setYear(u2y(uFromPointer(e)));});
   s.addEventListener('pointermove',e=>{if(dragging)setYear(u2y(uFromPointer(e)));});
   const up=()=>{dragging=false;};s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
   $('arcSlider').addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight'||e.key==='ArrowUp')n=year+(e.shiftKey?25:1);if(e.key==='ArrowLeft'||e.key==='ArrowDown')n=year-(e.shiftKey?25:1);if(e.key==='PageUp'){e.preventDefault();step(1);return;}if(e.key==='PageDown'){e.preventDefault();step(-1);return;}if(e.key==='Home')n=T0;if(e.key==='End')n=T1;if(n!==null){e.preventDefault();pause();setYear(n);}});
   document.querySelectorAll('#keys [data-ch]').forEach(b=>b.addEventListener('click',()=>{const ch=+b.dataset.ch;on[ch]=!on[ch];b.setAttribute('aria-pressed',on[ch]?'true':'false');draw();}));
   const cv=$('gl'),ptrs=new Map();let pinch=0;
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=0;pause();});
-  cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;
+  cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;auto=false;
     if(ptrs.size===1){const dpp=1/(view.R*90/view.deg)/D2R;view.lon-=(e.clientX-p.x)*dpp/Math.max(.2,Math.cos(view.lat*D2R));view.lat=Math.max(-70,Math.min(80,view.lat+(e.clientY-p.y)*dpp));p.x=e.clientX;p.y=e.clientY;}
     else{p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)view.deg=Math.max(14,Math.min(88,view.deg*pinch/d));pinch=d;}
     draw();});
   const up2=e=>{ptrs.delete(e.pointerId);pinch=0;};cv.addEventListener('pointerup',up2);cv.addEventListener('pointercancel',up2);
-  cv.addEventListener('wheel',e=>{e.preventDefault();view.deg=Math.max(14,Math.min(88,view.deg*(e.deltaY<0?1/1.1:1.1)));draw();},{passive:false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();auto=false;view.deg=Math.max(14,Math.min(88,view.deg*(e.deltaY<0?1/1.1:1.1)));draw();},{passive:false});
   window.addEventListener('resize',()=>{arcKey='';draw();});
   if(window.OJJShare)OJJShare.attach($('shareSlot'),{kind:'religions',label:false,getTitle:()=>'The Growth of Religion | Our Jewish Journey',getUrl:()=>location.origin+location.pathname});
 }
@@ -215,6 +251,6 @@ function wire(){
     if(!Array.isArray(DATA.layers)||DATA.layers.length!==3)throw new Error('data/religions.json needs three layers');
     STOPS=[...new Set(DATA.layers.flatMap(L=>L.years))].filter(y=>y<=T1).sort((a,b)=>a-b);buildKnots();
     if($('version'))$('version').textContent=window.SITE_FOOTER||'';
-    initGL();wire();setYear(STOPS[0]);   // the page opens at the first stop
+    initGL();wire();setYear(STOPS[0]);size();{const g=camTarget();if(g){view.lon=g.lon;view.lat=g.lat;view.deg=g.deg;}}requestAnimationFrame(frame);   // the page opens at the first stop, framed
   }catch(e){const m=$('error');if(m){m.hidden=false;m.textContent='This page could not load: '+e.message;}}
 })();
