@@ -1,9 +1,9 @@
 'use strict';
 /* 3.8.0 Religions page ("The Growth of Religion"): Judaism, Christianity and Islam as soft layers on a FLAT world map (Jeffrey 1 Dec: back to the flat map), one shared timeline.
    Spec: Design's section 3 (19 Nov) with Design to Build, 30 Nov, on top:
-   * Data: data/religions.json (tools/sheet-to-religions.py): LOCKED anchors only, snapshot years up to 1932.
+   * Data: data/religions.json (tools/sheet-to-religions.py): LOCKED anchors only, every snapshot year to the present day (Jeffrey 1 Dec, 3b).
    * Levels 5 / 3 / 1 come with their own radius (600 / 300 / 150 km); depth = level / 5. Level 0 = ended: keeps its size and shrinks away.
-   * Between data years each piece grows, shrinks, deepens and fades. A year with no row shows nothing; nothing is carried forward. After the last data year the layer holds to 1932.
+   * Between data years each piece grows, shrinks, deepens and fades. A year with no row carries the last state forward (Jeffrey 1 Dec); level 0 shrinks away. After the last data year the layer holds to today.
    * Each piece is three soft rings (outer, middle, core), clipped to land; water stays clear. No borders, no outlines, no labels.
    * Colours: Judaism #0038B8, Christianity #E8B923 (one gold layer), Islam #4E7048. Stack, bottom to top: Islam, Christianity, Judaism.
    * Back and Next step from one data year to the next; Play runs forward and holds on each. Dragging or Back / Next pause Play.
@@ -23,7 +23,7 @@ function jewKm(a,s){if(!a._mk)a._mk=Math.max(...Object.values(a.e).filter(Array.
 const kmOf=(ch,a,s)=>ch===0?jewKm(a,s):s.km;
 const JEW_OP=.72;           // Judaism is drawn on top, a little lighter, so the Christian or Muslim land under a Jewish community still shows
 const TRAVEL_MS=40000;       // Play: one continuous run, about 40 s end to end, no pauses at the stops (Jeffrey 1 Dec: "don't make pauses")
-const T0=-2000,T1=1932;      // timeline ends at 1932 (standing rule); arc labels 2000 BCE, 200, 1898
+const T0=-2000,T1=new Date().getFullYear();   // Jeffrey 1 Dec (3b): the timeline runs to today, each layer holding its last data year; arc labels 2000 BCE, 200, 1898, Today
 let DATA=null,STOPS=[],year=0,timer=null,dragging=false;
 const on=[true,true,true];
 const view={lon:28,lat:33,sc:4,cx:0,cy:0,x0:0,y0:0,x1:0,y1:0};   // flat map: sc is pixels per degree; x0..y1 is the map's box in the stage
@@ -49,7 +49,7 @@ function stateAt(a,L,y){
   if(y<Y[0]){   /* before a religion's first data year it grows in from the previous stop (Christianity from 70 to 400, Islam from 400 to 700), never popping in full (Jeffrey 1 Dec) */
     const B=a.e[Y[0]];let p=null;for(const s of STOPS)if(s<Y[0])p=s;if(!Array.isArray(B)||p===null||y<=p)return null;
     const t=ease((y-p)/(Y[0]-p));return{km:B[0]*(.25+.75*t),d:B[1]/5,al:t};}
-  if(y>=Y[Y.length-1]){const s=a.e[Y[Y.length-1]];return Array.isArray(s)?{km:s[0],d:s[1]/5,al:1}:null;}   // hold the last data year to 1932
+  if(y>=Y[Y.length-1]){const s=a.e[Y[Y.length-1]];return Array.isArray(s)?{km:s[0],d:s[1]/5,al:1}:null;}   // hold the last data year to today
   let i=0;while(i<Y.length-2&&y>=Y[i+1])i++;
   const A=a.e[Y[i]],B=a.e[Y[i+1]],t=ease((y-Y[i])/(Y[i+1]-Y[i]));
   const a1=Array.isArray(A),b1=Array.isArray(B);
@@ -157,7 +157,7 @@ function drawArc(){
   const s=$('arc'),k=[view.x0,view.x1,view.y1].map(Math.round).join(',');
   if(k!==arcKey){arcKey=k;s.innerHTML='';
     el('path',{d:arcPath(0,1),class:'arcHalo'},s);el('path',{d:arcPath(0,1),class:'arcTrack'},s);el('path',{d:arcPath(0,1e-6),class:'arcFill',id:'arcFill'},s);
-    for(const y of [T0,200,1898]){const u=y2u(y),[x,yy]=arcPt(u,20);const t=el('text',{x,y:yy,class:'tick','text-anchor':u<.05?'start':u>.95?'end':'middle','dominant-baseline':'middle'},s);t.textContent=yLabel(y);}
+    for(const y of [T0,200,1898,T1]){const u=y2u(y),[x,yy]=arcPt(u,20);const t=el('text',{x,y:yy,class:'tick','text-anchor':u<.05?'start':u>.95?'end':'middle','dominant-baseline':'middle'},s);t.textContent=y===T1?'Today':yLabel(y);}
     el('path',{d:arcPath(0,1),class:'arcHit',id:'arcHit'},s);el('circle',{r:9,class:'bead',id:'bead'},s);}
   const u=y2u(year),[bx,by]=arcPt(u);$('bead').setAttribute('cx',bx);$('bead').setAttribute('cy',by);$('arcFill').setAttribute('d',arcPath(0,Math.max(1e-6,u)));
 }
@@ -175,7 +175,7 @@ function glideTo(y){pause();if(glide)cancelAnimationFrame(glide);const y0=year,u
   const f=t=>{const k=ms?Math.min(1,(t-t0)/ms):1;setYear(u2y(u0+(u1-u0)*ease(k)));if(k<1)glide=requestAnimationFrame(f);else{glide=null;setYear(y);}};glide=requestAnimationFrame(f);}
 let target=null;
 function step(d){const from=glide&&target!==null?target:year;let j;if(d>0)j=STOPS.findIndex(s=>s>from+.5);else{j=-1;for(let k=0;k<STOPS.length;k++)if(STOPS[k]<from-.5)j=k;}if(j>=0&&j<STOPS.length){target=STOPS[j];glideTo(STOPS[j]);}}   // quick presses keep stepping from where the handle is going
-/* Play (Jeffrey 1 Dec: smooth, no pauses): one continuous run from here to 1932. It speeds up gently at the start and slows gently at the end;
+/* Play (Jeffrey 1 Dec: smooth, no pauses): one continuous run from here to today. It speeds up gently at the start and slows gently at the end;
    in between the handle moves at an even pace through every stop without stopping. */
 let run=null;
 function prof(k,r){if(k<r)return k*k/(2*r*(1-r));if(k>1-r)return 1-(1-k)*(1-k)/(2*r*(1-r));return (k-r/2)/(1-r);}   // gentle start and end, even pace between

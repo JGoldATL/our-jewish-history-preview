@@ -9,7 +9,7 @@ Tabs and rows (Design to Build, 30 Nov; Jeffrey 30 Nov):
   * Islam        : tab "Islam Presence", LOCKED rows.
 Rules:
   * Only LOCKED rows are written. Anything else is counted and skipped.
-  * Only snapshot years up to 1932 are written (the timeline ends at 1932; Jewish 1950 and 2000 must not show).
+  * Every snapshot year is written, to the present day (Jeffrey 1 Dec, 3b: replaces the 1932 end and Design's rule that Jewish 1950 and 2000 must not show).
   * Each anchor keeps its own snapshot entries: [radius km, intensity]. Intensity 5 / 3 / 1 is the level; 0 means the presence ended.
     A year with no row for an anchor is left out: the page shows nothing for it there and never carries the previous year forward.
   * Written per anchor: id, name, latitude, longitude, snapshots. NOT written: notes, sources, source rules, provisional flags,
@@ -20,7 +20,7 @@ Needs: python3, openpyxl. Never commit the export.
 import argparse, datetime, hashlib, json, sys
 from pathlib import Path
 
-END_YEAR = 1932
+END_YEAR = 9999   # Jeffrey 1 Dec (3b): bring everything to the present day; no 1932 cut-off
 LAYERS = [
     # id, page name, tab, id column, name column, group required
     ('judaism', 'Judaism', 'Jewish Anchors', 'Anchor ID', 'Anchor name', None),

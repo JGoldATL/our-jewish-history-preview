@@ -3,8 +3,8 @@
 
     python3 tools/sheet-to-expulsions.py EXPORT.xlsx [--out data/expulsions.json] [--dry-run]
 
-Rows (Jeffrey, 1 Dec: "wait for Dataset to add places, but add what you have"; 3a: stop at 1932):
-  * Records v1 rows whose Page is "Expulsions" and Status is LOCKED, start year 1932 or earlier.
+Rows (Jeffrey, 1 Dec: "wait for Dataset to add places, but add what you have"; later 3b: to the present day, no 1932 stop):
+  * Records v1 rows whose Page is "Expulsions" and Status is LOCKED, any year.
   * The 23 Our History expulsion cards (Legacy event type "Expulsion") are NOT written here: the page takes them from data/history.json.
 Written per card: id, type, title, date (from Start year: "733 BCE" or "1290"), startYear, placeId (when Dataset has added one), and
 description (Card description when Dataset has written one; otherwise empty). Card status is written when present.
@@ -15,7 +15,7 @@ Problems are reported, never fixed. Needs: python3, openpyxl. Never commit the e
 import argparse, datetime, hashlib, json, sys
 from pathlib import Path
 
-END_YEAR = 1932
+END_YEAR = 9999   # Jeffrey 1 Dec (3b): bring everything to the present day; no 1932 cut-off
 NEED = ['ID', 'Type', 'Title', 'Page', 'Start year', 'Place ID', 'Status', 'Card title', 'Card description', 'Card status']
 
 

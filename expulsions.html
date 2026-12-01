@@ -74,9 +74,11 @@ if(/^(www\.)?ourjewishhistory\.com$|^jgoldatl\.github\.io$/.test(location.hostna
 /* 3.8.0 Expulsions (Jeffrey 30 Nov, 2b and 2a): the Our History card walk limited to the records whose "Legacy event type" (Records v1, column AH) is Expulsion.
    23 records, all LOCKED with approved cards; checked against the Master Sheet export of 1 Dec 2026. Update this list when Dataset changes that column. */
 window.OJJ_ONLY=["EVT-0108","EVT-0109","EVT-0048","EVT-0124","EVT-0125","EVT-0053","EVT-0055","EVT-0056","EVT-0126","EVT-0057","EVT-0101","EVT-0059","EVT-0060","EVT-0128","EVT-0129","EVT-0131","EVT-0132","EVT-0068","EVT-0073","EVT-0134","EVT-0075","EVT-0135","EVT-0143"];
-/* Jeffrey 1 Dec: add the Expulsions-page records Dataset has (Page = Expulsions, LOCKED, up to 1932); places and card text follow from Dataset.
+/* Jeffrey 1 Dec: add the Expulsions-page records Dataset has (Page = Expulsions, LOCKED, any year); places and card text follow from Dataset.
    The timeline starts at the earliest card and the page opens on it. */
-window.OJJ_EXTRA='data/expulsions.json';window.OJJ_FIT=true;</script>
+window.OJJ_EXTRA='data/expulsions.json';window.OJJ_FIT=true;
+/* Jeffrey 1 Dec (3b): to the present day; the timeline runs to this year */
+window.OJJ_TL={timeline:{end:new Date().getFullYear()}};</script>
 <script src="engine.js"></script>
 <script src="version.js"></script>
 <script src="share.js"></script>
