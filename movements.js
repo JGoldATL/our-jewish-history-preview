@@ -235,7 +235,7 @@ function card(){
   const c=$('story');
   if(!SEL){
     /* no card open (Play between journeys, or just browsing): Share is still there and shares this page, as on Events (Jeffrey 17 Nov) */
-    {const sl=$('shareSlot');if(sl){if(sl.dataset.k!=='page'){sl.innerHTML='';sl.dataset.k='page';if(window.OJJShare)OJJShare.attach(sl,{kind:'movements',label:false,getTitle:()=>'Our Jewish Journey: Follow our travels',getUrl:()=>location.origin+location.pathname});}sl.hidden=$('panel').classList.contains('inviting');}}
+    {const sl=$('shareSlot');if(sl){if(sl.classList.contains('inCard')){sl.classList.remove('inCard');const yr=$('year');if(yr&&yr.parentNode)yr.parentNode.appendChild(sl);}if(sl.dataset.k!=='page'){sl.innerHTML='';sl.dataset.k='page';if(window.OJJShare)OJJShare.attach(sl,{kind:'movements',label:false,getTitle:()=>'Our Jewish Journey: Follow our travels',getUrl:()=>location.origin+location.pathname});}sl.hidden=$('panel').classList.contains('inviting');}}
     const act=[...EVENTS.values()].filter(e=>e.routes.some(r=>pass(r)&&strength(r)?.active)).sort((a,b)=>a.start-b.start).slice(0,6);
     c.innerHTML=`<div class="kicker">Movements</div><h2>Follow our travels</h2><p id="storyText" class="blk">Tap a route on the map to read its story. Slide the year, or press Play, to watch the movements appear.</p>`+
       (act.length?`<div class="kicker blk" style="color:var(--amber)">Moving now</div><div class="now blk">${act.map(e=>`<button type="button" data-ev="${esc(e.key)}">${esc(bare(e.title))}<small>${esc(yearLabel(e.start))} &middot; ${e.routes.length} route${e.routes.length>1?'s':''}</small></button>`).join('')}</div>`:`<p class="soon blk">Nothing is moving in this year. Press Play or drag the slider.</p>`);
@@ -245,7 +245,7 @@ function card(){
   const cause=e.routes[0].cause;
   let html='';
   if(deep&&n>1)html+=`<button type="button" class="back blk" id="cardBack">&larr; All ${n} routes</button>`;
-  const ik=PREVIEW?EVSYM.get(e.key):null;const JI=journeys().findIndex(x=>x.key===e.key),JN=journeys().length;const jc=JI>=0?` <span class="jn">&middot; Journey ${JI+1} of ${JN}</span>`:'';html+=`<div class="kicker">${esc(cause||'Movement')}${jc}${ik?`<span class="kicon" role="img" aria-label="${esc(SYM_LABEL[ik])}" title="${esc(SYM_LABEL[ik])}">${SYM_SVG[ik].replace(/width="30" height="30"/,'width="22" height="22"')}</span>`:''}</div><div class="sdate">${esc(yearLabel(e.start))}</div><h2 class="blk">${esc(bare(e.title))}</h2>`;
+  const ik=PREVIEW?EVSYM.get(e.key):null;/* 3.8.0 (Jeffrey 30 Nov, 4): the cause word stays; "Journey n of N" and the small year line under it are gone (the big year above says it) */html+=`<div class="kicker">${esc(cause||'Movement')}${ik?`<span class="kicon" role="img" aria-label="${esc(SYM_LABEL[ik])}" title="${esc(SYM_LABEL[ik])}">${SYM_SVG[ik].replace(/width="30" height="30"/,'width="22" height="22"')}</span>`:''}</div><h2 class="blk">${esc(bare(e.title))}</h2>`;
   if(!deep){
     html+=e.card?`<p id="storyText" class="blk">${esc(bare(e.card.description))}</p>`:`<p id="storyText" class="blk">Route detail coming.</p>`;
   }else{
@@ -261,8 +261,8 @@ function card(){
     html+=`<div class="chips blk"><button type="button" class="chip${deep?'':' on'}" data-chip="">All ${n} routes</button>${items.map(x=>`<button type="button" class="chip${x.on?' on':''}" data-chip="${esc(x.id||'')}" ${x.par?`data-par="${esc(x.par)}"`:''}>${esc(x.label)}</button>`).join('')}</div>`;}
   const dd=(P?P.m.branch:r&&r.m.branch)?.deepDive;
   if(dd)html+=`<details class="blk"><summary>Deep dive</summary><p>${esc(bare(dd))}</p></details>`;
-  c.innerHTML=html;c.scrollTop=0;
-  {const sl=$('shareSlot');if(sl){sl.innerHTML='';sl.dataset.k='card';sl.hidden=false;if(window.OJJShare)OJJShare.attach(sl,{kind:'movements',label:false,getTitle:()=>bare(e.title)+' | Our Jewish Journey',getUrl:()=>location.origin+location.pathname+'?m='+encodeURIComponent(e.key)+(r?'&r='+encodeURIComponent(r.id):'')});}}
+  const sl0=$('shareSlot');c.innerHTML=html;c.scrollTop=0;
+  {const sl=sl0;if(sl){sl.innerHTML='';sl.dataset.k='card';sl.hidden=false;sl.classList.add('inCard');c.appendChild(sl);/* 3.8.0 (Jeffrey 30 Nov, 4): Share sits inside the card, top right */if(window.OJJShare)OJJShare.attach(sl,{kind:'movements',label:false,getTitle:()=>bare(e.title)+' | Our Jewish Journey',getUrl:()=>location.origin+location.pathname+'?m='+encodeURIComponent(e.key)+(r?'&r='+encodeURIComponent(r.id):'')});}}
 
   const back=$('cardBack');if(back)back.addEventListener('click',()=>{SEL={ev:e.key,id:null};card();frame();draw();});
   c.querySelectorAll('[data-chip]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.par)selectParent(b.dataset.par);else if(b.dataset.chip)selectRoute(b.dataset.chip);else{SEL={ev:e.key,id:null};card();frame();draw();}}));

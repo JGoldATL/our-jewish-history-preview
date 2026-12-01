@@ -262,6 +262,16 @@ header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-featu
 #panel .ojjpg .dotb[aria-current=true]::before,#panel .ojjpg .dotb[aria-current=step]::before{background:var(--action)}
 #panel :focus-visible{outline-color:var(--focus-card)}
 }
+/* ===== 3.8.0 (Jeffrey 30 Nov, item 1): computers and tablets held sideways see the whole page, footer included, with no scroll. The map and the card take whatever height is left after the nav, title and footer. Phones keep scrolling. ===== */
+@media (min-width:901px) and (orientation:landscape){
+ html,body{height:100%;overflow:hidden}
+ body{display:flex;flex-direction:column;height:100svh;min-height:0}
+ body>.gn,body>header.top,body>footer.foot{flex:none}
+ html.nav-glass body>main.layout{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+ html body main.layout #stage{height:auto!important;min-height:0!important;max-height:none!important}
+ html body main.layout>#panel{height:auto!important;min-height:0!important;max-height:none!important}
+ @media (max-height:760px){html body #panel .year{font-size:58px;letter-spacing:-1.5px}html body #panel .year span{font-size:24px}html body main.layout>#panel{gap:8px}}
+}
 </style>
 
 <header class="top">

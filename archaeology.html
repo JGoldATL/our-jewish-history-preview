@@ -397,6 +397,20 @@ header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-featu
 .intro .prompt .pill.primary{background:var(--action);border-color:var(--action);color:#fff}.intro .prompt .pill.primary:hover{background:var(--action-hover)}
 .prompt :focus-visible,#card :focus-visible,.dlg :focus-visible,.key :focus-visible,#story.pinned :focus-visible{outline-color:var(--focus-card)}
 #card .chip,#card .pill:not(.primary){background:var(--panel);border-color:var(--card-line);color:var(--ui)}#card .badge{background:var(--badge-arc-bg);color:var(--badge-arc-fg)}#card .ojj-share{background:var(--panel);border-color:var(--card-line);color:var(--ui)}
+/* ===== 3.8.0 (Jeffrey 30 Nov, item 1): computers and tablets held sideways see the whole page, footer included, with no scroll. Phones keep scrolling. ===== */
+@media (min-width:901px) and (orientation:landscape){
+ html,body{height:100%;overflow:hidden}
+ body{display:flex;flex-direction:column;height:100svh;min-height:0}
+ body>.gn,body>header.top,body>footer.foot{flex:none}
+ html.nav-glass body.arc>main.layout{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column}
+ html.nav-glass body.arc main.layout>#stage{width:100%}
+ html.nav-glass body.arc main.layout #stage{flex:1 1 auto;height:auto!important;min-height:0!important;max-height:none!important}
+}
+/* 3.8.0 (Jeffrey 30 Nov, item 2): the "Tap a pin" hint never slides under the open card or the Map key. On wide screens it is centred in the open map between the two and wraps if it must. */
+@media (min-width:901px){
+ .hint{left:calc(12px + var(--kb-w,120px) + 12px);right:calc(12px + 360px + 12px);transform:none;width:max-content;max-width:calc(100% - var(--kb-w,120px) - 408px);margin-inline:auto;white-space:normal;text-align:center;border-radius:16px}
+ .hint.hint-low{left:12px;right:auto;top:64px;margin:0;max-width:calc(100% - 408px);text-align:left}
+}
 </style>
 </head>
 <body class="arc">
