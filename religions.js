@@ -36,13 +36,13 @@ function y2u(y){let acc=0;for(let i=0;i<KW.length;i++){if(y<=KN[i+1]||i===KW.len
 const yLabel=y=>{y=Math.round(y);return y<0?(-y)+' BCE':String(y);};
 
 /* ---------- one anchor at one year ----------
-   Jeffrey 1 Dec: coverage never shrinks unless a record says the religion was removed there (level 0).
-   So, per anchor, each data year's effective state is worked out first (prepare): a year with no row carries the last state forward;
-   a smaller radius or a lower level never shrinks what was already there (running maximum); level 0 ends it and it shrinks away. */
+   Jeffrey 1 Dec: a missing year never shrinks anything: a year with no row carries the last state forward.
+   When a record gives a place a lower level (Alexandria, Christianity, 5 in 400 to 1 in 700) it shrinks to that level's size (Jeffrey 1 Dec, 1a).
+   Level 0 means the religion was removed there: it shrinks away. Each data year's effective state is worked out first (prepare). */
 const ease=t=>t*t*(3-2*t);
 function prepare(L){for(const a of L.anchors){let prev=null;a.e={};for(const y of L.years){const r=a.s[y];
   if(r&&r[1]===0){a.e[y]=prev?0:null;prev=null;continue;}
-  if(r){prev=prev?[Math.max(prev[0],r[0]),Math.max(prev[1],r[1])]:[r[0],r[1]];}
+  if(r){prev=[r[0],r[1]];}   // a record sets the state, up or down
   a.e[y]=prev?prev.slice():null;}}}
 function stateAt(a,L,y){
   const Y=L.years;if(!Y.length)return null;
@@ -53,7 +53,7 @@ function stateAt(a,L,y){
   let i=0;while(i<Y.length-2&&y>=Y[i+1])i++;
   const A=a.e[Y[i]],B=a.e[Y[i+1]],t=ease((y-Y[i])/(Y[i+1]-Y[i]));
   const a1=Array.isArray(A),b1=Array.isArray(B);
-  if(a1&&b1)return{km:A[0]+(B[0]-A[0])*t,d:(A[1]+(B[1]-A[1])*t)/5,al:1};   // only grows or deepens
+  if(a1&&b1)return{km:A[0]+(B[0]-A[0])*t,d:(A[1]+(B[1]-A[1])*t)/5,al:1};   // grows or shrinks to what the record says
   if(a1&&B===0)return{km:A[0]*(1-t),d:A[1]/5,al:1-t*.6};                    // removed (level 0): shrinks away
   if(b1)return{km:B[0]*(.35+.65*t),d:B[1]/5,al:t};                           // appears: grows in and fades up
   return null;
