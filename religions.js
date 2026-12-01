@@ -5,7 +5,7 @@
    * Levels 5 / 3 / 1 come with their own radius (600 / 300 / 150 km); depth = level / 5. Level 0 = ended: keeps its size and shrinks away.
    * Between data years each piece grows, shrinks, deepens and fades. A year with no row carries the last state forward (Jeffrey 1 Dec); level 0 shrinks away. After the last data year the layer holds to today.
    * Each piece is three soft rings (outer, middle, core), clipped to land; water stays clear. No borders, no outlines, no labels.
-   * Colours: Judaism #0038B8, Christianity #E8B923 (one gold layer), Islam #4E7048. Stack, bottom to top: Islam, Christianity, Judaism.
+   * Colours: Judaism #0038B8, Christianity #E8B923 (one gold layer), Islam #4E7048. Stack, bottom to top: Christianity, Islam, Judaism (Jeffrey 1 Dec).
    * Back and Next step from one data year to the next; Play runs forward and holds on each. Dragging or Back / Next pause Play.
    The globe shader is copied from haze.js (cool land), with Design's water recolour added. haze.js itself is untouched. */
 const $=id=>document.getElementById(id);
@@ -83,7 +83,7 @@ void main(){
  float nz=.6*fbm(vec2(LON,LAT)*.22)+.4*fbm(vec2(LON,LAT)*.9+11.);                                                             // noise fixed to the ground, so edges do not swim as the globe turns
  vec3 e=clamp((w-.14+(nz-.5)*.9)/.38,0.,1.);e=e*e*(3.-2.*e);                                   // ragged, organic edges where the wash thins out
  w=.84*e*(.55+.45*min(vec3(1.),w*1.5))*land*uOn;                                               // stronger where the presence is deeper; clipped to land: water stays clear
- col=mix(col,col*.7,w.b*.4);col=mix(col,uI,w.b);   /* Islam: the land is darkened a little under the green first, so the green reads on the sand */col=mix(col,uX,w.g);col=mix(col,uJ,w.r*.8);                         // Islam, Christianity, then Judaism on top, a little see-through       // bottom to top: Islam, Christianity, Judaism
+ col=mix(col,uX,w.g);col=mix(col,col*.7,w.b*.4);col=mix(col,uI,w.b);   /* Jeffrey 1 Dec: green on top of gold. Bottom to top: Christianity, Islam (the land darkened a little first so the green reads), Judaism */col=mix(col,uJ,w.r*.8);                         // Islam, Christianity, then Judaism on top, a little see-through       // bottom to top: Islam, Christianity, Judaism
  float a=clamp(-bd*uDpr,0.,1.);
  gl_FragColor=vec4(col*a,a);
 }`;
