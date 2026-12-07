@@ -214,8 +214,8 @@ a.pill{display:inline-flex;align-items:center;text-decoration:none}
  #storyText{font-size:15px;line-height:1.5}
   #panel .mnav{position:static;flex:none;padding:8px 0 10px;margin:0;background:none}
  #panel .mnav::before{content:none}
- /* 3.7.2 (Jeffrey, 19 Nov, "2ca"): on a short phone (about 700 px tall or less) the year row, pager and handle take a little less room, so the first story lines are never cut in half. The map keeps its height: its timeline arc needs it. */
- @media (max-height:700px){.year{font-size:32px}.year span{font-size:14px}#panel .mnav{padding:3px 0 4px}#panel>.sheetHandle{height:16px}#panel>.sheetHandle::before{top:6px}}
+ /* 3.7.2 (Jeffrey, 19 Nov, "2ca"): on a short phone (about 700 px tall or less) the year row, pager and handle take a little less room, so the first story lines are never cut in half; the grab handle keeps its full 22 px (3.7.3, Jeffrey 7 Dec). The map keeps its height: its timeline arc needs it. */
+ @media (max-height:700px){.year{font-size:32px}.year span{font-size:14px}#panel .mnav{padding:3px 0 4px}}
  #panel.inviting .prompt{padding:12px 4px 4px}.prompt p{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
