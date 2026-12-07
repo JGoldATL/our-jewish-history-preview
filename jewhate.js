@@ -47,7 +47,7 @@
       idx=TJ?Math.floor(Math.random()*items.length):Math.floor(items.length/2);mark();   /* Thank Jews: a random card comes to the front on every visit and every tab; JewHate opens on its middle card */var c0=cards[idx];if(c0)track.scrollLeft=c0.offsetLeft-(track.clientWidth-c0.clientWidth)/2;
     }
     function mark(){
-      var n=cards.length;cards.forEach(function(c,i){var on=i===idx;c.classList.toggle('cur',on);if(on)c.removeAttribute('inert');else c.setAttribute('inert','');});
+      var n=cards.length;cards.forEach(function(c,i){var on=i===idx;c.classList.toggle('cur',on);c.classList.toggle('far',Math.abs(i-idx)>1);if(on)c.removeAttribute('inert');else c.setAttribute('inert','');});
       var items=tabs[cur].items;pg.update({count:n,index:idx,title:items[idx]?label(items[idx]):'',names:items.map(label)});
     }
     function go(i){i=Math.max(0,Math.min(cards.length-1,i));var c=cards[i];if(!c)return;var moved=i!==idx;idx=i;mark();if(moved)settle();
