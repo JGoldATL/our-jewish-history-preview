@@ -127,7 +127,7 @@ function paint(){
   if(window.OJJInset)OJJInset.draw(svg,{x0,y0,NF,NE_XM,NE_YM,W,H});   // sharper regional picture when zoomed far in (F-149)
   const gG=el('g',{class:'geo'},svg);
   if(GEO){for(const r of GEO.rivers){let d='';r.forEach((q,i)=>{const a=px(q[0],q[1]);d+=(i?'L':'M')+a[0].toFixed(1)+','+a[1].toFixed(1);});el('path',{d,class:'river',fill:'none'},gG);}}
-  const gP=el('g',{},svg),gL=el('g',{},svg);
+  const gX=el('g',{},svg),gP=el('g',{},svg),gL=el('g',{},svg);   // gX: count circles and grouped pins, under the single pins so the open find always shows on top
   const list=shownPins();
   const placed=[],pos=new Map(),extras=[];
   if(phone()){
@@ -167,13 +167,13 @@ function paint(){
   for(const e of extras){
     const tf=`translate(${e.x.toFixed(1)} ${e.y.toFixed(1)})`;
     if(e.t==='cl'){
-      const g=el('g',{class:'pin cluster',transform:tf,tabindex:0,role:'button','data-act':'cl:'+e.i,'aria-label':`${e.n} finds in this area. Zoom in to see them.`},gP);
+      const g=el('g',{class:'pin cluster',transform:tf,tabindex:0,role:'button','data-act':'cl:'+e.i,'aria-label':`${e.n} finds in this area. Zoom in to see them.`},gX);
       el('rect',{x:-22,y:-22,width:44,height:44,fill:'transparent','data-act':'cl:'+e.i},g);
       el('circle',{r:19,fill:'#ffffff',stroke:'rgba(15,27,42,.85)','stroke-width':3},g);
       const t=el('text',{y:5,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#0f1b2a',class:'clCount'},g);t.textContent=e.n;
       el('rect',{x:-24,y:-24,width:48,height:48,rx:24,class:'pinFocus'},g);
     }else{
-      const g=el('g',{class:'pin group',transform:tf,tabindex:0,role:'button','data-act':'grp:'+e.key,'aria-label':`${e.n} finds at this place. Tap to show each one.`},gP);
+      const g=el('g',{class:'pin group',transform:tf,tabindex:0,role:'button','data-act':'grp:'+e.key,'aria-label':`${e.n} finds at this place. Tap to show each one.`},gX);
       el('rect',{x:-22,y:-42,width:44,height:44,fill:'transparent','data-act':'grp:'+e.key},g);
       const inner=document.createElementNS(NS,'g');inner.innerHTML=pinInner('Group',false);g.appendChild(inner);
       const bw=Math.max(17,9+String(e.n).length*7);
@@ -203,7 +203,7 @@ function paint(){
 }
 
 /* ---------- phone map layout (3.7.3, Design comp v4) ---------- */
-const clusterR=()=>V.degW<=4?12:V.degW<=12?20:28;   // how close two places must be on screen to become one count circle
+const clusterR=()=>V.degW<=4?12:28;   // circles are 38 px across, so two circles never overlap above 4 degrees   // how close two places must be on screen to become one count circle
 function phoneLayout(list){
   const sel=SEL?PINS.find(q=>q.id===SEL):null,byPlace=new Map();
   for(const p of list){(byPlace.get(p.place)||byPlace.set(p.place,[]).get(p.place)).push(p);}
@@ -310,13 +310,22 @@ function select(id,opts){
   if(id){
     const p=PINS.find(q=>q.id===id);
     if(p&&opts.year&&yOf(p)>Y)setYear(yOf(p));
-    if(p&&phone()){FAN=p.place;bring(p,opts.boot?0:600,Math.min(V.degW,MIN_DEG()));}   // phones: zoom to the find's neighbourhood and put its pin in the clear area above the card; its place fans out
+    if(p&&phone()){FAN=p.place;bring(p,opts.boot?0:600,Math.min(V.degW,6));}   // 6 degrees across: the find's neighbourhood with its neighbours still on the map (Jeffrey 7 Dec). Phones: zoom to the find's neighbourhood and put its pin in the clear area above the card; its place fans out
     else if(p){const a=px(p.lon,p.lat),f=freeBox();
       if(opts.center||a[0]<f.x0||a[0]>f.x1||a[1]<f.y0+42||a[1]>f.y1){const deg=opts.center?Math.min(V.degW,30):V.degW,keep=V;V={...keep,degW:deg};clampView();placeAnchor([p.lon,p.lat],(f.x0+f.x1)/2,(f.y0+f.y1)/2+20);clampView();const to={...V};V=keep;setView(to,opts.boot?0:600);}}
     if(opts.kbd)kbdFocus=id;
   }
   draw();
 }
+
+/* a tap anywhere outside the open card folds it back to its small size; the dock, the More list and the card itself behave as usual (Jeffrey 7 Dec) */
+function collapseCard(){const c=$('card');if(!c.classList.contains('open'))return;c.classList.remove('open');const mb=$('moreBtn');if(mb){mb.setAttribute('aria-expanded','false');mb.innerHTML='Read more &#9656;';}$('story').scrollTop=0;}
+{let d0=null;
+  document.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY];},true);
+  document.addEventListener('pointerup',e=>{if(!d0)return;const moved=Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>8;d0=null;
+    if(moved||!phone()||!$('card').classList.contains('open'))return;
+    if(e.target.closest&&e.target.closest('#card,#oDock,#oMore,.omscrim,.dlgWrap,#intro'))return;
+    collapseCard();},true);}
 
 /* ---------- map key ---------- */
 function buildKey(){$('keyBtn').innerHTML=`${pinSvg('Site',.5)}<span>Map key</span>`;$('key').innerHTML=`<h2>Map key</h2>`+KINDS.map(k=>`<div class="pinKey">${pinSvg(k,.9)}${k}</div>`).join('')+(phone()?`<div class="pinKey">${pinSvg('Group',.9)}Several finds at one place</div>`:'');}
