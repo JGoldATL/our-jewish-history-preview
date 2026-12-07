@@ -110,6 +110,7 @@ a.pill{display:inline-flex;align-items:center;text-decoration:none}
 .evrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .badge{font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--text)}
 .badge.traditional{background:rgba(232,178,122,.16);color:var(--amber2)}
+.dlgVer{margin:14px 0 0;font-size:11px;color:var(--muted);text-align:center}
 .linkBtn{background:none;border:0;color:var(--amber);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;min-height:32px}
 .linkBtn:disabled{color:var(--muted);text-decoration:none;cursor:default}
 #srcList{display:grid;gap:3px;padding:12px 14px;border-radius:14px;background:rgba(239,230,211,.05);font-size:13px}
@@ -333,7 +334,7 @@ header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-featu
 </aside>
 </main>
 <footer class="foot"><span>Drag the globe to turn it · pinch or scroll to zoom</span><span class="footR"><button type="button" class="linkBtn" id="sourcesLink">Sources</button><span id="version"></span></span></footer>
-<div class="dlgWrap" id="sourcesDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle"><div class="dlgHead"><h2 id="sourcesTitle">Sources</h2><button type="button" id="sourcesClose" class="round" aria-label="Close sources">×</button></div><p class="dlgNote">Every reference used on this map, in one place.</p><ul id="allSources"></ul></div></div>
+<div class="dlgWrap" id="sourcesDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle"><div class="dlgHead"><h2 id="sourcesTitle">Sources</h2><button type="button" id="sourcesClose" class="round" aria-label="Close sources">×</button></div><p class="dlgNote">Every reference used on this map, in one place.</p><ul id="allSources"></ul><p class="dlgVer" id="sourcesVer"></p></div></div>
 <div class="error" id="error" hidden></div>
 <script src="engine.js"></script>
 <div id="intro" role="button" tabindex="0" aria-label="Our Jewish Journey. Click or tap to begin." hidden><h2>Our Jewish Journey</h2><p>Before there was religion, being a Jew meant belonging to an ancient people with a homeland: the Land of Israel. Empires conquered us. Rulers expelled us. Jews were scattered across the world. This is our journey.</p><div class="hint" aria-hidden="true"><span class="tap">Tap to begin</span><span class="click">Click to begin</span></div></div>
