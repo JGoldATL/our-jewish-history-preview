@@ -401,11 +401,11 @@ header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-featu
 .pin.selected{filter:none}
 @media (max-width:620px) and (orientation:portrait){
  #card.none{display:none}
- #card:not(.open){left:10px;right:10px;width:auto;height:104px;max-height:104px;border-radius:20px}
+ #card:not(.open){left:10px;right:10px;width:auto;height:auto;min-height:104px;max-height:140px;border-radius:20px}
  #card.open{left:10px;right:10px;width:auto;height:268px;max-height:268px;border-radius:20px}
  #card:not(.open) #story,#card:not(.open) #story.pinned{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:0;align-content:center;align-items:baseline;overflow:hidden;padding:12px 16px 10px}
- #card:not(.open) #story .found-at{grid-column:1/-1;min-height:0;padding-right:84px;font-size:10.5px;letter-spacing:.14em;color:var(--link)}
- #card:not(.open) #story h2{grid-column:1/-1;margin:3px 0 0;padding-right:84px;font:600 23px/1.1 var(--serif);color:var(--ink)}
+ #card:not(.open) #story .found-at{grid-column:1/-1;min-height:0;min-width:0;padding-right:84px;font-size:10.5px;letter-spacing:.14em;color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #card:not(.open) #story h2{grid-column:1/-1;margin:3px 0 0;padding-right:84px;font:600 23px/1.1 var(--serif);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  #card:not(.open) #story .sub,#card:not(.open) #story #storyText,#card:not(.open) #story .shows,#card:not(.open) #story .links,#card:not(.open) #story .src,#card:not(.open) #story details,#card:not(.open) #story .where{display:none}
  #card:not(.open) #story .facts:not(.where){display:block;margin-top:5px;font-size:13px;color:var(--muted-card)}
  #card:not(.open) #story .facts div+div{display:none}

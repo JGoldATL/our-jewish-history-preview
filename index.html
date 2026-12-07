@@ -371,6 +371,10 @@ try{el.focus();}catch(e){}
     else if(panel.classList.contains('full')&&dy<-40&&story.scrollTop<=2)set(false);
     else if(!panel.classList.contains('full')&&dy<-40&&dx<Math.abs(dy)*.5&&story.classList.contains('pinned')&&window.OJJCloseCard)window.OJJCloseCard();}   /* 3.7.1: with the X gone, a swipe down on the half-open sheet closes a pinned card */,{passive:true});
   panel.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#prev,#next,#play'))story.scrollTop=0;});
+  /* 3.7.3: with the full card open on a phone, a tap anywhere outside it folds it back to the half sheet; the dock, dialogs and the handle behave as usual */
+  var d0=null;document.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY];},true);
+  document.addEventListener('pointerup',function(e){if(!d0)return;var mv=Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>8;d0=null;if(mv||!mq.matches||!panel.classList.contains('full'))return;
+    if(e.target.closest&&e.target.closest('#panel,#sheetHandle,#oDock,#oMore,.omscrim,.dlgWrap,.sn'))return;set(false);},true);
   var onMq=function(){if(!mq.matches)set(false);};if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
 })();
 </script>
