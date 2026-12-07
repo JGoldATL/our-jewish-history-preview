@@ -26,14 +26,17 @@ const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 const PIN_D='M0,0 L-10.24,-16.74 A12,12 0 1 1 10.24,-16.74 Z',GLYPH_T='translate(-7.20,-30.20) scale(0.600)';
 const GLYPH={
   Site:'<path d="M3.5 20h17"/><path d="M5.5 20V11.5a6.5 6.5 0 0 1 13 0V20"/><path d="M9 20v-6.5a3 3 0 0 1 6 0V20"/>',
-  Writing:'<rect x="7" y="5" width="10" height="14" rx="1"/><rect x="5" y="3.5" width="14" height="2.5" rx="1.2"/><rect x="5" y="18" width="14" height="2.5" rx="1.2"/><path d="M10 10h4M10 13h4"/>',
-  Object:'<path d="M9.5 3.5h5M10.5 3.5v3C7.5 7.5 6 10.5 6 14c0 3.5 2.5 6.5 6 6.5s6-3 6-6.5c0-3.5-1.5-6.5-4.5-7.5v-3"/><path d="M8 12.5h8"/>'
+  Writing:'<path d="M7.5 8h9M7.5 12h9M7.5 16h5.5"/>',
+  Object:'<path d="M12 4l6 8-6 8-6-8z"/>',
+  Group:'<path d="M12 4l6.5 11.5h-13zM12 20L5.5 8.5h13z"/>'
 };
+/* 3.7.3 (Design comp v4, Jeffrey 7 Dec): Site blue, Writing gold, Object coral, a place with several finds white with a Magen David and a count. Dark icon and edge on every pin; colour is never the only cue. */
+const COL={Site:'#5aa0e0',Writing:'#f0c24b',Object:'#e8795c',Group:'#ffffff'};
 const KINDS=['Site','Writing','Object'];
-const pinInner=k=>`<path d="${PIN_D}" fill="#162634" stroke="#E8B27A" stroke-width="1.6" stroke-linejoin="round"/><g transform="${GLYPH_T}" fill="none" stroke="#F6EBD6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLYPH[k]}</g>`;
+const pinInner=(k,sel)=>`<path d="${PIN_D}" fill="${COL[k]}" stroke="${sel?'#ffffff':'#0f1b2a'}" stroke-width="${sel?1.7:1.4}" stroke-linejoin="round"/><g transform="${GLYPH_T}" fill="none" stroke="#0f1b2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLYPH[k]}</g>`;
 const pinSvg=(k,sc=1)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${32*sc}" height="${40*sc}" viewBox="-16 -37 32 40" aria-hidden="true">${pinInner(k)}</svg>`;
 
-let DATA=null,GEO=null,RECS=[],BYID=new Map(),PINS=[],LINKED=new Set();
+let DATA=null,GEO=null,RECS=[],BYID=new Map(),PINS=[],LINKED=new Set(),PLACES=[],FAN=null,LASTCL=[];
 let W=0,H=0,V={lon:29,lat:35,degW:60},HOME=null;
 const FEATURED=['ARC-029'];   // the find the page opens on, when it is public; otherwise the first Importance 1 find
 let LO=FIRST_FOUND,HI=YEAR_NOW,Y=YEAR_NOW,lens='found',SEL=null,anim=null,raf=0,drag=null,moved=false,zT=0,kbdFocus=null,auto=true;
@@ -55,6 +58,8 @@ function build(){
     return {id:r.id,r,kind:r.symbol,lat:r.lat,lon:r.lon,imp};
   });
   PINS.sort((a,b)=>a.imp-b.imp||a.id.localeCompare(b.id));
+  /* 3.7.3: finds within 0.02 degrees (about 2 km) are one place (Jeffrey 7 Dec, 1a: group by distance, not by exact coordinates) */
+  PLACES=[];for(const p of PINS){let pl=PLACES.find(q=>Math.abs(q.lat-p.lat)<=0.02&&Math.abs(q.lon-p.lon)<=0.02);if(!pl){pl={key:'P'+PLACES.length,lat:p.lat,lon:p.lon};PLACES.push(pl);}p.place=pl;}
   setRange();
 }
 const yOf=(p,l=lens)=>l==='found'?p.r.year:p.r.periodStart;
@@ -64,7 +69,7 @@ function setRange(){
     LO=st.length?Math.floor(Math.min(...st)/10)*10:-1210;HI=en.length?Math.ceil(Math.max(...en)/10)*10:1900;}
 }
 const y2p=y=>(y-LO)/((HI-LO)||1),p2y=p=>LO+clamp(p,0,1)*(HI-LO);
-const tierMax=()=>V.degW>T2()?1:V.degW>T3()?2:3;
+const tierMax=()=>phone()?3:V.degW>T2()?1:V.degW>T3()?2:3;   // phones: every find is on the map; crowds become count circles instead (3.7.3)
 
 /* ---------- view (projection, pan and zoom copied from Movements so the two maps behave the same) ---------- */
 const scale=()=>W/V.degW;   // pixels per degree of longitude at the equator
@@ -96,7 +101,9 @@ function setView(v,ms){
 }
 
 const narrow=()=>matchMedia('(max-width:900px)').matches;
-function homeView(){const n=narrow();return n?{lon:35.2,lat:31.8,degW:clamp(W/25,12,32)}:{lon:34,lat:31.5,degW:clamp(W/28,30,48)};}   // opens on the Land with Importance 1 and 2 pins in place
+function homeView(){if(phone()){   // phones open zoomed out over the whole region, Erfurt to Elephantine, with Erfurt's pin clear of the pills at the top (Design comp v4)
+    const keep=V;V={lon:27.5,lat:37,degW:Math.max(34,31*W/Math.max(200,H-154))};clampView();placeAnchor([27.5,51],W/2,140);clampView();const hv={...V};V=keep;return hv;}
+  const n=narrow();return n?{lon:35.2,lat:31.8,degW:clamp(W/25,12,32)}:{lon:34,lat:31.5,degW:clamp(W/28,30,48)};}   // opens on the Land with Importance 1 and 2 pins in place
 function zoomAt(f,x=W/2,y=H/2){
   auto=false;
   const a=anchorAt(x,y);V.degW=V.degW/f;clampView();placeAnchor(a,x,y);clampView();
@@ -122,18 +129,29 @@ function paint(){
   if(GEO){for(const r of GEO.rivers){let d='';r.forEach((q,i)=>{const a=px(q[0],q[1]);d+=(i?'L':'M')+a[0].toFixed(1)+','+a[1].toFixed(1);});el('path',{d,class:'river',fill:'none'},gG);}}
   const gP=el('g',{},svg),gL=el('g',{},svg);
   const list=shownPins();
+  const placed=[],pos=new Map(),extras=[];
+  if(phone()){
+    /* phones (3.7.3): one pin per place; places that touch on screen become a white count circle that splits as you zoom; a place with several finds is a white Magen David pin with a count that fans out when tapped */
+    LASTCL=[];
+    for(const c of phoneLayout(list)){
+      if(c.members.length>1){const n=c.members.reduce((a,m)=>a+m.items.length,0);LASTCL.push(c);extras.push({t:'cl',x:c.pt[0],y:c.pt[1],n,i:LASTCL.length-1});placed.push([c.pt[0],c.pt[1]+20]);}
+      else{const m=c.members[0],its=m.items;
+        if(its.length>1&&!c.fixed){extras.push({t:'grp',x:c.pt[0],y:c.pt[1],n:its.length,key:m.pl.key});placed.push([c.pt[0],c.pt[1]]);}
+        else{const cols=Math.min(its.length,4);its.forEach((p,i)=>{const col=i%cols,row=Math.floor(i/cols),x=c.pt[0]+(col-(cols-1)/2)*34,y=c.pt[1]-row*42;pos.set(p.id,[x,y]);placed.push([x,y]);});}}
+    }
+  }else{
   // Pins that share a spot are laid side by side, 26 px apart and centred on the spot, so none hides another. Pins that only crowd each other are then
   // nudged sideways where there is room (most important first, so it keeps its true spot). Where there is no room, zoom in to pull them apart.
   const base=new Map(),groups=new Map();
   for(const p of list){const k=p.lat.toFixed(3)+','+p.lon.toFixed(3);(groups.get(k)||groups.set(k,[]).get(k)).push(p);}
   for(const g of groups.values()){const a=px(g[0].lon,g[0].lat);g.forEach((p,i)=>base.set(p.id,[a[0]+(i-(g.length-1)/2)*26,a[1]]));}
-  const placed=[],pos=new Map();
   for(const p of list){
     let [x,y]=base.get(p.id);
     if(x<-30||x>W+30||y<-10||y>H+60)continue;
     const clash=xx=>placed.some(q=>Math.abs(q[0]-xx)<26&&Math.abs(q[1]-y)<30);
     if(clash(x)){for(const dx of [26,-26,52,-52]){if(!clash(x+dx)){x+=dx;break;}}}
     placed.push([x,y]);pos.set(p.id,[x,y]);
+  }
   }
   const recent=lens==='found'?12:60;
   const order=[...pos.keys()].sort((a,b)=>pos.get(a)[1]-pos.get(b)[1]);
@@ -143,8 +161,26 @@ function paint(){
       'aria-label':`${p.r.name}, ${p.kind}, found ${p.r.year}`},gP);
     el('rect',{x:-22,y:-42,width:44,height:44,fill:'transparent','data-id':id},g);   // invisible tap target, at least 44 x 44, centered on the pin
     if(Y-yOf(p)<recent)el('circle',{cx:0,cy:-24,r:18,class:'pinRing'},g);
-    const inner=document.createElementNS(NS,'g');inner.innerHTML=pinInner(p.kind);g.appendChild(inner);
+    const inner=document.createElementNS(NS,'g');if(sel)inner.setAttribute('transform','scale(1.4)');inner.innerHTML=pinInner(p.kind,sel);g.appendChild(inner);
     el('rect',{x:-17,y:-39,width:34,height:44,rx:8,class:'pinFocus'},g);
+  }
+  for(const e of extras){
+    const tf=`translate(${e.x.toFixed(1)} ${e.y.toFixed(1)})`;
+    if(e.t==='cl'){
+      const g=el('g',{class:'pin cluster',transform:tf,tabindex:0,role:'button','data-act':'cl:'+e.i,'aria-label':`${e.n} finds in this area. Zoom in to see them.`},gP);
+      el('rect',{x:-22,y:-22,width:44,height:44,fill:'transparent','data-act':'cl:'+e.i},g);
+      el('circle',{r:19,fill:'#ffffff',stroke:'rgba(15,27,42,.85)','stroke-width':3},g);
+      const t=el('text',{y:5,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#0f1b2a',class:'clCount'},g);t.textContent=e.n;
+      el('rect',{x:-24,y:-24,width:48,height:48,rx:24,class:'pinFocus'},g);
+    }else{
+      const g=el('g',{class:'pin group',transform:tf,tabindex:0,role:'button','data-act':'grp:'+e.key,'aria-label':`${e.n} finds at this place. Tap to show each one.`},gP);
+      el('rect',{x:-22,y:-42,width:44,height:44,fill:'transparent','data-act':'grp:'+e.key},g);
+      const inner=document.createElementNS(NS,'g');inner.innerHTML=pinInner('Group',false);g.appendChild(inner);
+      const bw=Math.max(17,9+String(e.n).length*7);
+      el('rect',{x:6,y:-41,width:bw,height:17,rx:8.5,fill:'#0f1b2a',stroke:'#ffffff','stroke-width':1.5},g);
+      const t=el('text',{x:6+bw/2,y:-28.6,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#ffffff'},g);t.textContent=e.n;
+      el('rect',{x:-17,y:-39,width:34,height:44,rx:8,class:'pinFocus'},g);
+    }
   }
   // Names under the pins once the map is zoomed in (or for the selected pin), where they do not touch another pin or name.
   if(V.degW<=T2()||SEL){
@@ -166,11 +202,45 @@ function paint(){
   updateCount();pager();
 }
 
+/* ---------- phone map layout (3.7.3, Design comp v4) ---------- */
+const clusterR=()=>V.degW<=4?12:V.degW<=12?20:28;   // how close two places must be on screen to become one count circle
+function phoneLayout(list){
+  const sel=SEL?PINS.find(q=>q.id===SEL):null,byPlace=new Map();
+  for(const p of list){(byPlace.get(p.place)||byPlace.set(p.place,[]).get(p.place)).push(p);}
+  const ents=[...byPlace.entries()].map(([pl,items])=>({pl,items,pt:px(pl.lon,pl.lat)}))
+    .filter(e=>e.pt[0]>-60&&e.pt[0]<W+60&&e.pt[1]>-60&&e.pt[1]<H+90)
+    .sort((a,b)=>Math.min(...a.items.map(i=>i.imp))-Math.min(...b.items.map(i=>i.imp))||a.items[0].id.localeCompare(b.items[0].id));
+  const R=clusterR(),out=[];
+  for(const e of ents){
+    const fixed=(sel&&sel.place===e.pl)||FAN===e.pl;   // the open find's place and a fanned place are always drawn pin by pin
+    if(!fixed){const c=out.find(c=>!c.fixed&&Math.hypot(c.pt[0]-e.pt[0],c.pt[1]-e.pt[1])<R);if(c){c.members.push(e);continue;}}
+    out.push({members:[e],pt:e.pt,fixed});
+  }
+  return out;
+}
+function act(a){
+  if(a.startsWith('grp:')){FAN=PLACES.find(q=>q.key===a.slice(4))||null;draw();return;}
+  if(a.startsWith('cl:')){
+    const c=LASTCL[+a.slice(3)];if(!c)return;
+    const pts=c.members.map(m=>m.pt);let dmin=1e9;
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)dmin=Math.min(dmin,Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]));
+    const f=clamp(1.3*clusterR()/Math.max(dmin,.5),2,6),n=c.members.length;
+    auto=false;setView({lon:c.members.reduce((t,m)=>t+m.pl.lon,0)/n,lat:c.members.reduce((t,m)=>t+m.pl.lat,0)/n,degW:Math.max(MIN_DEG(),V.degW/f)},500);
+  }
+}
+/* move the map so the find's pin sits in the clear part above the card (and zoom to the neighbourhood when deg is given) */
+function bring(p,ms,deg){
+  const m=$('mapWrap').getBoundingClientRect(),c=$('card').getBoundingClientRect(),top=(c.width?c.top-m.top:H)-10,keep=V;
+  const tip=clamp((72+top)/2+20,62,Math.max(62,top-6));   // the pin's tip: mid-way down the clear area above the card, never under it
+  V={...keep,degW:deg||keep.degW};clampView();placeAnchor([p.lon,p.lat],W/2,tip);clampView();
+  const to={...V};V=keep;setView(to,ms);
+}
+
 /* ---------- panel: year, count, card ---------- */
 function updateCount(){
   const found=PINS.filter(p=>Number.isFinite(yOf(p))&&yOf(p)<=Y).length,shown=shownPins().length;
   const more=found-shown;
-  $('hint').textContent=PINS.length?'Tap a pin to open it'+(more>0?` · ${more} more as you zoom in`:''):'';
+  $('hint').textContent=!PINS.length?'':phone()?(SEL?'':'Tap a pin. More appear as you zoom in.'):'Tap a pin to open it'+(more>0?` · ${more} more as you zoom in`:'');
 }
 function updateYear(){
   const y=Math.round(Y);$('year').innerHTML=y<0?`${-y}<span>BCE</span>`:String(y);
@@ -188,7 +258,7 @@ function setLens(l){
   setYear(p2y(f));
 }
 function card(){
-  const c=$('story');pager();
+  const c=$('story');pager();$('card').classList.toggle('none',!SEL&&phone());
   if(!SEL){
     c.innerHTML=PINS.length
       ?`<div class="kicker" style="color:var(--amber)">Archaeology</div><h2 class="blk">Tap a pin</h2><p id="storyText" class="blk">Each pin is a find. Tap one to read its story, or use the arrows to step through them.</p>`
@@ -212,7 +282,7 @@ function card(){
     h+=`<details class="blk"><summary>Deep dive</summary>${r.yearNote?`<p><b>About the year.</b> ${esc(bare(r.yearNote))}</p>`:''}${r.deepDive?`<p>${esc(bare(r.deepDive))}</p>`:''}${r.limits?`<p class="limits"><b>Limits.</b> ${esc(bare(r.limits))}</p>`:''}</details>`;}
   if(narrow())h+=`<button type="button" class="more" id="moreBtn" aria-expanded="false">Read more &#9656;</button>`;
   c.innerHTML=h;c.scrollTop=0;$('card').classList.remove('open');
-  const mb=$('moreBtn');if(mb)mb.addEventListener('click',()=>{const o=!$('card').classList.contains('open');$('card').classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o));mb.innerHTML=o?'Show less &#9652;':'Read more &#9656;';if(!o)c.scrollTop=0;});
+  const mb=$('moreBtn');if(mb)mb.addEventListener('click',()=>{const o=!$('card').classList.contains('open');$('card').classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o));mb.innerHTML=o?'Show less &#9652;':'Read more &#9656;';if(!o)c.scrollTop=0;if(phone()){const pp=PINS.find(q=>q.id===SEL);if(pp)setTimeout(()=>bring(pp,300),40);}});
   if(window.OJJShare)OJJShare.attach(c,{kind:'archaeology',label:false,getTitle:()=>bare(r.name)+' | Our Jewish Journey',getUrl:()=>location.origin+location.pathname+'?a='+encodeURIComponent(r.id)});
 }
 /* The part of the map not covered by the card, the time bar or the buttons: where a selected pin is moved to when it is not already in clear view. */
@@ -235,12 +305,13 @@ function pager(){
 }
 function step(d){const l=carousel(),i=l.findIndex(p=>p.id===SEL),n=l[clamp(i+d,0,l.length-1)];if(n&&n.id!==SEL)select(n.id);}
 function select(id,opts){
-  opts=opts||{};SEL=id;card();
+  opts=opts||{};SEL=id;if(!id)FAN=null;card();
   if(id&&!opts.boot&&!opts.center&&window.OJJQuizPrompt)try{OJJQuizPrompt.cardOpened(id);}catch(e){}   // F-035: a person's own open (pin, pager, arrow key); the opening find and a friend's link are not counted
   if(id){
     const p=PINS.find(q=>q.id===id);
     if(p&&opts.year&&yOf(p)>Y)setYear(yOf(p));
-    if(p){const a=px(p.lon,p.lat),f=freeBox();
+    if(p&&phone()){FAN=p.place;bring(p,opts.boot?0:600,Math.min(V.degW,MIN_DEG()));}   // phones: zoom to the find's neighbourhood and put its pin in the clear area above the card; its place fans out
+    else if(p){const a=px(p.lon,p.lat),f=freeBox();
       if(opts.center||a[0]<f.x0||a[0]>f.x1||a[1]<f.y0+42||a[1]>f.y1){const deg=opts.center?Math.min(V.degW,30):V.degW,keep=V;V={...keep,degW:deg};clampView();placeAnchor([p.lon,p.lat],(f.x0+f.x1)/2,(f.y0+f.y1)/2+20);clampView();const to={...V};V=keep;setView(to,opts.boot?0:600);}}
     if(opts.kbd)kbdFocus=id;
   }
@@ -248,7 +319,7 @@ function select(id,opts){
 }
 
 /* ---------- map key ---------- */
-function buildKey(){$('keyBtn').innerHTML=`${pinSvg('Site',.5)}<span>Map key</span>`;$('key').innerHTML=`<h2>Map key</h2>`+KINDS.map(k=>`<div class="pinKey">${pinSvg(k,.9)}${k}</div>`).join('');}
+function buildKey(){$('keyBtn').innerHTML=`${pinSvg('Site',.5)}<span>Map key</span>`;$('key').innerHTML=`<h2>Map key</h2>`+KINDS.map(k=>`<div class="pinKey">${pinSvg(k,.9)}${k}</div>`).join('')+(phone()?`<div class="pinKey">${pinSvg('Group',.9)}Several finds at one place</div>`:'');}
 function setKey(open){const k=$('key'),b=$('keyBtn');k.hidden=!open;b.setAttribute('aria-expanded',String(open));}
 
 /* ---------- pointer: drag to pan, wheel and pinch to zoom, tap a pin ---------- */
@@ -265,13 +336,13 @@ function wire(){
     const wasTap=e.type==='pointerup'&&pts.size===1&&drag&&!moved&&pts.has(e.pointerId);
     pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){drag=null;w.classList.remove('drag');}
     if(wasTap){   // pointer capture sends clicks to the map, so find the pin under the finger ourselves
-      const hit=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.dataset&&n.dataset.id&&n.closest('#map'));
-      if(hit)select(hit.dataset.id);
+      const hit=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.dataset&&(n.dataset.id||n.dataset.act)&&n.closest('#map'));
+      if(hit){if(hit.dataset.act)act(hit.dataset.act);else select(hit.dataset.id);}
     }
   };
   w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
   w.addEventListener('wheel',e=>{e.preventDefault();const r=w.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
-  $('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.pin){e.preventDefault();select(e.target.dataset.pin,{kbd:true});}});
+  $('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.pin){e.preventDefault();select(e.target.dataset.pin,{kbd:true});}else if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.act){e.preventDefault();act(e.target.dataset.act);}});
   $('zin').addEventListener('click',()=>zoomAt(1.5));$('zout').addEventListener('click',()=>zoomAt(1/1.5));
   $('slider').addEventListener('input',e=>setYear(p2y((+e.target.value)/1000),true));
   document.querySelectorAll('#lens button').forEach(b=>b.addEventListener('click',()=>setLens(b.dataset.lens)));
@@ -296,8 +367,8 @@ function begin(){$('intro').hidden=true;$('map').focus?.({preventScroll:true});}
     let target=k&&BYID.get(k);if(target&&LINKED.has(target.id))target=RECS.find(r=>r.type==='Object'&&r.linkedSite===target.id)||target;   // a site that is not drawn opens its find
     setYear(HI);setView(HOME);
     if(target&&PINS.some(p=>p.id===target.id)){$('intro').hidden=true;select(target.id,{year:true,center:true});}   // a deep link skips the intro
-    else if(PINS.length){const f=FEATURED.map(id=>PINS.find(p=>p.id===id)).find(Boolean)||PINS[0];select(f.id,{boot:true});}   // the page opens with a find open
-    else{$('intro').hidden=true;card();}
+    else if(PINS.length&&!phone()){const f=FEATURED.map(id=>PINS.find(p=>p.id===id)).find(Boolean)||PINS[0];select(f.id,{boot:true});}   // the page opens with a find open
+    else{if(!PINS.length)$('intro').hidden=true;card();}   // phones open on the zoomed-out map with no card until a pin is tapped (Design comp v4)
     {const vp=(new URLSearchParams(location.search).get('view')||'').split(',').map(Number);if(vp.length===3&&vp.every(Number.isFinite)&&vp[2]>0.2&&vp[2]<=360){auto=false;setView({lon:vp[0],lat:vp[1],degW:vp[2]});}}   // ?view=lon,lat,degrees-across: open at that place and zoom (for checking map pictures; F-149)
     if(!$('intro').hidden)$('begin').focus({preventScroll:true});
     window.ARC={setView,homeView,pins:()=>PINS,recs:()=>RECS,linked:()=>LINKED,state:()=>({Y,V:{...V},SEL,lens,LO,HI,shown:shownPins().map(p=>p.id)}),select,step,carousel,setYear,setLens,begin,tierMax};
