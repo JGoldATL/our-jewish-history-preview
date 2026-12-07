@@ -84,9 +84,7 @@ function clampView(){
   const maxDeg=Math.min(360,NE_MAXK*W/H);V.degW=clamp(V.degW,MIN_DEG(),Math.max(MIN_DEG(),maxDeg));
   const hh=H/2/NEF(),lo=-NE_YM+hh,hi=NE_YM-hh;{const c=nProj(V.lon,V.lat),yy=lo>hi?0:clamp(c[1],lo,hi);if(yy!==c[1]){const r=nInv(c[0],yy);V.lon=r[0];V.lat=r[1];}}V.lon=clamp(V.lon,-180,180);   // when the height limit bites, the sideways position is kept
 }
-function size(){const w=$('mapWrap');W=w.clientWidth;H=w.clientHeight;$('stage').style.setProperty('--tb',$('tbar').offsetHeight+'px');
-  /* 3.8.0 (Jeffrey 30 Nov, item 2): the hint sits between the Map key and the card; when that gap is too narrow it drops under the Map key */
-  const kb=$('keyBtn'),st=$('stage');if(kb&&st){const k=kb.offsetWidth||120;st.style.setProperty('--kb-w',k+'px');$('hint').classList.toggle('hint-low',W-k-408<200);}}
+function size(){const w=$('mapWrap');W=w.clientWidth;H=w.clientHeight;$('stage').style.setProperty('--tb',$('tbar').offsetHeight+'px');}
 function setView(v,ms){
   cancelAnimationFrame(anim?.id||0);
   if(!ms){V={...v};clampView();draw();return;}

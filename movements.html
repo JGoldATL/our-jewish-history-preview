@@ -321,30 +321,6 @@ header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-featu
 #panel .ojjpg .dotb[aria-current=true]::before,#panel .ojjpg .dotb[aria-current=step]::before{background:var(--action)}
 #panel :focus-visible{outline-color:var(--focus-card)}
 }
-/* ===== 3.8.0 (Jeffrey 30 Nov, items 4 and 4a): the Our Journeys card. Share sits inside the cream card, top right; the title and text sit up under the cause word. ===== */
-#story{align-content:start}
-#shareSlot.inCard{position:absolute;right:14px;top:14px;transform:none;height:auto;display:block;z-index:3;margin:0}
-#story:has(#shareSlot.inCard)>.kicker{padding-right:46px}
-#shareSlot.inCard .ojj-share{background:var(--panel);border-color:var(--card-line);color:var(--ui)}
-#story:has(#shareSlot.inCard)>.back+.kicker{padding-right:0}
-#story:has(#shareSlot.inCard)>.back{padding-right:46px}
-@media (max-width:620px) and (orientation:portrait){#shareSlot.inCard{top:2px;right:0}}
-/* 3.8.0 (Jeffrey 30 Nov, item 5, revised after seeing preview): on wide screens the top of the big year is flush with the top of the map */
-@media (min-width:901px) and (orientation:landscape){
- #panel{padding-top:0}
- #panel>div:first-child .year{margin-top:-4px}
-}
-/* ===== 3.8.0 (Jeffrey 30 Nov, item 1): computers and tablets held sideways see the whole page, footer included, with no scroll. The map and the card take whatever height is left after the nav, title and footer. Phones keep scrolling. ===== */
-@media (min-width:901px) and (orientation:landscape){
- html,body{height:100%;overflow:hidden}
- body{display:flex;flex-direction:column;height:100svh;min-height:0}
- body>.gn,body>header.top,body>footer.foot{flex:none}
- html.nav-glass body>main.layout{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
- html body main.layout #stage{height:auto!important;min-height:0!important;max-height:none!important}
- html body main.layout>#panel{height:auto!important;min-height:0!important;max-height:none!important}
- html body main.layout>#panel:has(>.prompt:not([hidden])){overflow-y:auto;scrollbar-width:thin}   /* a short window: the opening prompt scrolls inside the column rather than being cut off */
- @media (max-height:760px){html body #panel .year{font-size:58px;letter-spacing:-1.5px}html body #panel .year span{font-size:24px}html body main.layout>#panel{gap:8px}}
-}
 </style>
 </head>
 <body>

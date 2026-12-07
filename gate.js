@@ -23,7 +23,7 @@
     if(!el('gateStyle')){var st=document.createElement('style');st.id='gateStyle';st.textContent=
       '.gate{max-width:380px;margin:8vh auto 0;padding:26px 22px;border:1px solid rgba(239,230,211,.18);border-radius:14px;background:#162634;text-align:center}'+
       '.gate h2{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:700;font-size:1.55rem;line-height:1.1;margin:0 0 6px;color:#E8B27A}'+   /* 3.7.2 (Jeffrey, 19 Nov): Cormorant Garamond, like every other heading; Cormorant runs small, so 1.55rem matches the old Georgia 1.3rem */
-      
+
       '.gate p{margin:0 0 16px;color:#A9B4B8;font-size:.92rem}'+
       '.gate input{box-sizing:border-box;width:100%;height:48px;border-radius:10px;border:1px solid rgba(239,230,211,.28);background:#0E1822;color:#EFE6D3;font-size:16px;padding:0 14px;text-align:center}'+
       '.gate input:focus-visible,.gate button:focus-visible{outline:2px solid #f2a65a;outline-offset:2px}'+

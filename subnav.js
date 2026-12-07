@@ -43,6 +43,7 @@
     S+'.rail .rb:hover,'+S+'.rail #keyBtn:hover{background:rgba(255,255,255,.12)}'+
     S+'.rail .rb.on,'+S+'.rail #keyBtn[aria-expanded=true]{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(240,186,98,.9);color:#F0BA62}'+
     S+'.rail .rb:focus-visible,'+S+'.rail #keyBtn:focus-visible{outline:2px solid #F0BA62;outline-offset:1px}'+
+    S+'.rail{pointer-events:auto}'+   // 3.7.2 fix: on wide screens header.js turns clicks off on the header (it overlaps the map) and only re-enables the title, so the Map key and Reset bar inside it took no clicks since 8f6c92a
     S+'.rail .rb.dim{opacity:.45}'+
     S+'.rail .key{position:absolute;left:50%;right:auto;top:calc(100% + 8px);bottom:auto;transform:translateX(-50%);width:min(300px,calc(100vw - 24px));max-height:60vh;overflow:auto;z-index:30}'+
     S+'.rail .rpop{left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:30}'+
@@ -53,7 +54,6 @@
     // wide screens (CEO 10/20): the main nav moves right and the title rises into the nav's row, top left; the silver bar stays under the sentence.
     /* wide-screen nav position and title size now live in header.js (one shared header) */
     '@media (min-width:901px){html.sub-glass.mapopts.nav-glass #stage{height:calc(100svh - 207px);min-height:480px}}   /* two-column layouts only: below 901 px the card sits under the map, and this height pushed it off an upright iPad */'+
-    S+'.rail{pointer-events:auto}'+   // 3.7.2 fix: on wide screens header.js turns clicks off on the header (it overlaps the map) and only re-enables the title, so the Map key and Reset bar inside it took no clicks since 8f6c92a
     '@media (prefers-reduced-motion:reduce){'+S+'.rail{transition:none!important}}';
   }
   var st=document.createElement('style');st.id='sd-css';st.textContent=css;document.head.appendChild(st);

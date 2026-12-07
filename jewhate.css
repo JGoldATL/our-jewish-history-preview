@@ -91,12 +91,3 @@ details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .card :focus-visible,.panel :focus-visible{outline-color:var(--focus-card)}
 /* header is design-LOCKED: undo site.css base heading rules inside it */
 header.top h1,header.top h2,header.top h3{font-variant-numeric:normal;font-feature-settings:normal;text-wrap:wrap}
-/* 3.8.0 (Jeffrey 30 Nov, item 3): on wider screens the cards either side of the centre card sit BEHIND it, for a little depth: smaller, dimmer, tucked just under its edges. Phones keep the flat row with a peek. */
-@media (min-width:701px){
-  .track{padding-top:26px;padding-bottom:34px}
-  .card{position:relative;z-index:1;opacity:.5;filter:brightness(.78) saturate(.85);transform:scale(.84);transition:opacity .3s,transform .3s,filter .3s,box-shadow .3s}
-  .card.cur{z-index:3;opacity:1;filter:none;transform:none;box-shadow:0 22px 48px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.3)}
-  .card.cur+.card{z-index:2;opacity:.82;transform:translateX(-96px) scale(.86)}
-  .card:has(+.card.cur){z-index:2;opacity:.82;transform:translateX(96px) scale(.86)}
-}
-@media (min-width:701px) and (prefers-reduced-motion:reduce){.card{transition:none}}
