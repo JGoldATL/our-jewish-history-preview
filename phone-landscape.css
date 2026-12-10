@@ -1,0 +1,24 @@
+/* 3.7.4 (Jeffrey, 10 Dec): phone held sideways on the map pages (Our History, Events, Our Journeys, Archaeology).
+   One shared file, loaded after each page's own styles, so the four pages follow the same rules.
+   1. The page scrolls: the header scrolls away, then the map, card and footer fill the screen together.
+   2. On the globe and Journeys pages the card sits beside the map and scrolls on its own; at its top or bottom the swipe carries on to the page.
+   3. Heights use !important because nav.js and header.js add their own #stage heights from script, later and with longer selectors.
+   4. Side margins clear the iPhone notch and camera cut-out. */
+@media (orientation:landscape) and (max-height:500px){
+ html body{height:auto;overflow:visible;overflow-x:clip}
+ html{height:auto;overflow:visible}
+ html body{display:block;min-height:100svh}
+ html body .top{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ html body .foot{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ html body .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+ html body .layout:not(:has(#panel)){grid-template-columns:minmax(0,1fr)}
+ html body #stage{flex:none;height:calc(100svh - 68px)!important;min-height:0!important;max-height:none!important}
+ html body #panel{position:sticky;top:10px;height:calc(100svh - 68px)!important;margin:0;padding:4px 4px 0 2px;border-top:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:auto;touch-action:pan-y}
+ html body #panel>#story{overflow:visible;flex:none}
+ /* Archaeology: its card sits on the map, so the map and year bar take the full screen height. */
+ html body.arc{display:block;height:auto;min-height:100svh}
+ html body.arc .top{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ html body.arc .layout{display:block;padding:8px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+ html:root body.arc #stage{height:calc(100svh - 62px)!important;min-height:0!important}
+ html body.arc .foot{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
