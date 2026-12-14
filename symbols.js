@@ -1,12 +1,12 @@
 /* The six map symbols, one drawing for every page (Creative Design's final art, claude/design-symbol-art.js; Jeffrey 3 Nov: "symbols are done").
-   Types: oct (red octagon), cir (yellow circle), sq (black square), dia (purple diamond), split (split diamond with a cross), splitI (split diamond with a crescent).
+   Types: mm (yellow square with a black Magen David, F-182 Mass Murder, 14 Dec 2026), oct (red octagon), cir (yellow circle), sq (black square), dia (purple diamond), split (split diamond with a cross), splitI (split diamond with a crescent).
    Every symbol carries a thin cream halo (#FFF2DE) about 1 CSS px outside its dark hairline, at every size (Jeffrey 3 Nov, "1a"). The halo is a non-scaling stroke, so it is 1 px
    whether the symbol is drawn at 22, 30 or 32 px.
    SIZE: the drawing sits in a 36-unit box (viewBox -18 -18 36 36) exactly as before, and the pages scale that box. R holds the half-size used for each shape so the shapes keep the live
    size (octagon about 15.7 units across its flats, square 13, diamond 17.4); only the art changes, not the size. */
 (function(){
   var cid=0,OUT='#1B2328',CREAM='#FFF3DC',PURPLE='#5A3B7A',HALO='#FFF2DE';
-  var R={oct:15.9,cir:14.1,sq:14.1,dia:14.1,split:14.1,splitI:14.1};
+  var R={oct:15.9,cir:14.1,sq:14.1,dia:14.1,split:14.1,splitI:14.1,mm:14.1};
   function poly(n,r,rot,x,y){var a=[];for(var i=0;i<n;i++){var t=rot+i*2*Math.PI/n;a.push((x+r*Math.cos(t)).toFixed(2)+','+(y+r*Math.sin(t)).toFixed(2));}return a.join(' ');}
   function starP(x,y,s,col,w){var p=function(a){return [x+s*Math.cos(a),y+s*Math.sin(a)];},t1=[0,2,4].map(function(i){return p(-Math.PI/2+i*2*Math.PI/3);}),t2=[0,2,4].map(function(i){return p(Math.PI/2+i*2*Math.PI/3);});
     var f=function(t){return t.map(function(q){return q[0].toFixed(2)+','+q[1].toFixed(2);}).join(' ');};
@@ -18,6 +18,7 @@
     if(t==='oct'){var p=poly(8,r*1.07,Math.PI/8,x,y);return haloPoly(p)+'<polygon class="symShape" points="'+p+'" fill="#8C2A24" stroke="'+o+'" stroke-width="'+sw+'" stroke-linejoin="round"/>'+starP(x,y,s,CREAM,w);}
     if(t==='cir')return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+HS+'/><circle class="symShape" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#E2B13C" stroke="'+o+'" stroke-width="'+sw+'"/>'+starP(x,y,s,'#3A2A08',w);
     if(t==='sq'){var a=r*.92,rp=(x-a)+','+(y-a)+' '+(x+a)+','+(y-a)+' '+(x+a)+','+(y+a)+' '+(x-a)+','+(y+a);return haloPoly(rp)+'<rect class="symShape" x="'+(x-a)+'" y="'+(y-a)+'" width="'+(2*a)+'" height="'+(2*a)+'" fill="#20272B" stroke="'+o+'" stroke-width="'+sw+'" stroke-linejoin="round"/>'+starP(x,y,s,CREAM,w);}
+    if(t==='mm'){var m=r*.92,mp=(x-m)+','+(y-m)+' '+(x+m)+','+(y-m)+' '+(x+m)+','+(y+m)+' '+(x-m)+','+(y+m);return haloPoly(mp)+'<rect class="symShape" x="'+(x-m)+'" y="'+(y-m)+'" width="'+(2*m)+'" height="'+(2*m)+'" rx="'+(r*.08)+'" fill="#E2B13C" stroke="'+o+'" stroke-width="'+Math.max(1.2,r*.1)+'"/>'+starP(x,y,r*.64,'#20272B',Math.max(1.3,r*.17));}   // F-182 Mass Murder (Design comp 14 Dec, Jeffrey's ruling): yellow square, black Magen David
     if(t==='dia'){var d=poly(4,r*1.25,0,x,y);return haloPoly(d)+'<polygon class="symShape" points="'+d+'" fill="'+PURPLE+'" stroke="'+o+'" stroke-width="'+sw+'" stroke-linejoin="round"/>'+starP(x,y,s*.9,CREAM,w);}
     if(t==='splitI'){cid++;var idi='si'+cid,di=poly(4,r*1.25,0,x,y),cxx=x+r*.4,R2=r*.5,r2=r*.42,dx=r*.22;
       return haloPoly(di)+'<defs><clipPath id="L'+idi+'"><rect x="'+(x-r*1.4)+'" y="'+(y-r*1.4)+'" width="'+(r*1.4)+'" height="'+(r*2.8)+'"/></clipPath><mask id="M'+idi+'"><rect x="'+(x-r*2)+'" y="'+(y-r*2)+'" width="'+(r*4)+'" height="'+(r*4)+'" fill="#000"/><circle cx="'+cxx+'" cy="'+y+'" r="'+R2+'" fill="#fff"/><circle cx="'+(cxx+dx)+'" cy="'+y+'" r="'+r2+'" fill="#000"/></mask></defs>'+
