@@ -2461,7 +2461,7 @@
   ],
   "timeline": {
     "start": -2000,
-    "end": 1932,
+    "end": 1945,
     "range": 10000,
     "quietWeight": 0.12,
     "movementWeight": 2.8,
@@ -2526,18 +2526,20 @@
       "exportSha256": "031ecd1e93e280b6",
       "mode": "preview",
       "counts": {
-        "places": 152,
-        "events": 148,
+        "places": 234,
+        "events": 191,
         "communities": 155,
         "movements": 111,
         "context": 43,
         "evidence": 20,
-        "cards": 228,
+        "cards": 271,
         "eras": 8,
         "cameraStops": 51,
-        "eraAssignment": 410,
-        "questions": 50
-      }
+        "eraAssignment": 453,
+        "questions": 50,
+        "sites": 58
+      },
+      "f047": "F-047 1933 to 1945 added 14 Dec 2026 from the Dataset move CSVs (tools/add-f047.py)"
     },
     "places": [
       {
@@ -3933,6 +3935,826 @@
         "lat": 35.953,
         "lon": 39.008,
         "landOfIsrael": false
+      },
+      {
+        "id": "place-ardeatine-caves",
+        "historicalName": "Ardeatine Caves",
+        "modernName": "Ardeatine Caves, Italy",
+        "role": "site",
+        "lat": 41.85717,
+        "lon": 12.50995,
+        "landOfIsrael": false,
+        "mapLabel": "Ardeatine Caves"
+      },
+      {
+        "id": "place-auschwitz-birkenau",
+        "historicalName": "Auschwitz-Birkenau",
+        "modernName": "Auschwitz-Birkenau, Poland",
+        "role": "site",
+        "lat": 50.0346,
+        "lon": 19.1809,
+        "landOfIsrael": false,
+        "mapLabel": "Auschwitz-Birkenau"
+      },
+      {
+        "id": "place-babi-yar",
+        "historicalName": "Babi Yar",
+        "modernName": "Babi Yar, Ukraine",
+        "role": "site",
+        "lat": 50.472,
+        "lon": 30.44934,
+        "landOfIsrael": false,
+        "mapLabel": "Babi Yar"
+      },
+      {
+        "id": "place-baghdad",
+        "historicalName": "Baghdad",
+        "modernName": "Baghdad",
+        "role": "settlement",
+        "lat": 33.34058,
+        "lon": 44.40088,
+        "landOfIsrael": false,
+        "mapLabel": "Baghdad"
+      },
+      {
+        "id": "place-berdychiv",
+        "historicalName": "Berdychiv",
+        "modernName": "Berdychiv, Ukraine",
+        "role": "site",
+        "lat": 49.894,
+        "lon": 28.5815,
+        "landOfIsrael": false,
+        "mapLabel": "Berdychiv"
+      },
+      {
+        "id": "place-bergen-belsen",
+        "historicalName": "Bergen-Belsen",
+        "modernName": "Bergen-Belsen, Germany",
+        "role": "site",
+        "lat": 52.75869,
+        "lon": 9.90657,
+        "landOfIsrael": false,
+        "mapLabel": "Bergen-Belsen"
+      },
+      {
+        "id": "place-berlin-grunewald",
+        "historicalName": "Grunewald station, Berlin",
+        "modernName": "Grunewald station, Berlin",
+        "role": "site",
+        "lat": 52.487949,
+        "lon": 13.262882,
+        "landOfIsrael": false,
+        "mapLabel": "Grunewald station, Berlin"
+      },
+      {
+        "id": "place-berlin-karlshorst",
+        "historicalName": "Museum Berlin-Karlshorst",
+        "modernName": "Museum Berlin-Karlshorst",
+        "role": "site",
+        "lat": 52.486183,
+        "lon": 13.540313,
+        "landOfIsrael": false,
+        "mapLabel": "Museum Berlin-Karlshorst"
+      },
+      {
+        "id": "place-berlin-wannsee",
+        "historicalName": "House of the Wannsee Conference, Berlin",
+        "modernName": "House of the Wannsee Conference, Berlin",
+        "role": "site",
+        "lat": 52.43293,
+        "lon": 13.16544,
+        "landOfIsrael": false,
+        "mapLabel": "House of the Wannsee Conference, Berlin"
+      },
+      {
+        "id": "place-bezec",
+        "historicalName": "Bełżec",
+        "modernName": "Bełżec, Poland",
+        "role": "site",
+        "lat": 50.37331,
+        "lon": 23.45816,
+        "landOfIsrael": false,
+        "mapLabel": "Bełżec"
+      },
+      {
+        "id": "place-bogdanovka",
+        "historicalName": "Bogdanovka",
+        "modernName": "Bogdanovka, Ukraine",
+        "role": "site",
+        "lat": 47.8173,
+        "lon": 31.12576,
+        "landOfIsrael": false,
+        "mapLabel": "Bogdanovka"
+      },
+      {
+        "id": "place-bronnaya-gora",
+        "historicalName": "Bronnaya Gora",
+        "modernName": "Bronnaya Gora, Belarus",
+        "role": "site",
+        "lat": 52.602506,
+        "lon": 25.076464,
+        "landOfIsrael": false,
+        "mapLabel": "Bronnaya Gora"
+      },
+      {
+        "id": "place-bucharest",
+        "historicalName": "Bucharest",
+        "modernName": "Bucharest",
+        "role": "settlement",
+        "lat": 44.43225,
+        "lon": 26.10626,
+        "landOfIsrael": false,
+        "mapLabel": "Bucharest"
+      },
+      {
+        "id": "place-buchenwald",
+        "historicalName": "Buchenwald",
+        "modernName": "Buchenwald, Germany",
+        "role": "site",
+        "lat": 51.02262,
+        "lon": 11.24923,
+        "landOfIsrael": false,
+        "mapLabel": "Buchenwald"
+      },
+      {
+        "id": "place-budapest",
+        "historicalName": "Budapest",
+        "modernName": "Budapest",
+        "role": "settlement",
+        "lat": 47.49835,
+        "lon": 19.04045,
+        "landOfIsrael": false,
+        "mapLabel": "Budapest"
+      },
+      {
+        "id": "place-budapest-danube-bank",
+        "historicalName": "Budapest Danube bank",
+        "modernName": "Budapest Danube bank, Hungary",
+        "role": "site",
+        "lat": 47.50397,
+        "lon": 19.04479,
+        "landOfIsrael": false,
+        "mapLabel": "Budapest Danube bank"
+      },
+      {
+        "id": "place-chemno",
+        "historicalName": "Chełmno",
+        "modernName": "Chełmno, Poland",
+        "role": "site",
+        "lat": 52.15401,
+        "lon": 18.72312,
+        "landOfIsrael": false,
+        "mapLabel": "Chełmno"
+      },
+      {
+        "id": "place-dachau",
+        "historicalName": "Dachau",
+        "modernName": "Dachau, Germany",
+        "role": "site",
+        "lat": 48.27028,
+        "lon": 11.46828,
+        "landOfIsrael": false,
+        "mapLabel": "Dachau"
+      },
+      {
+        "id": "place-drancy",
+        "historicalName": "Drancy",
+        "modernName": "Drancy, France",
+        "role": "site",
+        "lat": 48.9243,
+        "lon": 2.44568,
+        "landOfIsrael": false,
+        "mapLabel": "Drancy"
+      },
+      {
+        "id": "place-drobytsky-yar",
+        "historicalName": "Drobytsky Yar",
+        "modernName": "Drobytsky Yar, Ukraine",
+        "role": "site",
+        "lat": 49.93438,
+        "lon": 36.44403,
+        "landOfIsrael": false,
+        "mapLabel": "Drobytsky Yar"
+      },
+      {
+        "id": "place-dubossary",
+        "historicalName": "Dubossary",
+        "modernName": "Dubossary, Moldova",
+        "role": "site",
+        "lat": 47.26553,
+        "lon": 29.16156,
+        "landOfIsrael": false,
+        "mapLabel": "Dubossary"
+      },
+      {
+        "id": "place-evian",
+        "historicalName": "Evian-les-Bains",
+        "modernName": "Evian-les-Bains",
+        "role": "settlement",
+        "lat": 46.4004,
+        "lon": 6.5906,
+        "landOfIsrael": false,
+        "mapLabel": "Evian-les-Bains"
+      },
+      {
+        "id": "place-feldafing",
+        "historicalName": "Feldafing",
+        "modernName": "Feldafing",
+        "role": "settlement",
+        "lat": 47.94602,
+        "lon": 11.29326,
+        "landOfIsrael": false,
+        "mapLabel": "Feldafing"
+      },
+      {
+        "id": "place-fossoli",
+        "historicalName": "Fossoli",
+        "modernName": "Fossoli, Italy",
+        "role": "site",
+        "lat": 44.82801,
+        "lon": 10.90208,
+        "landOfIsrael": false,
+        "mapLabel": "Fossoli"
+      },
+      {
+        "id": "place-gargzdai",
+        "historicalName": "Gargzdai",
+        "modernName": "Gargzdai",
+        "role": "settlement",
+        "lat": 55.70951,
+        "lon": 21.39441,
+        "landOfIsrael": false,
+        "mapLabel": "Gargzdai"
+      },
+      {
+        "id": "place-giado",
+        "historicalName": "Giado",
+        "modernName": "Giado, Libya",
+        "role": "site",
+        "lat": 31.95276,
+        "lon": 12.02733,
+        "landOfIsrael": false,
+        "mapLabel": "Giado"
+      },
+      {
+        "id": "place-gilleleje",
+        "historicalName": "Gilleleje",
+        "modernName": "Gilleleje",
+        "role": "settlement",
+        "lat": 56.12194,
+        "lon": 12.31056,
+        "landOfIsrael": false,
+        "mapLabel": "Gilleleje"
+      },
+      {
+        "id": "place-gross-rosen",
+        "historicalName": "Gross-Rosen",
+        "modernName": "Gross-Rosen, Poland",
+        "role": "site",
+        "lat": 50.99725,
+        "lon": 16.27819,
+        "landOfIsrael": false,
+        "mapLabel": "Gross-Rosen"
+      },
+      {
+        "id": "place-gurs",
+        "historicalName": "Gurs",
+        "modernName": "Gurs, France",
+        "role": "site",
+        "lat": 43.27165,
+        "lon": -0.7394,
+        "landOfIsrael": false,
+        "mapLabel": "Gurs"
+      },
+      {
+        "id": "place-haifa",
+        "historicalName": "Haifa",
+        "modernName": "Haifa",
+        "role": "settlement",
+        "lat": 32.81303,
+        "lon": 34.99928,
+        "landOfIsrael": true,
+        "mapLabel": "Haifa"
+      },
+      {
+        "id": "place-harwich",
+        "historicalName": "Harwich",
+        "modernName": "Harwich",
+        "role": "settlement",
+        "lat": 51.94194,
+        "lon": 1.28437,
+        "landOfIsrael": false,
+        "mapLabel": "Harwich"
+      },
+      {
+        "id": "place-havana",
+        "historicalName": "Havana",
+        "modernName": "Havana",
+        "role": "settlement",
+        "lat": 23.13302,
+        "lon": -82.38304,
+        "landOfIsrael": false,
+        "mapLabel": "Havana"
+      },
+      {
+        "id": "place-iasi",
+        "historicalName": "Iasi",
+        "modernName": "Iasi",
+        "role": "settlement",
+        "lat": 47.16667,
+        "lon": 27.6,
+        "landOfIsrael": false,
+        "mapLabel": "Iasi"
+      },
+      {
+        "id": "place-jadovno",
+        "historicalName": "Jadovno",
+        "modernName": "Jadovno, Croatia",
+        "role": "site",
+        "lat": 44.53824,
+        "lon": 15.23877,
+        "landOfIsrael": false,
+        "mapLabel": "Jadovno"
+      },
+      {
+        "id": "place-janowska",
+        "historicalName": "Janowska",
+        "modernName": "Janowska, Ukraine",
+        "role": "site",
+        "lat": 49.8434,
+        "lon": 24.0265,
+        "landOfIsrael": false,
+        "mapLabel": "Janowska"
+      },
+      {
+        "id": "place-jasenovac",
+        "historicalName": "Jasenovac",
+        "modernName": "Jasenovac, Croatia",
+        "role": "site",
+        "lat": 45.27957,
+        "lon": 16.92952,
+        "landOfIsrael": false,
+        "mapLabel": "Jasenovac"
+      },
+      {
+        "id": "place-jedwabne",
+        "historicalName": "Jedwabne",
+        "modernName": "Jedwabne, Poland",
+        "role": "site",
+        "lat": 53.28875,
+        "lon": 22.30961,
+        "landOfIsrael": false,
+        "mapLabel": "Jedwabne"
+      },
+      {
+        "id": "place-jozefow",
+        "historicalName": "Jozefow",
+        "modernName": "Jozefow, Poland",
+        "role": "site",
+        "lat": 50.4808,
+        "lon": 23.0541,
+        "landOfIsrael": false,
+        "mapLabel": "Jozefow"
+      },
+      {
+        "id": "place-kaiserwald",
+        "historicalName": "Kaiserwald",
+        "modernName": "Kaiserwald, Latvia",
+        "role": "site",
+        "lat": 56.99744,
+        "lon": 24.13067,
+        "landOfIsrael": false,
+        "mapLabel": "Kaiserwald"
+      },
+      {
+        "id": "place-kalevi-liiva",
+        "historicalName": "Kalevi-Liiva",
+        "modernName": "Kalevi-Liiva, Estonia",
+        "role": "site",
+        "lat": 59.480383,
+        "lon": 25.249844,
+        "landOfIsrael": false,
+        "mapLabel": "Kalevi-Liiva"
+      },
+      {
+        "id": "place-kamianets-podilskyi",
+        "historicalName": "Kamianets-Podilskyi",
+        "modernName": "Kamianets-Podilskyi, Ukraine",
+        "role": "site",
+        "lat": 48.6781,
+        "lon": 26.5854,
+        "landOfIsrael": false,
+        "mapLabel": "Kamianets-Podilskyi"
+      },
+      {
+        "id": "place-kaunas",
+        "historicalName": "Kaunas",
+        "modernName": "Kaunas",
+        "role": "settlement",
+        "lat": 54.90156,
+        "lon": 23.90909,
+        "landOfIsrael": false,
+        "mapLabel": "Kaunas"
+      },
+      {
+        "id": "place-klooga",
+        "historicalName": "Klooga",
+        "modernName": "Klooga, Estonia",
+        "role": "site",
+        "lat": 59.32109,
+        "lon": 24.21225,
+        "landOfIsrael": false,
+        "mapLabel": "Klooga"
+      },
+      {
+        "id": "place-kremnicka",
+        "historicalName": "Kremnicka",
+        "modernName": "Kremnicka, Slovakia",
+        "role": "site",
+        "lat": 48.691462,
+        "lon": 19.127002,
+        "landOfIsrael": false,
+        "mapLabel": "Kremnicka"
+      },
+      {
+        "id": "place-liepaja-skede",
+        "historicalName": "Liepaja (Skede)",
+        "modernName": "Liepaja (Skede), Latvia",
+        "role": "site",
+        "lat": 56.5997,
+        "lon": 21.0218,
+        "landOfIsrael": false,
+        "mapLabel": "Liepaja (Skede)"
+      },
+      {
+        "id": "place-lodz",
+        "historicalName": "Lodz",
+        "modernName": "Lodz",
+        "role": "settlement",
+        "lat": 51.77058,
+        "lon": 19.47395,
+        "landOfIsrael": false,
+        "mapLabel": "Lodz"
+      },
+      {
+        "id": "place-lviv",
+        "historicalName": "Lviv",
+        "modernName": "Lviv",
+        "role": "settlement",
+        "lat": 49.83826,
+        "lon": 24.02324,
+        "landOfIsrael": false,
+        "mapLabel": "Lviv"
+      },
+      {
+        "id": "place-majdanek",
+        "historicalName": "Majdanek",
+        "modernName": "Majdanek, Poland",
+        "role": "site",
+        "lat": 51.22392,
+        "lon": 22.60253,
+        "landOfIsrael": false,
+        "mapLabel": "Majdanek"
+      },
+      {
+        "id": "place-maly-trostenets",
+        "historicalName": "Maly Trostenets",
+        "modernName": "Maly Trostenets, Belarus",
+        "role": "site",
+        "lat": 53.85122,
+        "lon": 27.70546,
+        "landOfIsrael": false,
+        "mapLabel": "Maly Trostenets"
+      },
+      {
+        "id": "place-mauthausen",
+        "historicalName": "Mauthausen",
+        "modernName": "Mauthausen, Austria",
+        "role": "site",
+        "lat": 48.25706,
+        "lon": 14.50117,
+        "landOfIsrael": false,
+        "mapLabel": "Mauthausen"
+      },
+      {
+        "id": "place-mechelen",
+        "historicalName": "Mechelen",
+        "modernName": "Mechelen, Belgium",
+        "role": "site",
+        "lat": 51.03409,
+        "lon": 4.47821,
+        "landOfIsrael": false,
+        "mapLabel": "Mechelen"
+      },
+      {
+        "id": "place-meina",
+        "historicalName": "Meina",
+        "modernName": "Meina, Italy",
+        "role": "site",
+        "lat": 45.78922,
+        "lon": 8.54066,
+        "landOfIsrael": false,
+        "mapLabel": "Meina"
+      },
+      {
+        "id": "place-minsk-the-pit",
+        "historicalName": "Minsk (the Pit)",
+        "modernName": "Minsk (the Pit), Belarus",
+        "role": "site",
+        "lat": 53.90971,
+        "lon": 27.54283,
+        "landOfIsrael": false,
+        "mapLabel": "Minsk (the Pit)"
+      },
+      {
+        "id": "place-naliboki",
+        "historicalName": "Naliboki forest",
+        "modernName": "Naliboki forest",
+        "role": "settlement",
+        "lat": 53.76306,
+        "lon": 26.47528,
+        "landOfIsrael": false,
+        "mapLabel": "Naliboki forest"
+      },
+      {
+        "id": "place-natzweiler",
+        "historicalName": "Natzweiler",
+        "modernName": "Natzweiler, France",
+        "role": "site",
+        "lat": 48.4556,
+        "lon": 7.25418,
+        "landOfIsrael": false,
+        "mapLabel": "Natzweiler"
+      },
+      {
+        "id": "place-ninth-fort",
+        "historicalName": "Ninth Fort",
+        "modernName": "Ninth Fort, Lithuania",
+        "role": "site",
+        "lat": 54.94545,
+        "lon": 23.87085,
+        "landOfIsrael": false,
+        "mapLabel": "Ninth Fort"
+      },
+      {
+        "id": "place-novi-sad",
+        "historicalName": "Novi Sad",
+        "modernName": "Novi Sad, Serbia",
+        "role": "site",
+        "lat": 45.25217,
+        "lon": 19.85596,
+        "landOfIsrael": false,
+        "mapLabel": "Novi Sad"
+      },
+      {
+        "id": "place-oswiecim",
+        "historicalName": "Oswiecim",
+        "modernName": "Oswiecim",
+        "role": "settlement",
+        "lat": 50.03437,
+        "lon": 19.21037,
+        "landOfIsrael": false,
+        "mapLabel": "Oswiecim"
+      },
+      {
+        "id": "place-palmnicken",
+        "historicalName": "Palmnicken",
+        "modernName": "Palmnicken, Russia",
+        "role": "site",
+        "lat": 54.884669,
+        "lon": 19.935639,
+        "landOfIsrael": false,
+        "mapLabel": "Palmnicken"
+      },
+      {
+        "id": "place-paris-veldhiv",
+        "historicalName": "Jardin memorial des enfants du Vel d'Hiv, Paris",
+        "modernName": "Jardin memorial des enfants du Vel d'Hiv, Paris",
+        "role": "site",
+        "lat": 48.853556,
+        "lon": 2.288789,
+        "landOfIsrael": false,
+        "mapLabel": "Jardin memorial des enfants du Vel d'Hiv, Paris"
+      },
+      {
+        "id": "place-paszow",
+        "historicalName": "Płaszów",
+        "modernName": "Płaszów, Poland",
+        "role": "site",
+        "lat": 50.03239,
+        "lon": 19.96337,
+        "landOfIsrael": false,
+        "mapLabel": "Płaszów"
+      },
+      {
+        "id": "place-ponary",
+        "historicalName": "Ponary",
+        "modernName": "Ponary, Lithuania",
+        "role": "site",
+        "lat": 54.626519,
+        "lon": 25.161012,
+        "landOfIsrael": false,
+        "mapLabel": "Ponary"
+      },
+      {
+        "id": "place-ravensbruck",
+        "historicalName": "Ravensbrück",
+        "modernName": "Ravensbrück, Germany",
+        "role": "site",
+        "lat": 53.18959,
+        "lon": 13.16792,
+        "landOfIsrael": false,
+        "mapLabel": "Ravensbrück"
+      },
+      {
+        "id": "place-risiera-di-san-sabba",
+        "historicalName": "Risiera di San Sabba",
+        "modernName": "Risiera di San Sabba, Italy",
+        "role": "site",
+        "lat": 45.62091,
+        "lon": 13.7892,
+        "landOfIsrael": false,
+        "mapLabel": "Risiera di San Sabba"
+      },
+      {
+        "id": "place-rivne-sosenki",
+        "historicalName": "Rivne (Sosenki)",
+        "modernName": "Rivne (Sosenki), Ukraine",
+        "role": "site",
+        "lat": 50.6196,
+        "lon": 26.2513,
+        "landOfIsrael": false,
+        "mapLabel": "Rivne (Sosenki)"
+      },
+      {
+        "id": "place-rumbula",
+        "historicalName": "Rumbula",
+        "modernName": "Rumbula, Latvia",
+        "role": "site",
+        "lat": 56.88548,
+        "lon": 24.2458,
+        "landOfIsrael": false,
+        "mapLabel": "Rumbula"
+      },
+      {
+        "id": "place-sachsenhausen",
+        "historicalName": "Sachsenhausen",
+        "modernName": "Sachsenhausen, Germany",
+        "role": "site",
+        "lat": 52.76592,
+        "lon": 13.26417,
+        "landOfIsrael": false,
+        "mapLabel": "Sachsenhausen"
+      },
+      {
+        "id": "place-sajmiste",
+        "historicalName": "Sajmište",
+        "modernName": "Sajmište, Serbia",
+        "role": "site",
+        "lat": 44.81294,
+        "lon": 20.44277,
+        "landOfIsrael": false,
+        "mapLabel": "Sajmište"
+      },
+      {
+        "id": "place-sile",
+        "historicalName": "Off Sile, Black Sea",
+        "modernName": "Off Sile, Black Sea",
+        "role": "settlement",
+        "lat": 41.17891,
+        "lon": 29.61085,
+        "landOfIsrael": false,
+        "mapLabel": "Off Sile, Black Sea"
+      },
+      {
+        "id": "place-simferopol",
+        "historicalName": "Simferopol",
+        "modernName": "Simferopol, Ukraine",
+        "role": "site",
+        "lat": 44.9521,
+        "lon": 34.1025,
+        "landOfIsrael": false,
+        "mapLabel": "Simferopol"
+      },
+      {
+        "id": "place-slonim",
+        "historicalName": "Slonim",
+        "modernName": "Slonim, Belarus",
+        "role": "site",
+        "lat": 53.0927,
+        "lon": 25.3193,
+        "landOfIsrael": false,
+        "mapLabel": "Slonim"
+      },
+      {
+        "id": "place-sobibor",
+        "historicalName": "Sobibór",
+        "modernName": "Sobibór, Poland",
+        "role": "site",
+        "lat": 51.44684,
+        "lon": 23.59479,
+        "landOfIsrael": false,
+        "mapLabel": "Sobibór"
+      },
+      {
+        "id": "place-stutthof",
+        "historicalName": "Stutthof",
+        "modernName": "Stutthof, Poland",
+        "role": "site",
+        "lat": 54.32799,
+        "lon": 19.15526,
+        "landOfIsrael": false,
+        "mapLabel": "Stutthof"
+      },
+      {
+        "id": "place-theresienstadt",
+        "historicalName": "Theresienstadt",
+        "modernName": "Theresienstadt, Czechia",
+        "role": "site",
+        "lat": 50.51407,
+        "lon": 14.16673,
+        "landOfIsrael": false,
+        "mapLabel": "Theresienstadt"
+      },
+      {
+        "id": "place-treblinka",
+        "historicalName": "Treblinka",
+        "modernName": "Treblinka, Poland",
+        "role": "site",
+        "lat": 52.63102,
+        "lon": 22.0537,
+        "landOfIsrael": false,
+        "mapLabel": "Treblinka"
+      },
+      {
+        "id": "place-tykocin",
+        "historicalName": "Tykocin",
+        "modernName": "Tykocin, Poland",
+        "role": "site",
+        "lat": 53.179147,
+        "lon": 22.694911,
+        "landOfIsrael": false,
+        "mapLabel": "Tykocin"
+      },
+      {
+        "id": "place-warsaw",
+        "historicalName": "Warsaw",
+        "modernName": "Warsaw",
+        "role": "settlement",
+        "lat": 52.22977,
+        "lon": 21.01178,
+        "landOfIsrael": false,
+        "mapLabel": "Warsaw"
+      },
+      {
+        "id": "place-warsaw-ghetto",
+        "historicalName": "Monument to the Ghetto Heroes, Warsaw",
+        "modernName": "Monument to the Ghetto Heroes, Warsaw",
+        "role": "site",
+        "lat": 52.249745,
+        "lon": 20.994222,
+        "landOfIsrael": false,
+        "mapLabel": "Monument to the Ghetto Heroes, Warsaw"
+      },
+      {
+        "id": "place-warsaw-umschlagplatz",
+        "historicalName": "Umschlagplatz, Warsaw",
+        "modernName": "Umschlagplatz, Warsaw",
+        "role": "site",
+        "lat": 52.252273,
+        "lon": 20.989088,
+        "landOfIsrael": false,
+        "mapLabel": "Umschlagplatz, Warsaw"
+      },
+      {
+        "id": "place-westerbork",
+        "historicalName": "Westerbork",
+        "modernName": "Westerbork, Netherlands",
+        "role": "site",
+        "lat": 52.91629,
+        "lon": 6.60743,
+        "landOfIsrael": false,
+        "mapLabel": "Westerbork"
+      },
+      {
+        "id": "place-zbylitowska-gora",
+        "historicalName": "Zbylitowska Gora",
+        "modernName": "Zbylitowska Gora, Poland",
+        "role": "site",
+        "lat": 49.985166,
+        "lon": 20.899738,
+        "landOfIsrael": false,
+        "mapLabel": "Zbylitowska Gora"
+      },
+      {
+        "id": "place-zmievskaya-balka",
+        "historicalName": "Zmievskaya Balka",
+        "modernName": "Zmievskaya Balka, Russia",
+        "role": "site",
+        "lat": 47.245971,
+        "lon": 39.650863,
+        "landOfIsrael": false,
+        "mapLabel": "Zmievskaya Balka"
       }
     ],
     "events": [
@@ -5700,6 +6522,436 @@
         "endYear": 1656,
         "dateDisplay": "1655–1656",
         "placeId": "place-england",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0157",
+        "startYear": 1933,
+        "endYear": null,
+        "dateDisplay": "30 January 1933",
+        "placeId": "place-berlin",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0158",
+        "startYear": 1933,
+        "endYear": null,
+        "dateDisplay": "1 April 1933",
+        "placeId": "place-berlin",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0159",
+        "startYear": 1933,
+        "endYear": null,
+        "dateDisplay": "7 April 1933",
+        "placeId": "place-berlin",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0160",
+        "startYear": 1935,
+        "endYear": null,
+        "dateDisplay": "15 September 1935",
+        "placeId": "place-nuremberg",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0161",
+        "startYear": 1938,
+        "endYear": null,
+        "dateDisplay": "12–13 March 1938",
+        "placeId": "place-vienna",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0162",
+        "startYear": 1938,
+        "endYear": null,
+        "dateDisplay": "September 1938",
+        "placeId": "place-romeNode",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0163",
+        "startYear": 1938,
+        "endYear": null,
+        "dateDisplay": "9–10 November 1938",
+        "placeId": "place-berlin",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0164",
+        "startYear": 1941,
+        "endYear": null,
+        "dateDisplay": "January 1941",
+        "placeId": "place-bucharest",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0165",
+        "startYear": 1941,
+        "endYear": null,
+        "dateDisplay": "1–2 June 1941",
+        "placeId": "place-baghdad",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0166",
+        "startYear": 1941,
+        "endYear": null,
+        "dateDisplay": "June 1941",
+        "placeId": "place-iasi",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0167",
+        "startYear": 1941,
+        "endYear": null,
+        "dateDisplay": "July 1941",
+        "placeId": "place-lviv",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0168",
+        "startYear": 1933,
+        "endYear": null,
+        "dateDisplay": "1933",
+        "placeId": "place-haifa",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0169",
+        "startYear": 1938,
+        "endYear": null,
+        "dateDisplay": "6–15 July 1938",
+        "placeId": "place-evian",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0170",
+        "startYear": 1938,
+        "endYear": 1941,
+        "dateDisplay": "1938–1941",
+        "placeId": "place-shanghai",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0171",
+        "startYear": 1938,
+        "endYear": 1939,
+        "dateDisplay": "1938–1939",
+        "placeId": "place-harwich",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0172",
+        "startYear": 1939,
+        "endYear": null,
+        "dateDisplay": "17 May 1939",
+        "placeId": "place-london",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0173",
+        "startYear": 1939,
+        "endYear": null,
+        "dateDisplay": "May–June 1939",
+        "placeId": "place-havana",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0174",
+        "startYear": 1942,
+        "endYear": null,
+        "dateDisplay": "24 February 1942",
+        "placeId": "place-sile",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0175",
+        "startYear": 1939,
+        "endYear": null,
+        "dateDisplay": "1 September 1939",
+        "placeId": "place-warsaw",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0176",
+        "startYear": 1940,
+        "endYear": null,
+        "dateDisplay": "30 April 1940",
+        "placeId": "place-lodz",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0199",
+        "startYear": 1940,
+        "endYear": null,
+        "dateDisplay": "15–16 November 1940",
+        "placeId": "place-warsaw-ghetto",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0177",
+        "startYear": 1941,
+        "endYear": 1942,
+        "dateDisplay": "18 October 1941",
+        "placeId": "place-berlin-grunewald",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0178",
+        "startYear": 1942,
+        "endYear": null,
+        "dateDisplay": "16–17 July 1942",
+        "placeId": "place-paris-veldhiv",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0179",
+        "startYear": 1942,
+        "endYear": null,
+        "dateDisplay": "22 July–21 September 1942",
+        "placeId": "place-warsaw-umschlagplatz",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0180",
+        "startYear": 1943,
+        "endYear": null,
+        "dateDisplay": "March–August 1943",
+        "placeId": "place-salonica",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0181",
+        "startYear": 1944,
+        "endYear": null,
+        "dateDisplay": "May–July 1944",
+        "placeId": "place-budapest",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0182",
+        "startYear": 1941,
+        "endYear": null,
+        "dateDisplay": "June 1941",
+        "placeId": "place-gargzdai",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0183",
+        "startYear": 1941,
+        "endYear": null,
+        "dateDisplay": "29–30 September 1941",
+        "placeId": "place-babi-yar",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0184",
+        "startYear": 1941,
+        "endYear": null,
+        "dateDisplay": "8 December 1941",
+        "placeId": "place-chemno",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0185",
+        "startYear": 1942,
+        "endYear": null,
+        "dateDisplay": "20 January 1942",
+        "placeId": "place-berlin-wannsee",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0186",
+        "startYear": 1942,
+        "endYear": 1943,
+        "dateDisplay": "1942–1943",
+        "placeId": "place-bezec",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0187",
+        "startYear": 1942,
+        "endYear": null,
+        "dateDisplay": "From 1942",
+        "placeId": "place-auschwitz-birkenau",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0188",
+        "startYear": 1940,
+        "endYear": null,
+        "dateDisplay": "July–August 1940",
+        "placeId": "place-kaunas",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0189",
+        "startYear": 1942,
+        "endYear": 1944,
+        "dateDisplay": "1942–1944",
+        "placeId": "place-naliboki",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0190",
+        "startYear": 1943,
+        "endYear": null,
+        "dateDisplay": "19 April–16 May 1943",
+        "placeId": "place-warsaw-ghetto",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0191",
+        "startYear": 1943,
+        "endYear": null,
+        "dateDisplay": "August and October 1943",
+        "placeId": "place-treblinka",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0192",
+        "startYear": 1943,
+        "endYear": null,
+        "dateDisplay": "September–October 1943",
+        "placeId": "place-gilleleje",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0193",
+        "startYear": 1944,
+        "endYear": null,
+        "dateDisplay": "1944",
+        "placeId": "place-budapest",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0194",
+        "startYear": 1945,
+        "endYear": null,
+        "dateDisplay": "27 January 1945",
+        "placeId": "place-auschwitz-birkenau",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0195",
+        "startYear": 1945,
+        "endYear": null,
+        "dateDisplay": "January 1945",
+        "placeId": "place-oswiecim",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0196",
+        "startYear": 1945,
+        "endYear": null,
+        "dateDisplay": "April 1945",
+        "placeId": "place-buchenwald",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0197",
+        "startYear": 1945,
+        "endYear": null,
+        "dateDisplay": "8 May 1945",
+        "placeId": "place-berlin-karlshorst",
+        "movementIds": [],
+        "evidenceIds": [],
+        "hasCard": true
+      },
+      {
+        "id": "EVT-0198",
+        "startYear": 1945,
+        "endYear": null,
+        "dateDisplay": "1945",
+        "placeId": "place-feldafing",
         "movementIds": [],
         "evidenceIds": [],
         "hasCard": true
@@ -14918,6 +16170,560 @@
           "kind": "octagon",
           "status": "locked"
         }
+      },
+      {
+        "id": "EVT-0157",
+        "recordId": "EVT-0157",
+        "type": "Event",
+        "date": "30 January 1933",
+        "title": "Hitler becomes chancellor",
+        "description": "President Hindenburg appointed Adolf Hitler chancellor of Germany on 30 January 1933. That night, Nazis marched through Berlin with torches.",
+        "status": "approved",
+        "startYear": 1933,
+        "endYear": null,
+        "placeId": "place-berlin"
+      },
+      {
+        "id": "EVT-0158",
+        "recordId": "EVT-0158",
+        "type": "Event",
+        "date": "1 April 1933",
+        "title": "Boycott of Jewish businesses",
+        "description": "On 1 April 1933 the Nazi Party called a one-day boycott of Jewish stores and offices across Germany. In Berlin, many stores stayed open.",
+        "status": "approved",
+        "startYear": 1933,
+        "endYear": null,
+        "placeId": "place-berlin"
+      },
+      {
+        "id": "EVT-0159",
+        "recordId": "EVT-0159",
+        "type": "Event",
+        "date": "7 April 1933",
+        "title": "Jews pushed out of public jobs",
+        "description": "A law of 7 April 1933 removed Jews from Germany's civil service. Every public employee had to prove \"Aryan\" ancestry.",
+        "status": "approved",
+        "startYear": 1933,
+        "endYear": null,
+        "placeId": "place-berlin"
+      },
+      {
+        "id": "EVT-0160",
+        "recordId": "EVT-0160",
+        "type": "Event",
+        "date": "15 September 1935",
+        "title": "Nuremberg Laws",
+        "description": "Two laws announced at a Nazi rally in Nuremberg on 15 September 1935 banned marriage between Jews and non-Jews and defined Jews by ancestry.",
+        "status": "approved",
+        "startYear": 1935,
+        "endYear": null,
+        "placeId": "place-nuremberg"
+      },
+      {
+        "id": "EVT-0161",
+        "recordId": "EVT-0161",
+        "type": "Event",
+        "date": "12–13 March 1938",
+        "title": "Germany takes Austria",
+        "description": "German troops crossed into Austria on 12 March 1938, and Germany annexed it the next day. In Vienna, Nazis forced Jews to scrub slogans off the streets.",
+        "status": "approved",
+        "startYear": 1938,
+        "endYear": null,
+        "placeId": "place-vienna"
+      },
+      {
+        "id": "EVT-0162",
+        "recordId": "EVT-0162",
+        "type": "Event",
+        "date": "September 1938",
+        "title": "Italy's racial laws",
+        "description": "Italy's racial laws of September 1938 barred Jews from teaching and from state schools, and ordered recently arrived foreign Jews to leave.",
+        "status": "approved",
+        "startYear": 1938,
+        "endYear": null,
+        "placeId": "place-romeNode"
+      },
+      {
+        "id": "EVT-0163",
+        "recordId": "EVT-0163",
+        "type": "Event",
+        "date": "9–10 November 1938",
+        "title": "Kristallnacht",
+        "description": "On 9–10 November 1938 Nazis destroyed 1,400 synagogues across Germany and arrested 30,000 Jewish men. Weeks earlier, Germany expelled 17,000 Polish Jews.",
+        "status": "approved",
+        "startYear": 1938,
+        "endYear": null,
+        "placeId": "place-berlin"
+      },
+      {
+        "id": "EVT-0164",
+        "recordId": "EVT-0164",
+        "type": "Event",
+        "date": "January 1941",
+        "title": "Bucharest pogrom",
+        "description": "During riots in Bucharest in January 1941, Jews were hunted down and attacked, and 120 were murdered.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-bucharest"
+      },
+      {
+        "id": "EVT-0165",
+        "recordId": "EVT-0165",
+        "type": "Event",
+        "date": "1–2 June 1941",
+        "title": "The Farhud in Baghdad",
+        "description": "On 1–2 June 1941, during Shavuot, rioters in Baghdad killed 179 Jews and looted 586 Jewish businesses.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-baghdad"
+      },
+      {
+        "id": "EVT-0166",
+        "recordId": "EVT-0166",
+        "type": "Event",
+        "date": "June 1941",
+        "title": "Iasi pogrom",
+        "description": "On 29 June 1941, \"Black Sunday\", Jews were murdered in the streets of Iasi. Thousands more were forced onto two death trains.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-iasi"
+      },
+      {
+        "id": "EVT-0167",
+        "recordId": "EVT-0167",
+        "type": "Event",
+        "date": "July 1941",
+        "title": "Lviv pogroms",
+        "description": "A pogrom broke out in German-occupied Lwow (today Lviv) on 1 July 1941. By early July, 4,000 Jews had been killed.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-lviv"
+      },
+      {
+        "id": "EVT-0168",
+        "recordId": "EVT-0168",
+        "type": "Event",
+        "date": "1933",
+        "title": "German Jews reach British Mandate territory",
+        "description": "In 1933, 6,803 Jews from Germany arrived through Jaffa–Tel Aviv and Haifa. A transfer plan let emigrants carry part of their savings out as German goods.",
+        "status": "approved",
+        "startYear": 1933,
+        "endYear": null,
+        "placeId": "place-haifa"
+      },
+      {
+        "id": "EVT-0169",
+        "recordId": "EVT-0169",
+        "type": "Event",
+        "date": "6–15 July 1938",
+        "title": "Evian Conference",
+        "description": "Delegates from 32 countries met at Evian in July 1938 to discuss Jews fleeing Nazi rule. No country agreed to take in more refugees.",
+        "status": "approved",
+        "startYear": 1938,
+        "endYear": null,
+        "placeId": "place-evian"
+      },
+      {
+        "id": "EVT-0170",
+        "recordId": "EVT-0170",
+        "type": "Event",
+        "date": "1938–1941",
+        "title": "Refuge in Shanghai",
+        "description": "Jews fleeing Nazi rule found refuge in Shanghai, many in the Hongkew district. 20,000 settled there between 1938 and 1941.",
+        "status": "approved",
+        "startYear": 1938,
+        "endYear": 1941,
+        "placeId": "place-shanghai"
+      },
+      {
+        "id": "EVT-0171",
+        "recordId": "EVT-0171",
+        "type": "Event",
+        "date": "1938–1939",
+        "title": "Kindertransport",
+        "description": "The first Kindertransport reached Harwich on 2 December 1938 with 200 Jewish children from Nazi Germany. In all, 10,000 children were saved.",
+        "status": "approved",
+        "startYear": 1938,
+        "endYear": 1939,
+        "placeId": "place-harwich"
+      },
+      {
+        "id": "EVT-0172",
+        "recordId": "EVT-0172",
+        "type": "Event",
+        "date": "17 May 1939",
+        "title": "The White Paper",
+        "description": "Britain's White Paper of May 1939 capped Jewish immigration to British Mandate territory at 75,000 over five years. After that, Arab consent was required.",
+        "status": "approved",
+        "startYear": 1939,
+        "endYear": null,
+        "placeId": "place-london"
+      },
+      {
+        "id": "EVT-0173",
+        "recordId": "EVT-0173",
+        "type": "Event",
+        "date": "May–June 1939",
+        "title": "The St. Louis turned away",
+        "description": "The St. Louis reached Havana on 27 May 1939 with 937 Jewish refugees. Cuba let in 28, and the ship sailed back to Europe on 6 June.",
+        "status": "approved",
+        "startYear": 1939,
+        "endYear": null,
+        "placeId": "place-havana"
+      },
+      {
+        "id": "EVT-0174",
+        "recordId": "EVT-0174",
+        "type": "Event",
+        "date": "24 February 1942",
+        "title": "The Struma sinks",
+        "description": "The Struma, carrying 769 Jewish refugees from Romania, was torpedoed in the Black Sea on 24 February 1942. One passenger survived.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-sile"
+      },
+      {
+        "id": "EVT-0175",
+        "recordId": "EVT-0175",
+        "type": "Event",
+        "date": "1 September 1939",
+        "title": "Germany invades Poland",
+        "description": "German troops invaded Poland on 1 September 1939, starting the Second World War. Warsaw surrendered on 27 September.",
+        "status": "approved",
+        "startYear": 1939,
+        "endYear": null,
+        "placeId": "place-warsaw"
+      },
+      {
+        "id": "EVT-0176",
+        "recordId": "EVT-0176",
+        "type": "Event",
+        "date": "30 April 1940",
+        "title": "Lodz ghetto sealed",
+        "description": "German authorities sealed the Lodz ghetto on 30 April 1940, forcing 164,000 Jews into a small area of the city.",
+        "status": "approved",
+        "startYear": 1940,
+        "endYear": null,
+        "placeId": "place-lodz"
+      },
+      {
+        "id": "EVT-0199",
+        "recordId": "EVT-0199",
+        "type": "Event",
+        "date": "15–16 November 1940",
+        "title": "Warsaw ghetto sealed",
+        "description": "German authorities sealed the Warsaw ghetto on 15 November 1940, shutting 350,000 Jews inside its walls.",
+        "status": "approved",
+        "startYear": 1940,
+        "endYear": null,
+        "placeId": "place-warsaw-ghetto"
+      },
+      {
+        "id": "EVT-0177",
+        "recordId": "EVT-0177",
+        "type": "Event",
+        "date": "18 October 1941",
+        "title": "German Jews deported east",
+        "description": "On 18 October 1941 a train left Berlin's Grunewald station with 1,000 Jews. By January 1942, 10,000 Berlin Jews had been deported east.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1942,
+        "placeId": "place-berlin-grunewald"
+      },
+      {
+        "id": "EVT-0178",
+        "recordId": "EVT-0178",
+        "type": "Event",
+        "date": "16–17 July 1942",
+        "title": "Vel d'Hiv roundup",
+        "description": "In the Vel d'Hiv roundup of 16–17 July 1942, 13,000 Jewish men, women and children were arrested in Paris.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-paris-veldhiv"
+      },
+      {
+        "id": "EVT-0179",
+        "recordId": "EVT-0179",
+        "type": "Event",
+        "date": "22 July–21 September 1942",
+        "title": "Warsaw's great deportation",
+        "description": "From 22 July 1942 the Germans deported 265,000 Jews from the Warsaw ghetto to Treblinka, loading them onto trains at the Umschlagplatz.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-warsaw-umschlagplatz",
+        "siteIds": [
+          "MS-004"
+        ]
+      },
+      {
+        "id": "EVT-0180",
+        "recordId": "EVT-0180",
+        "type": "Event",
+        "date": "March–August 1943",
+        "title": "Salonika's Jews deported",
+        "description": "Between March and August 1943 the Germans deported 45,000 Jews from Salonika to Auschwitz-Birkenau. The first train left on 15 March.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": null,
+        "placeId": "place-salonica",
+        "siteIds": [
+          "MS-005"
+        ]
+      },
+      {
+        "id": "EVT-0181",
+        "recordId": "EVT-0181",
+        "type": "Event",
+        "date": "May–July 1944",
+        "title": "Hungary's Jews deported",
+        "description": "From May to July 1944, 437,000 Jews were deported from Hungary, most of them to Auschwitz-Birkenau.",
+        "status": "approved",
+        "startYear": 1944,
+        "endYear": null,
+        "placeId": "place-budapest",
+        "siteIds": [
+          "MS-005"
+        ]
+      },
+      {
+        "id": "EVT-0182",
+        "recordId": "EVT-0182",
+        "type": "Event",
+        "date": "June 1941",
+        "title": "Einsatzgruppen shootings begin",
+        "description": "Two days after Germany invaded the Soviet Union in June 1941, German SS and police units began mass shootings of Jews.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-gargzdai"
+      },
+      {
+        "id": "EVT-0183",
+        "recordId": "EVT-0183",
+        "type": "Event",
+        "date": "29–30 September 1941",
+        "title": "Babi Yar",
+        "description": "Over two days, 29–30 September 1941, German units murdered 33,771 Jews from Kyiv at the Babyn Yar ravine.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-babi-yar",
+        "siteIds": [
+          "MS-031"
+        ]
+      },
+      {
+        "id": "EVT-0184",
+        "recordId": "EVT-0184",
+        "type": "Event",
+        "date": "8 December 1941",
+        "title": "Gassing begins at Chelmno",
+        "description": "On 8 December 1941 the Germans began murdering Jews with gas at Chelmno. 200,000 people were killed there.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-chemno",
+        "siteIds": [
+          "MS-001"
+        ]
+      },
+      {
+        "id": "EVT-0185",
+        "recordId": "EVT-0185",
+        "type": "Event",
+        "date": "20 January 1942",
+        "title": "Wannsee Conference",
+        "description": "On 20 January 1942 senior Nazi officials met at a villa at Wannsee, outside Berlin, to coordinate the murder of all of Europe's Jews.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-berlin-wannsee"
+      },
+      {
+        "id": "EVT-0186",
+        "recordId": "EVT-0186",
+        "type": "Event",
+        "date": "1942–1943",
+        "title": "Belzec, Sobibor and Treblinka",
+        "description": "Under Operation Reinhard, the Germans ran three killing centers in occupied Poland, Belzec, Sobibor and Treblinka, in 1942 and 1943.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1943,
+        "placeId": "place-bezec",
+        "siteIds": [
+          "MS-002",
+          "MS-003",
+          "MS-004"
+        ]
+      },
+      {
+        "id": "EVT-0187",
+        "recordId": "EVT-0187",
+        "type": "Event",
+        "date": "From 1942",
+        "title": "Auschwitz-Birkenau, center of mass murder",
+        "description": "From March 1942 Auschwitz-Birkenau served as a killing center. 1,000,000 Jews were murdered at Auschwitz.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-auschwitz-birkenau",
+        "siteIds": [
+          "MS-005"
+        ]
+      },
+      {
+        "id": "EVT-0188",
+        "recordId": "EVT-0188",
+        "type": "Event",
+        "date": "July–August 1940",
+        "title": "Sugihara's visas",
+        "description": "In Kaunas in July and August 1940, Japanese consul Chiune Sugihara issued 2,140 transit visas, most of them to Jewish refugees.",
+        "status": "approved",
+        "startYear": 1940,
+        "endYear": null,
+        "placeId": "place-kaunas"
+      },
+      {
+        "id": "EVT-0189",
+        "recordId": "EVT-0189",
+        "type": "Event",
+        "date": "1942–1944",
+        "title": "Bielski partisans",
+        "description": "The Bielski brothers built a refuge in the Naliboki forest for Jews escaping the ghettos. At liberation in 1944, 1,230 people lived in their camp.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1944,
+        "placeId": "place-naliboki"
+      },
+      {
+        "id": "EVT-0190",
+        "recordId": "EVT-0190",
+        "type": "Event",
+        "date": "19 April–16 May 1943",
+        "title": "Warsaw Ghetto Uprising",
+        "description": "On 19 April 1943 Jewish fighters in the Warsaw ghetto rose up against the Germans and held out for 27 days.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": null,
+        "placeId": "place-warsaw-ghetto"
+      },
+      {
+        "id": "EVT-0191",
+        "recordId": "EVT-0191",
+        "type": "Event",
+        "date": "August and October 1943",
+        "title": "Treblinka and Sobibor revolts",
+        "description": "Prisoners revolted at Treblinka on 2 August 1943 and at Sobibor on 14 October 1943. Hundreds escaped, but few lived to see liberation.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": null,
+        "placeId": "place-treblinka",
+        "siteIds": [
+          "MS-004",
+          "MS-003"
+        ]
+      },
+      {
+        "id": "EVT-0192",
+        "recordId": "EVT-0192",
+        "type": "Event",
+        "date": "September–October 1943",
+        "title": "Denmark's boat rescue",
+        "description": "In autumn 1943, 7,200 Danish Jews escaped across the sea to Sweden, many from the fishing town of Gilleleje.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": null,
+        "placeId": "place-gilleleje"
+      },
+      {
+        "id": "EVT-0193",
+        "recordId": "EVT-0193",
+        "type": "Event",
+        "date": "1944",
+        "title": "Wallenberg in Budapest",
+        "description": "Swedish diplomat Raoul Wallenberg reached Budapest on 9 July 1944 and went on to protect tens of thousands of the city's Jews.",
+        "status": "approved",
+        "startYear": 1944,
+        "endYear": null,
+        "placeId": "place-budapest"
+      },
+      {
+        "id": "EVT-0194",
+        "recordId": "EVT-0194",
+        "type": "Event",
+        "date": "27 January 1945",
+        "title": "Auschwitz liberated",
+        "description": "Soviet troops liberated Auschwitz on 27 January 1945, freeing 7,000 prisoners left behind in the camps.",
+        "status": "approved",
+        "startYear": 1945,
+        "endYear": null,
+        "placeId": "place-auschwitz-birkenau",
+        "siteIds": [
+          "MS-005"
+        ]
+      },
+      {
+        "id": "EVT-0195",
+        "recordId": "EVT-0195",
+        "type": "Event",
+        "date": "January 1945",
+        "title": "Death marches",
+        "description": "In January 1945 the SS forced 60,000 prisoners to march west out of the Auschwitz camps. Thousands died on the way.",
+        "status": "approved",
+        "startYear": 1945,
+        "endYear": null,
+        "placeId": "place-oswiecim",
+        "siteIds": [
+          "MS-005"
+        ]
+      },
+      {
+        "id": "EVT-0196",
+        "recordId": "EVT-0196",
+        "type": "Event",
+        "date": "April 1945",
+        "title": "Buchenwald, Bergen-Belsen and Dachau liberated",
+        "description": "Allied troops liberated Buchenwald on 11 April 1945, Bergen-Belsen on 15 April and Dachau on 29 April. 60,000 prisoners were found inside Bergen-Belsen.",
+        "status": "approved",
+        "startYear": 1945,
+        "endYear": null,
+        "placeId": "place-buchenwald",
+        "siteIds": [
+          "MS-011",
+          "MS-012",
+          "MS-010"
+        ]
+      },
+      {
+        "id": "EVT-0197",
+        "recordId": "EVT-0197",
+        "type": "Event",
+        "date": "8 May 1945",
+        "title": "War in Europe ends",
+        "description": "Germany surrendered, signing at Berlin-Karlshorst on the night of 8–9 May 1945. The Allies marked 8 May as Victory in Europe Day.",
+        "status": "approved",
+        "startYear": 1945,
+        "endYear": null,
+        "placeId": "place-berlin-karlshorst"
+      },
+      {
+        "id": "EVT-0198",
+        "recordId": "EVT-0198",
+        "type": "Event",
+        "date": "1945",
+        "title": "Displaced persons camps open",
+        "description": "The US Army opened the Feldafing camp in May 1945 for survivors; in July it became a camp for Jews only. 4,000 Jews lived there in 1946.",
+        "status": "approved",
+        "startYear": 1945,
+        "endYear": null,
+        "placeId": "place-feldafing"
       }
     ],
     "eras": [
@@ -18256,6 +20062,221 @@
         "id": "MOV-111",
         "era": 5,
         "runsPast": null
+      },
+      {
+        "id": "EVT-0157",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0158",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0159",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0160",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0161",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0162",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0163",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0164",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0165",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0166",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0167",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0168",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0169",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0170",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0171",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0172",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0173",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0174",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0175",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0176",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0199",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0177",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0178",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0179",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0180",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0181",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0182",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0183",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0184",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0185",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0186",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0187",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0188",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0189",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0190",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0191",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0192",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0193",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0194",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0195",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0196",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0197",
+        "era": 8,
+        "runsPast": null
+      },
+      {
+        "id": "EVT-0198",
+        "era": 8,
+        "runsPast": null
       }
     ],
     "questions": [
@@ -19527,6 +21548,750 @@
           2019,
           2022
         ]
+      }
+    ],
+    "sites": [
+      {
+        "id": "MS-001",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1945",
+        "title": "Chełmno",
+        "description": "Chełmno was the first camp where the Nazis brought Jews to murder them with gas.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1945,
+        "placeId": "place-chemno",
+        "figure": "200,000 people"
+      },
+      {
+        "id": "MS-002",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1943",
+        "title": "Bełżec",
+        "description": "At Bełżec, Jews deported from the General Government were murdered in gas chambers.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1943,
+        "placeId": "place-bezec",
+        "figure": "434,508 people"
+      },
+      {
+        "id": "MS-003",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1943",
+        "title": "Sobibór",
+        "description": "The German SS and their auxiliaries murdered Jews at the Sobibór death camp from 1942 to 1943.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1943,
+        "placeId": "place-sobibor",
+        "figure": "180,000 Jews"
+      },
+      {
+        "id": "MS-004",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1943",
+        "title": "Treblinka",
+        "description": "Treblinka II was a killing center where hundreds of thousands of Jews were murdered.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1943,
+        "placeId": "place-treblinka",
+        "figure": "925,000 Jews"
+      },
+      {
+        "id": "MS-005",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1940–1945",
+        "title": "Auschwitz-Birkenau",
+        "description": "Auschwitz-Birkenau was the camp complex where the German SS murdered Jews on a vast scale.",
+        "status": "approved",
+        "startYear": 1940,
+        "endYear": 1945,
+        "placeId": "place-auschwitz-birkenau",
+        "figure": "1,100,000 people, 1,000,000 of them Jews"
+      },
+      {
+        "id": "MS-006",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1944",
+        "title": "Majdanek",
+        "description": "The German SS ran Majdanek as a concentration camp from October 1941 to July 1944.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1944,
+        "placeId": "place-majdanek",
+        "figure": "110,000 people"
+      },
+      {
+        "id": "MS-007",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1945",
+        "title": "Płaszów",
+        "description": "Płaszów was set up in October 1942 as a German Nazi camp, at first for Jewish forced labor.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1945,
+        "placeId": "place-paszow"
+      },
+      {
+        "id": "MS-008",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1939–1945",
+        "title": "Stutthof",
+        "description": "Stutthof became a concentration camp in 1942; prisoners were mainly non-Jewish Poles.",
+        "status": "approved",
+        "startYear": 1939,
+        "endYear": 1945,
+        "placeId": "place-stutthof",
+        "figure": "65,000 people"
+      },
+      {
+        "id": "MS-009",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1940–1945",
+        "title": "Gross-Rosen",
+        "description": "Prisoners died at Gross-Rosen and during the forced evacuation of the camp.",
+        "status": "approved",
+        "startYear": 1940,
+        "endYear": 1945,
+        "placeId": "place-gross-rosen",
+        "figure": "40,000 people"
+      },
+      {
+        "id": "MS-010",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1933–1945",
+        "title": "Dachau",
+        "description": "Dachau was the first regular concentration camp established by the Nazi government.",
+        "status": "approved",
+        "startYear": 1933,
+        "endYear": 1945,
+        "placeId": "place-dachau",
+        "figure": "41,500 people"
+      },
+      {
+        "id": "MS-011",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1937–1945",
+        "title": "Buchenwald",
+        "description": "Built in 1937 near Weimar, Buchenwald grew to include 141 satellite camps.",
+        "status": "approved",
+        "startYear": 1937,
+        "endYear": 1945,
+        "placeId": "place-buchenwald",
+        "figure": "56,000 people"
+      },
+      {
+        "id": "MS-012",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1940–1945",
+        "title": "Bergen-Belsen",
+        "description": "Bergen-Belsen began as a camp for Allied prisoners of war and became a concentration camp.",
+        "status": "approved",
+        "startYear": 1940,
+        "endYear": 1945,
+        "placeId": "place-bergen-belsen",
+        "figure": "50,000 people"
+      },
+      {
+        "id": "MS-013",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1936–1945",
+        "title": "Sachsenhausen",
+        "description": "The SS set up Sachsenhausen as the main concentration camp for the Berlin area.",
+        "status": "approved",
+        "startYear": 1936,
+        "endYear": 1945,
+        "placeId": "place-sachsenhausen",
+        "figure": "50,000 people"
+      },
+      {
+        "id": "MS-014",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1939–1945",
+        "title": "Ravensbrück",
+        "description": "Built by the SS in 1939, Ravensbrück was the largest women's concentration camp in the German Reich.",
+        "status": "approved",
+        "startYear": 1939,
+        "endYear": 1945,
+        "placeId": "place-ravensbruck",
+        "figure": "30,000 people"
+      },
+      {
+        "id": "MS-015",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1938–1945",
+        "title": "Mauthausen",
+        "description": "Prisoners from across German-occupied Europe passed through Mauthausen and worked its quarry.",
+        "status": "approved",
+        "startYear": 1938,
+        "endYear": 1945,
+        "placeId": "place-mauthausen",
+        "figure": "95,000 people"
+      },
+      {
+        "id": "MS-016",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1939–1945",
+        "title": "Westerbork",
+        "description": "Dutch authorities opened Westerbork for refugees in 1939; German forces used it for deportations from 1942.",
+        "status": "approved",
+        "startYear": 1939,
+        "endYear": 1945,
+        "placeId": "place-westerbork"
+      },
+      {
+        "id": "MS-017",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1944",
+        "title": "Mechelen",
+        "description": "The Dossin barracks in Mechelen became a transit camp for Jews, Roma and Sinti.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1944,
+        "placeId": "place-mechelen"
+      },
+      {
+        "id": "MS-018",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1944",
+        "title": "Drancy",
+        "description": "An internment camp was set up at Drancy in 1941, and Jews were held there.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1944,
+        "placeId": "place-drancy",
+        "figure": "144 Jews"
+      },
+      {
+        "id": "MS-019",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1939–1945",
+        "title": "Gurs",
+        "description": "French authorities opened Gurs in 1939, first to intern refugees from Spain.",
+        "status": "approved",
+        "startYear": 1939,
+        "endYear": 1945,
+        "placeId": "place-gurs",
+        "figure": "1,100 people"
+      },
+      {
+        "id": "MS-020",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1944",
+        "title": "Natzweiler",
+        "description": "Natzweiler, built in annexed Alsace in 1941, sent prisoners to work in quarries and on construction.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1944,
+        "placeId": "place-natzweiler",
+        "figure": "20,000 people"
+      },
+      {
+        "id": "MS-021",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1944",
+        "title": "Fossoli",
+        "description": "From March 1944 the SS used Fossoli as a police and transit camp on the way to the Nazi camps.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1944,
+        "placeId": "place-fossoli"
+      },
+      {
+        "id": "MS-022",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1943–1945",
+        "title": "Risiera di San Sabba",
+        "description": "At the San Sabba rice mill in Trieste, the Nazis held Jews to be deported to Auschwitz.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": 1945,
+        "placeId": "place-risiera-di-san-sabba",
+        "figure": "5,000 people"
+      },
+      {
+        "id": "MS-023",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1943",
+        "title": "Giado",
+        "description": "Italian authorities sent Cyrenaican Jews to Giado in 1942; starvation and disease caused many deaths there.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1943,
+        "placeId": "place-giado",
+        "figure": "562 people"
+      },
+      {
+        "id": "MS-024",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1945",
+        "title": "Theresienstadt",
+        "description": "The Germans set up the Theresienstadt ghetto in 1941; it also served as a transit camp.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1945,
+        "placeId": "place-theresienstadt",
+        "figure": "34,000 Jews"
+      },
+      {
+        "id": "MS-025",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1945",
+        "title": "Jasenovac",
+        "description": "The Ustaša regime operated Jasenovac against Serbs, Roma, Jews, and Croatian and Muslim political opponents.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1945,
+        "placeId": "place-jasenovac",
+        "figure": "99,000 people"
+      },
+      {
+        "id": "MS-026",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1944",
+        "title": "Sajmište",
+        "description": "At the Belgrade fairground camp, Jews were suffocated in a gas van on the way to Jajinci.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1944,
+        "placeId": "place-sajmiste",
+        "figure": "7,500 Jews"
+      },
+      {
+        "id": "MS-027",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1941–1943",
+        "title": "Janowska",
+        "description": "Janowska served as a Jewish forced-labor and transit camp in Lviv, where tens of thousands of Jews perished.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1943,
+        "placeId": "place-janowska"
+      },
+      {
+        "id": "MS-028",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1942–1944",
+        "title": "Maly Trostenets",
+        "description": "German forces murdered Jews, partisans, political prisoners and civilians at Maly Trostenets, using gas vans on Jews.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1944,
+        "placeId": "place-maly-trostenets",
+        "figure": "60,000 Jews"
+      },
+      {
+        "id": "MS-029",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1943–1944",
+        "title": "Kaiserwald",
+        "description": "Set up in March 1943, Kaiserwald became a key camp for Jewish forced laborers in the Baltics.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": 1944,
+        "placeId": "place-kaiserwald"
+      },
+      {
+        "id": "MS-030",
+        "type": "Camp",
+        "kind": "camp",
+        "date": "1943–1944",
+        "title": "Klooga",
+        "description": "Klooga was a forced-labor camp where German and Estonian SS units shot prisoners in September 1944.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": 1944,
+        "placeId": "place-klooga",
+        "figure": "2,000 people"
+      },
+      {
+        "id": "MS-031",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Babi Yar",
+        "description": "German units and local collaborators shot Kyiv's Jews at Babi Yar on 29 and 30 September 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-babi-yar",
+        "figure": "33,771 Jews"
+      },
+      {
+        "id": "MS-032",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Kamianets-Podilskyi",
+        "description": "In August 1941, local Jews and Jews deported from Hungary were shot at Kamianets-Podilskyi.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-kamianets-podilskyi",
+        "figure": "23,600 Jews"
+      },
+      {
+        "id": "MS-033",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Berdychiv",
+        "description": "German forces and Ukrainian police shot Berdychiv's Jews in September 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-berdychiv",
+        "figure": "18,600 Jews"
+      },
+      {
+        "id": "MS-034",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Rivne (Sosenki)",
+        "description": "German units and Ukrainian auxiliary police shot Rivne's Jews in the Sosenki forest in November 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-rivne-sosenki",
+        "figure": "21,000 Jews"
+      },
+      {
+        "id": "MS-035",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941–1942",
+        "title": "Drobytsky Yar",
+        "description": "Kharkiv's Jewish population was massacred at Drobytsky Yar in late 1941 and early 1942.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1942,
+        "placeId": "place-drobytsky-yar"
+      },
+      {
+        "id": "MS-036",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Bogdanovka",
+        "description": "Romanian troops and Ukrainian auxiliaries massacred the Jews held at Bogdanovka in 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-bogdanovka",
+        "figure": "54,000 people"
+      },
+      {
+        "id": "MS-037",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Simferopol",
+        "description": "Jews, among them Krymchaks, were shot in an anti-tank trench near Simferopol in December 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-simferopol",
+        "figure": "12,000 Jews"
+      },
+      {
+        "id": "MS-038",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941–1944",
+        "title": "Ponary",
+        "description": "The Nazis and Lithuanian collaborators murdered Jews in huge pits at Ponary, near Vilnius.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": 1944,
+        "placeId": "place-ponary",
+        "figure": "56,500 Jews by the end of 1941"
+      },
+      {
+        "id": "MS-039",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Ninth Fort",
+        "description": "Jews from the Kaunas ghetto were murdered at the Ninth Fort on 29 October 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-ninth-fort",
+        "figure": "9,200 Jews"
+      },
+      {
+        "id": "MS-040",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Rumbula",
+        "description": "SS men and Latvian collaborators shot Jews in the Rumbula forest near Riga in late 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-rumbula",
+        "figure": "38,000 Jews"
+      },
+      {
+        "id": "MS-041",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Liepaja (Skede)",
+        "description": "German and Latvian gunmen shot Liepāja's Jews at Šķēde from 15 to 17 December 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-liepaja-skede",
+        "figure": "2,800 Jews"
+      },
+      {
+        "id": "MS-042",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1942–1943",
+        "title": "Kalevi-Liiva",
+        "description": "Estonian police shot Jews deported from abroad in the Kalevi-Liiva dunes in 1942 and 1943.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1943,
+        "placeId": "place-kalevi-liiva",
+        "figure": "2,000 people"
+      },
+      {
+        "id": "MS-043",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1942",
+        "title": "Minsk (the Pit)",
+        "description": "On 2 March 1942, Jews from the Minsk ghetto, including many children, were shot at the Pit.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-minsk-the-pit",
+        "figure": "5,000 Jews"
+      },
+      {
+        "id": "MS-044",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Slonim",
+        "description": "On 17 July 1941, Jewish men seized in Slonim were taken out of town and murdered.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-slonim",
+        "figure": "1,200 Jews"
+      },
+      {
+        "id": "MS-045",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1942",
+        "title": "Bronnaya Gora",
+        "description": "Mostly Jews were murdered at Bronnaya Gora between June and November 1942.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-bronnaya-gora"
+      },
+      {
+        "id": "MS-046",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Jedwabne",
+        "description": "In July 1941, Poles in Jedwabne, encouraged by the Germans, carried out a pogrom against the town's Jews.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-jedwabne"
+      },
+      {
+        "id": "MS-047",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Tykocin",
+        "description": "Tykocin's Jews were murdered and buried in mass graves in the Łopuchowo forest in August 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-tykocin"
+      },
+      {
+        "id": "MS-048",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1942",
+        "title": "Jozefow",
+        "description": "German Police Battalion 101 shot Józefów's Jews on 13 July 1942.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-jozefow",
+        "figure": "1,700 Jews"
+      },
+      {
+        "id": "MS-049",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1942",
+        "title": "Zbylitowska Gora",
+        "description": "Jews, many of them elderly, sick or children, were shot in the forest at Zbylitowska Góra in 1942.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-zbylitowska-gora",
+        "figure": "7,000 Jews"
+      },
+      {
+        "id": "MS-050",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1942–1943",
+        "title": "Zmievskaya Balka",
+        "description": "The SS murdered Jews of Rostov and others in the Zmievskaya Balka ravine from August 1942.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": 1943,
+        "placeId": "place-zmievskaya-balka",
+        "figure": "27,000 people"
+      },
+      {
+        "id": "MS-051",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1945",
+        "title": "Palmnicken",
+        "description": "German SS and foreign helpers killed Jewish prisoners at Palmnicken's Baltic shore on 31 January 1945.",
+        "status": "approved",
+        "startYear": 1945,
+        "endYear": null,
+        "placeId": "place-palmnicken",
+        "figure": "3,000 Jews"
+      },
+      {
+        "id": "MS-052",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Dubossary",
+        "description": "A German mobile killing squad shot Jews at Dubossary in the autumn of 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-dubossary",
+        "figure": "18,000 Jews"
+      },
+      {
+        "id": "MS-053",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1942",
+        "title": "Novi Sad",
+        "description": "In January 1942, Hungarian forces shot Serbs and Jews in Novi Sad, many on the Danube.",
+        "status": "approved",
+        "startYear": 1942,
+        "endYear": null,
+        "placeId": "place-novi-sad",
+        "figure": "3,000 people"
+      },
+      {
+        "id": "MS-054",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1944–1945",
+        "title": "Budapest Danube bank",
+        "description": "Arrow Cross militiamen shot Budapest Jews into the Danube after the party took power in October 1944.",
+        "status": "approved",
+        "startYear": 1944,
+        "endYear": 1945,
+        "placeId": "place-budapest-danube-bank",
+        "figure": "20,000 Jews"
+      },
+      {
+        "id": "MS-055",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1944–1945",
+        "title": "Kremnicka",
+        "description": "Jews, Roma, Slovaks and partisans were murdered at Kremnička and buried in mass graves.",
+        "status": "approved",
+        "startYear": 1944,
+        "endYear": 1945,
+        "placeId": "place-kremnicka",
+        "figure": "747 people"
+      },
+      {
+        "id": "MS-056",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1941",
+        "title": "Jadovno",
+        "description": "The Ustaše ran Jadovno, where mostly Serbs and Jews were killed in mass executions in 1941.",
+        "status": "approved",
+        "startYear": 1941,
+        "endYear": null,
+        "placeId": "place-jadovno"
+      },
+      {
+        "id": "MS-057",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1944",
+        "title": "Ardeatine Caves",
+        "description": "On 24 March 1944, the Germans murdered Italian civilians at the Ardeatine Caves, Jews among them.",
+        "status": "approved",
+        "startYear": 1944,
+        "endYear": null,
+        "placeId": "place-ardeatine-caves",
+        "figure": "335 people, 75 of them Jews"
+      },
+      {
+        "id": "MS-058",
+        "type": "Massacre site",
+        "kind": "massacre",
+        "date": "1943",
+        "title": "Meina",
+        "description": "German SS murdered foreign Jewish refugees at Meina on Lake Maggiore between 22 and 24 September 1943.",
+        "status": "approved",
+        "startYear": 1943,
+        "endYear": null,
+        "placeId": "place-meina"
       }
     ]
   },
